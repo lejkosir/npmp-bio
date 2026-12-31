@@ -1,0 +1,15 @@
+name: npmp-bio
+channels:
+  - defaults
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      - tellurium==2.2.13.1
+      - six
+      - matplotlib
+      - networkx
+      - scipy
+      - pandas
+      - pytest
+      - pyyaml
