@@ -1,0 +1,35 @@
+// 3-vhodna majoritetna vrata (MAJ3) — Varianta 1: Kompaktna 4-vratna izvedba
+// Topologija: 3x 2-vhodni NOR + 1x 3-vhodni NOR (globina = 2 plasti)
+//   MAJ3(A, B, C) = NOR( NOR(A, B), NOR(B, C), NOR(A, C) )
+//
+// Vir parametrov: Nielsen et al. (2016), Science 352(6281), Eco1C1G1T1.UCF.json
+//   - G1 (NOR(A,B)): P2_PhlF   (ymax=4.1, ymin=0.02,  K=0.13, n=3.9)
+//   - G2 (NOR(B,C)): S4_SrpR   (ymax=2.1, ymin=0.007, K=0.10, n=2.8)
+//   - G3 (NOR(A,C)): B3_BM3R1  (ymax=0.8, ymin=0.01,  K=0.26, n=3.4)
+//   - OUT (NOR3):    Q2_QacR   (ymax=2.8, ymin=0.03,  K=0.21, n=2.4)
+
+model maj3_4gate
+  prod_G1: -> G1; delta_G1 * (ymin_G1 + (ymax_G1 - ymin_G1) / (1 + ((A + B) / K_G1)^n_G1));
+  deg_G1:  G1 -> ; delta_G1 * G1;
+
+  prod_G2: -> G2; delta_G2 * (ymin_G2 + (ymax_G2 - ymin_G2) / (1 + ((B + C) / K_G2)^n_G2));
+  deg_G2:  G2 -> ; delta_G2 * G2;
+
+  prod_G3: -> G3; delta_G3 * (ymin_G3 + (ymax_G3 - ymin_G3) / (1 + ((A + C) / K_G3)^n_G3));
+  deg_G3:  G3 -> ; delta_G3 * G3;
+
+  prod_OUT: -> OUT; delta_OUT * (ymin_OUT + (ymax_OUT - ymin_OUT) / (1 + ((G1 + G2 + G3) / K_OUT)^n_OUT));
+  deg_OUT:  OUT -> ; delta_OUT * OUT;
+
+  // Parametri iz Eco1C1G1T1.UCF.json
+  ymax_G1 = 4.1; ymin_G1 = 0.02;  K_G1 = 0.13; n_G1 = 3.9; delta_G1 = 1.0;
+  ymax_G2 = 2.1; ymin_G2 = 0.007; K_G2 = 0.10; n_G2 = 2.8; delta_G2 = 1.0;
+  ymax_G3 = 0.8; ymin_G3 = 0.01;  K_G3 = 0.26; n_G3 = 3.4; delta_G3 = 1.0;
+  ymax_OUT = 2.8; ymin_OUT = 0.03; K_OUT = 0.21; n_OUT = 2.4; delta_OUT = 1.0;
+
+  // Vhodi (Eco1C1G1T1.input.json: LacI, TetR, AraC v RPU)
+  A = 0.0034; B = 0.0013; C = 0.0082;
+
+  // Zacetne vrednosti
+  G1 = 0.0; G2 = 0.0; G3 = 0.0; OUT = 0.0;
+end

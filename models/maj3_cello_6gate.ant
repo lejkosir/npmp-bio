@@ -1,0 +1,54 @@
+// 3-vhodna majoritetna vrata (MAJ3) — Varianta 2: Stroga 2-vhodna Cello NOR2/NOT kaskada
+// Topologija: 6 vrat iz 6 medsebojno ortogonalnih druzin represorjev (globina = 4 plasti)
+//   G1  = NOR2(A, B)
+//   G2  = NOR2(B, C)
+//   G3  = NOR2(A, C)
+//   G4  = NOR2(G1, G2)
+//   G5  = NOT(G4)           [= OR(G1, G2)]
+//   OUT = NOR2(G5, G3)      [= NOR(G1, G2, G3) = MAJ3(A, B, C)]
+//
+// Vir parametrov: Nielsen et al. (2016), Science 352(6281), Eco1C1G1T1.UCF.json
+//   - G1:  P2_PhlF   (ymax=4.1, ymin=0.02,  K=0.13, n=3.9)
+//   - G2:  S4_SrpR   (ymax=2.1, ymin=0.007, K=0.10, n=2.8)
+//   - G3:  Q2_QacR   (ymax=2.8, ymin=0.03,  K=0.21, n=2.4)
+//   - G4:  B3_BM3R1  (ymax=0.8, ymin=0.01,  K=0.26, n=3.4)
+//   - G5:  H1_HlyIIR (ymax=2.5, ymin=0.07,  K=0.19, n=2.6)
+//   - OUT: E1_BetI   (ymax=3.8, ymin=0.07,  K=0.41, n=2.4)
+
+model maj3_cello_6gate
+  // Plast 1: parna 2-vhodna NOR vrata
+  prod_G1: -> G1; delta_G1 * (ymin_G1 + (ymax_G1 - ymin_G1) / (1 + ((A + B) / K_G1)^n_G1));
+  deg_G1:  G1 -> ; delta_G1 * G1;
+
+  prod_G2: -> G2; delta_G2 * (ymin_G2 + (ymax_G2 - ymin_G2) / (1 + ((B + C) / K_G2)^n_G2));
+  deg_G2:  G2 -> ; delta_G2 * G2;
+
+  prod_G3: -> G3; delta_G3 * (ymin_G3 + (ymax_G3 - ymin_G3) / (1 + ((A + C) / K_G3)^n_G3));
+  deg_G3:  G3 -> ; delta_G3 * G3;
+
+  // Plast 2: zdruzevanje G1 in G2 preko NOR2
+  prod_G4: -> G4; delta_G4 * (ymin_G4 + (ymax_G4 - ymin_G4) / (1 + ((G1 + G2) / K_G4)^n_G4));
+  deg_G4:  G4 -> ; delta_G4 * G4;
+
+  // Plast 3: negacija G4 (da dobimo G1 OR G2)
+  prod_G5: -> G5; delta_G5 * (ymin_G5 + (ymax_G5 - ymin_G5) / (1 + (G4 / K_G5)^n_G5));
+  deg_G5:  G5 -> ; delta_G5 * G5;
+
+  // Plast 4: koncna 2-vhodna NOR vrata
+  prod_OUT: -> OUT; delta_OUT * (ymin_OUT + (ymax_OUT - ymin_OUT) / (1 + ((G5 + G3) / K_OUT)^n_OUT));
+  deg_OUT:  OUT -> ; delta_OUT * OUT;
+
+  // Parametri iz Eco1C1G1T1.UCF.json
+  ymax_G1 = 4.1; ymin_G1 = 0.02;  K_G1 = 0.13; n_G1 = 3.9; delta_G1 = 1.0;
+  ymax_G2 = 2.1; ymin_G2 = 0.007; K_G2 = 0.10; n_G2 = 2.8; delta_G2 = 1.0;
+  ymax_G3 = 2.8; ymin_G3 = 0.03;  K_G3 = 0.21; n_G3 = 2.4; delta_G3 = 1.0;
+  ymax_G4 = 0.8; ymin_G4 = 0.01;  K_G4 = 0.26; n_G4 = 3.4; delta_G4 = 1.0;
+  ymax_G5 = 2.5; ymin_G5 = 0.07;  K_G5 = 0.19; n_G5 = 2.6; delta_G5 = 1.0;
+  ymax_OUT = 3.8; ymin_OUT = 0.07; K_OUT = 0.41; n_OUT = 2.4; delta_OUT = 1.0;
+
+  // Vhodi (Eco1C1G1T1.input.json)
+  A = 0.0034; B = 0.0013; C = 0.0082;
+
+  // Zacetne vrednosti
+  G1 = 0.0; G2 = 0.0; G3 = 0.0; G4 = 0.0; G5 = 0.0; OUT = 0.0;
+end

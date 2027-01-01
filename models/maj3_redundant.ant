@@ -1,0 +1,64 @@
+// 3-vhodna majoritetna vrata (MAJ3) — Varianta 3: Redundantna (odporna) izvedba
+// Topologija: podvojena celotna 1. plast (6 ortogonalnih represorjev) + podvojen izhodni promotor
+//   G1a, G1b = NOR(A, B)   [P2_PhlF + Q2_QacR]
+//   G2a, G2b = NOR(B, C)   [S4_SrpR + A1_AmtR]
+//   G3a, G3b = NOR(A, C)   [B3_BM3R1 + H1_HlyIIR]
+//   OUT      = dva vzporedna promotorja E1_BetI (implicitni OR, vsak s polovicno mocjo 0.5*ymax),
+//              ki ju zavirajo vsi signali 1. plasti -> odporen na izpad KATEREGAKOLI posameznega promotorja!
+//
+// Vir parametrov: Nielsen et al. (2016), Science 352(6281), Eco1C1G1T1.UCF.json
+// Namen: preizkus paradoksa redundance (visoka staticna odpornost na 1 mutacijo vs. vecja obremenitev celice)
+
+model maj3_redundant
+  // Plast 1 — podvojene poti za NOR(A, B)
+  prod_G1a: -> G1a; delta_G1a * (ymin_G1a + (ymax_G1a - ymin_G1a) / (1 + ((A + B) / K_G1a)^n_G1a));
+  deg_G1a:  G1a -> ; delta_G1a * G1a;
+
+  prod_G1b: -> G1b; delta_G1b * (ymin_G1b + (ymax_G1b - ymin_G1b) / (1 + ((A + B) / K_G1b)^n_G1b));
+  deg_G1b:  G1b -> ; delta_G1b * G1b;
+
+  // Plast 1 — podvojene poti za NOR(B, C)
+  prod_G2a: -> G2a; delta_G2a * (ymin_G2a + (ymax_G2a - ymin_G2a) / (1 + ((B + C) / K_G2a)^n_G2a));
+  deg_G2a:  G2a -> ; delta_G2a * G2a;
+
+  prod_G2b: -> G2b; delta_G2b * (ymin_G2b + (ymax_G2b - ymin_G2b) / (1 + ((B + C) / K_G2b)^n_G2b));
+  deg_G2b:  G2b -> ; delta_G2b * G2b;
+
+  // Plast 1 — podvojene poti za NOR(A, C)
+  prod_G3a: -> G3a; delta_G3a * (ymin_G3a + (ymax_G3a - ymin_G3a) / (1 + ((A + C) / K_G3a)^n_G3a));
+  deg_G3a:  G3a -> ; delta_G3a * G3a;
+
+  prod_G3b: -> G3b; delta_G3b * (ymin_G3b + (ymax_G3b - ymin_G3b) / (1 + ((A + C) / K_G3b)^n_G3b));
+  deg_G3b:  G3b -> ; delta_G3b * G3b;
+
+  // Plast 2 — podvojen izhodni promotor (implicitni OR: obe kopiji tvorita isti protein OUT)
+  // Vsaka kopija uporablja parametre E1_BetI z utezjo 0.5, tako da obe skupaj dasta poln signal,
+  // pri izpadu ene kopije pa druga se vedno zagotovi ~1.6 RPU (> prag 0.7 RPU).
+  prod_OUTa: -> OUT; delta_OUT * 0.5 * (ymin_OUTa + (ymax_OUTa - ymin_OUTa) / (1 + ((G1a + G1b + G2a + G2b + G3a + G3b) / K_OUTa)^n_OUTa));
+  prod_OUTb: -> OUT; delta_OUT * 0.5 * (ymin_OUTb + (ymax_OUTb - ymin_OUTb) / (1 + ((G1a + G1b + G2a + G2b + G3a + G3b) / K_OUTb)^n_OUTb));
+  deg_OUT:   OUT -> ; delta_OUT * OUT;
+
+  // Parametri iz Eco1C1G1T1.UCF.json (7 ortogonalnih druzin)
+  // G1a = P2_PhlF, G1b = Q2_QacR
+  ymax_G1a = 4.1; ymin_G1a = 0.02;  K_G1a = 0.13; n_G1a = 3.9; delta_G1a = 1.0;
+  ymax_G1b = 2.8; ymin_G1b = 0.03;  K_G1b = 0.21; n_G1b = 2.4; delta_G1b = 1.0;
+
+  // G2a = S4_SrpR, G2b = A1_AmtR
+  ymax_G2a = 2.1; ymin_G2a = 0.007; K_G2a = 0.10; n_G2a = 2.8; delta_G2a = 1.0;
+  ymax_G2b = 3.8; ymin_G2b = 0.06;  K_G2b = 0.07; n_G2b = 1.6; delta_G2b = 1.0;
+
+  // G3a = B3_BM3R1, G3b = H1_HlyIIR
+  ymax_G3a = 0.8; ymin_G3a = 0.01;  K_G3a = 0.26; n_G3a = 3.4; delta_G3a = 1.0;
+  ymax_G3b = 2.5; ymin_G3b = 0.07;  K_G3b = 0.19; n_G3b = 2.6; delta_G3b = 1.0;
+
+  // OUTa, OUTb = E1_BetI
+  ymax_OUTa = 3.8; ymin_OUTa = 0.07; K_OUTa = 0.41; n_OUTa = 2.4;
+  ymax_OUTb = 3.8; ymin_OUTb = 0.07; K_OUTb = 0.41; n_OUTb = 2.4;
+  delta_OUT = 1.0;
+
+  // Vhodi (Eco1C1G1T1.input.json)
+  A = 0.0034; B = 0.0013; C = 0.0082;
+
+  // Zacetne vrednosti
+  G1a = 0.0; G1b = 0.0; G2a = 0.0; G2b = 0.0; G3a = 0.0; G3b = 0.0; OUT = 0.0;
+end
