@@ -1,0 +1,39 @@
+id: maj3_redundant
+name: "MAJ3 Redundant (8-promoter)"
+model_file: maj3_redundant.ant
+type: combinational
+description: "Duplicated orthogonal Layer-1 gates and dual output promoters (single-promoter fault-tolerant)."
+inputs:
+  A: [0.0034, 2.8]
+  B: [0.0013, 4.4]
+  C: [0.0082, 2.5]
+output: OUT
+threshold: 0.7
+rule: "(A + B + C) >= 2"
+t_end: 20.0
+step_hours: 15.0
+internal_thresholds:
+  G1a: 0.41
+  G1b: 0.41
+  G2a: 0.41
+  G2b: 0.41
+  G3a: 0.41
+  G3b: 0.41
+dynamic_sequence:
+  - [0, 0, 0]
+  - [0, 0, 1]
+  - [0, 1, 1]
+  - [1, 0, 1]
+  - [1, 1, 0]
+  - [0, 1, 0]
+  - [1, 0, 0]
+  - [1, 1, 1]
+  - [0, 0, 0]
+  - [1, 1, 0]
+  - [0, 0, 1]
+  - [1, 0, 1]
+  - [0, 1, 0]
+  - [0, 1, 1]
+  - [1, 0, 0]
+  - [1, 1, 1]
+  - [0, 1, 1]

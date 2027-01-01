@@ -1,0 +1,38 @@
+id: maj3_cello_6gate
+name: "MAJ3 Cello NOR2/NOT (6-gate)"
+model_file: maj3_cello_6gate.ant
+type: combinational
+description: "Strict 2-input NOR2/NOT cascade using 6 orthogonal Eco1C1G1T1 repressors (depth 4)."
+inputs:
+  A: [0.0034, 2.8]
+  B: [0.0013, 4.4]
+  C: [0.0082, 2.5]
+output: OUT
+threshold: 0.7
+rule: "(A + B + C) >= 2"
+t_end: 20.0
+step_hours: 15.0
+internal_thresholds:
+  G1: 0.26
+  G2: 0.26
+  G3: 0.41
+  G4: 0.19
+  G5: 0.41
+dynamic_sequence:
+  - [0, 0, 0]
+  - [0, 0, 1]
+  - [0, 1, 1]
+  - [1, 0, 1]
+  - [1, 1, 0]
+  - [0, 1, 0]
+  - [1, 0, 0]
+  - [1, 1, 1]
+  - [0, 0, 0]
+  - [1, 1, 0]
+  - [0, 0, 1]
+  - [1, 0, 1]
+  - [0, 1, 0]
+  - [0, 1, 1]
+  - [1, 0, 0]
+  - [1, 1, 1]
+  - [0, 1, 1]

@@ -1,4 +1,4 @@
-"""Nalaganje realnih E. coli parametrov iz Cello UCF datotek (Nielsen et al. 2016)."""
+"""Loader for characterized E. coli gate and sensor parameters from Cello UCF JSON files."""
 
 from __future__ import annotations
 
@@ -7,12 +7,12 @@ from pathlib import Path
 from typing import Any
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
-LIT_DIR = ROOT_DIR / "literatura"
+LITERATURE_DIR = ROOT_DIR / "literatura"
 
 
 def load_ucf_gates(ucf_path: Path | None = None) -> dict[str, dict[str, Any]]:
-    """Vrne slovar vseh Cello vrat z izmerjenimi Hillovimi parametri in toksičnostjo."""
-    path = ucf_path or (LIT_DIR / "Eco1C1G1T1.UCF.json")
+    """Return all characterized Cello repressor gates with Hill parameters and toxicity data."""
+    path = ucf_path or (LITERATURE_DIR / "Eco1C1G1T1.UCF.json")
     data = json.loads(path.read_text(encoding="utf-8"))
 
     gates: dict[str, dict[str, Any]] = {}
@@ -39,8 +39,8 @@ def load_ucf_gates(ucf_path: Path | None = None) -> dict[str, dict[str, Any]]:
 
 
 def load_input_sensors(input_path: Path | None = None) -> dict[str, dict[str, float]]:
-    """Vrne LOW/HIGH (ymin/ymax v RPU) vrednosti uradnih Cello vhodnih senzorjev."""
-    path = input_path or (LIT_DIR / "Eco1C1G1T1.input.json")
+    """Return LOW/HIGH promoter activity levels (in RPU) for Cello input sensors."""
+    path = input_path or (LITERATURE_DIR / "Eco1C1G1T1.input.json")
     data = json.loads(path.read_text(encoding="utf-8"))
 
     sensors: dict[str, dict[str, float]] = {}

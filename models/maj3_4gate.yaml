@@ -1,0 +1,36 @@
+id: maj3_4gate
+name: "MAJ3 Compact (4-gate)"
+model_file: maj3_4gate.ant
+type: combinational
+description: "3x NOR2 + 1x NOR3 topology using characterized Eco1C1G1T1 repressor gates (depth 2)."
+inputs:
+  A: [0.0034, 2.8]
+  B: [0.0013, 4.4]
+  C: [0.0082, 2.5]
+output: OUT
+threshold: 0.7
+rule: "(A + B + C) >= 2"
+t_end: 20.0
+step_hours: 15.0
+internal_thresholds:
+  G1: 0.21
+  G2: 0.21
+  G3: 0.21
+dynamic_sequence:
+  - [0, 0, 0]
+  - [0, 0, 1]
+  - [0, 1, 1]
+  - [1, 0, 1]
+  - [1, 1, 0]
+  - [0, 1, 0]
+  - [1, 0, 0]
+  - [1, 1, 1]
+  - [0, 0, 0]
+  - [1, 1, 0]
+  - [0, 0, 1]
+  - [1, 0, 1]
+  - [0, 1, 0]
+  - [0, 1, 1]
+  - [1, 0, 0]
+  - [1, 1, 1]
+  - [0, 1, 1]

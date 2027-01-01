@@ -1,111 +1,86 @@
-"""Avtomatizirano testno ogrodje in mere pokritosti za biološka vezja MAJ3 (Tema 2.7)."""
+"""Model-agnostic functional verification, dynamic glitch detection, and coverage metrics."""
 
 from __future__ import annotations
 
+import itertools
 from dataclasses import dataclass, field
 from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
 import tellurium as te
+from scipy.signal import find_peaks
 
-from src.circuits import CIRCUITS, CircuitSpec
-from src.ucf_loader import load_input_sensors
-
-ROOT_DIR = Path(__file__).resolve().parent.parent
-RESULTS_DIR = ROOT_DIR / "results"
-
-# Dinamično zaporedje 17 korakov (16 prehodov): pokrije vseh 8 stanj, vse 4 tipe prehodov
-# izhoda (0->0, 0->1, 1->0, 1->1) in kritične "glitch" prehode (npr. 011->101, 110->010).
-DEFAULT_DYNAMIC_SEQUENCE: list[tuple[int, int, int]] = [
-    (0, 0, 0),  # 0
-    (0, 0, 1),  # 0 -> 0 (ohrani 0)
-    (0, 1, 1),  # 0 -> 1 (dvig)
-    (1, 0, 1),  # 1 -> 1 (ohrani 1 — preklop 2 vhodov hkrati!)
-    (1, 1, 0),  # 1 -> 1 (ohrani 1 — preklop 2 vhodov hkrati!)
-    (0, 1, 0),  # 1 -> 0 (padec na najšibkejšo 0)
-    (1, 0, 0),  # 0 -> 0 (ohrani 0 — preklop 2 vhodov hkrati!)
-    (1, 1, 1),  # 0 -> 1 (hiter dvig)
-    (0, 0, 0),  # 1 -> 0 (padec vseh 3 vhodov)
-    (1, 1, 0),  # 0 -> 1
-    (0, 0, 1),  # 1 -> 0
-    (1, 0, 1),  # 0 -> 1
-    (0, 1, 0),  # 1 -> 0
-    (0, 1, 1),  # 0 -> 1
-    (1, 0, 0),  # 1 -> 0
-    (1, 1, 1),  # 0 -> 1
-    (0, 1, 1),  # 1 -> 1 (ohrani 1)
-]
-
-
-def maj3_expected(a: int, b: int, c: int) -> int:
-    return 1 if (a + b + c) >= 2 else 0
+from src.sbml_model import load_as_sbml
+from src.spec import ModelSpec
 
 
 @dataclass
 class StaticRowResult:
-    bits: tuple[int, int, int]
+    bits: tuple[int, ...]
     expected: int
-    out_rpu: float
+    out_val: float
     predicted: int
     passed: bool
-    settling_time_h: float
-    total_burden_rpu: float
+    settling_time: float
+    total_burden: float
     species_final: dict[str, float]
 
 
 @dataclass
 class DynamicStepResult:
     step_idx: int
-    prev_bits: tuple[int, int, int] | None
-    bits: tuple[int, int, int]
+    prev_bits: tuple[int, ...] | None
+    bits: tuple[int, ...]
     expected: int
-    end_out_rpu: float
+    end_out_val: float
     predicted: int
     passed: bool
     had_glitch: bool
-    glitch_peak_rpu: float | None
-    settling_time_h: float
+    glitch_peak: float | None
+    settling_time: float
 
 
 @dataclass
 class CoverageReport:
-    input_coverage: float                  # delež testiranih od 8 kombinacij vhodov
-    output_edge_coverage: float            # delež testiranih od 4 tipov prehodov (0->0, 0->1, 1->0, 1->1)
-    unique_transitions_tested: int         # št. unikatnih prehodov (prev -> curr)
-    species_regime_coverage: float         # delež notranjih genov, ki so šli tako < K kot > K
+    input_coverage: float
+    output_edge_coverage: float
+    unique_transitions_tested: int
+    species_regime_coverage: float
     species_regimes: dict[str, dict[str, float | bool]] = field(default_factory=dict)
 
 
 @dataclass
 class EvaluationReport:
-    circuit_id: str
-    circuit_name: str
-    static_rows: list[StaticRowResult]
-    dynamic_steps: list[DynamicStepResult]
-    coverage: CoverageReport
-    static_pass_count: int
-    static_accuracy: float
-    dynamic_pass_count: int
-    dynamic_accuracy: float
-    glitch_count: int
-    low_max_rpu: float
-    high_min_rpu: float
-    on_off_ratio: float
-    noise_margin_rpu: float
-    max_settling_time_h: float
-    mean_burden_rpu: float
-    max_burden_rpu: float
-    dyn_times: np.ndarray = field(repr=False)
-    dyn_out: np.ndarray = field(repr=False)
-
-    @property
-    def all_passed(self) -> bool:
-        return (
-            self.static_pass_count == len(self.static_rows)
-            and self.dynamic_pass_count == len(self.dynamic_steps)
-            and self.glitch_count == 0
-        )
+    spec_id: str
+    spec_name: str
+    spec_type: str
+    passed: bool
+    static_rows: list[StaticRowResult] = field(default_factory=list)
+    dynamic_steps: list[DynamicStepResult] = field(default_factory=list)
+    coverage: CoverageReport | None = None
+    # Combinational metrics
+    static_pass_count: int = 0
+    static_accuracy: float = 0.0
+    dynamic_pass_count: int = 0
+    dynamic_accuracy: float = 1.0
+    glitch_count: int = 0
+    low_max: float = 0.0
+    high_min: float = 0.0
+    on_off_ratio: float = 0.0
+    noise_margin: float = 0.0
+    max_settling_time: float = 0.0
+    # Oscillator metrics
+    peak_count: int = 0
+    amplitude: float = 0.0
+    mean_period: float | None = None
+    # Shared metrics
+    mean_burden: float = 0.0
+    max_burden: float = 0.0
+    species_max: dict[str, float] = field(default_factory=dict)
+    trace_times: np.ndarray = field(default_factory=lambda: np.array([]), repr=False)
+    trace_out: np.ndarray = field(default_factory=lambda: np.array([]), repr=False)
+    error_message: str | None = None
 
 
 def _compute_settling_time(times: np.ndarray, values: np.ndarray, tol: float = 0.05) -> float:
@@ -118,346 +93,389 @@ def _compute_settling_time(times: np.ndarray, values: np.ndarray, tol: float = 0
     return float(times[idx] - times[0])
 
 
-def _get_sensor_levels() -> tuple[tuple[float, float], tuple[float, float], tuple[float, float]]:
-    sensors = load_input_sensors()
-    return (
-        (sensors["LacI_sensor_model"]["low"], sensors["LacI_sensor_model"]["high"]),
-        (sensors["TetR_sensor_model"]["low"], sensors["TetR_sensor_model"]["high"]),
-        (sensors["AraC_sensor_model"]["low"], sensors["AraC_sensor_model"]["high"]),
-    )
+def _default_dynamic_sequence(n_inputs: int) -> list[tuple[int, ...]]:
+    all_states = list(itertools.product((0, 1), repeat=n_inputs))
+    return list(all_states) + list(reversed(all_states))
 
 
-def evaluate_static(
-    model_source: str,
-    input_subset: list[tuple[int, int, int]] | None = None,
-    t_end: float = 20.0,
-    n_points: int = 300,
-    threshold: float = 0.7,
-) -> list[StaticRowResult]:
-    """Izvede statično simulacijo izbranih kombinacij vhodov (privzeto vseh 8)."""
-    lvl_a, lvl_b, lvl_c = _get_sensor_levels()
-    inputs = input_subset or [(a, b, c) for a in (0, 1) for b in (0, 1) for c in (0, 1)]
-
-    r = te.loada(model_source)
-    species_ids = list(r.getFloatingSpeciesIds())
-    rows: list[StaticRowResult] = []
-
-    for a, b, c in inputs:
-        r.resetToOrigin()
-        r.A = lvl_a[a]
-        r.B = lvl_b[b]
-        r.C = lvl_c[c]
-
-        sim = r.simulate(0, t_end, n_points, ["time"] + species_ids)
-        times = sim[:, 0]
-        col = {sid: i + 1 for i, sid in enumerate(species_ids)}
-
-        out_trace = sim[:, col["OUT"]]
-        out_final = float(out_trace[-1])
-        species_final = {sid: float(sim[-1, col[sid]]) for sid in species_ids}
-
-        exp = maj3_expected(a, b, c)
-        pred = 1 if out_final >= threshold else 0
-        settle = _compute_settling_time(times, out_trace)
-        burden = sum(species_final.values())
-
-        rows.append(
-            StaticRowResult(
-                bits=(a, b, c),
-                expected=exp,
-                out_rpu=out_final,
-                predicted=pred,
-                passed=(pred == exp),
-                settling_time_h=settle,
-                total_burden_rpu=burden,
-                species_final=species_final,
-            )
-        )
-
-    return rows
-
-
-def evaluate_dynamic(
-    model_source: str,
-    sequence: list[tuple[int, int, int]] | None = None,
-    step_hours: float = 15.0,
-    points_per_step: int = 150,
-    threshold: float = 0.7,
-) -> tuple[list[DynamicStepResult], np.ndarray, np.ndarray, dict[str, tuple[float, float]]]:
-    """Simulira zaporedne prehode vhodov ter zazna napake in prehodne sunke (glitches)."""
-    lvl_a, lvl_b, lvl_c = _get_sensor_levels()
-    seq = sequence or DEFAULT_DYNAMIC_SEQUENCE
-
-    r = te.loada(model_source)
-    species_ids = list(r.getFloatingSpeciesIds())
-    col = {sid: i + 1 for i, sid in enumerate(species_ids)}
-
-    steps: list[DynamicStepResult] = []
-    all_t: list[np.ndarray] = []
-    all_out: list[np.ndarray] = []
-    species_minmax: dict[str, tuple[float, float]] = {
-        sid: (float("inf"), float("-inf")) for sid in species_ids
-    }
-
-    t_curr = 0.0
-    prev_bits: tuple[int, int, int] | None = None
-
-    for idx, (a, b, c) in enumerate(seq):
-        r.A = lvl_a[a]
-        r.B = lvl_b[b]
-        r.C = lvl_c[c]
-
-        sim = r.simulate(t_curr, t_curr + step_hours, points_per_step, ["time"] + species_ids)
-        seg_t = sim[:, 0]
-        seg_out = sim[:, col["OUT"]]
-
-        for sid in species_ids:
-            vals = sim[:, col[sid]]
-            lo, hi = species_minmax[sid]
-            species_minmax[sid] = (min(lo, float(np.min(vals))), max(hi, float(np.max(vals))))
-
-        exp = maj3_expected(a, b, c)
-        end_out = float(seg_out[-1])
-        pred = 1 if end_out >= threshold else 0
-        settle = _compute_settling_time(seg_t, seg_out)
-
-        # Zaznava prehodnega sunka (glitch) pri prehodu 0->0 ali 1->1
-        had_glitch = False
-        glitch_peak: float | None = None
-        if prev_bits is not None:
-            prev_exp = maj3_expected(*prev_bits)
-            if prev_exp == 0 and exp == 0:
-                peak = float(np.max(seg_out))
-                if peak >= threshold:
-                    had_glitch = True
-                    glitch_peak = peak
-            elif prev_exp == 1 and exp == 1:
-                trough = float(np.min(seg_out))
-                if trough < threshold:
-                    had_glitch = True
-                    glitch_peak = trough
-
-        steps.append(
-            DynamicStepResult(
-                step_idx=idx,
-                prev_bits=prev_bits,
-                bits=(a, b, c),
-                expected=exp,
-                end_out_rpu=end_out,
-                predicted=pred,
-                passed=(pred == exp),
-                had_glitch=had_glitch,
-                glitch_peak_rpu=glitch_peak,
-                settling_time_h=settle,
-            )
-        )
-
-        if idx > 0:
-            all_t.append(seg_t[1:])
-            all_out.append(seg_out[1:])
-        else:
-            all_t.append(seg_t)
-            all_out.append(seg_out)
-
-        t_curr += step_hours
-        prev_bits = (a, b, c)
-
-    return steps, np.concatenate(all_t), np.concatenate(all_out), species_minmax
-
-
-def evaluate_circuit(
-    spec: CircuitSpec,
-    model_source: str | None = None,
-    input_subset: list[tuple[int, int, int]] | None = None,
-    dynamic_sequence: list[tuple[int, int, int]] | None = None,
+def _evaluate_combinational(
+    spec: ModelSpec,
+    sbml_str: str,
+    input_subset: list[tuple[int, ...]] | None = None,
     run_dynamic: bool = True,
 ) -> EvaluationReport:
-    """Celovita evalvacija modela (statični testi + dinamični prehodi + mere pokritosti)."""
-    src = model_source if model_source is not None else spec.load_source()
-    thr = spec.output_threshold
+    n_in = len(spec.input_names)
+    all_combos = list(itertools.product((0, 1), repeat=n_in))
+    inputs = input_subset if input_subset is not None else all_combos
 
-    static_rows = evaluate_static(src, input_subset=input_subset, threshold=thr)
-
-    if run_dynamic:
-        dyn_steps, dyn_t, dyn_out, dyn_minmax = evaluate_dynamic(
-            src, sequence=dynamic_sequence, threshold=thr
+    try:
+        r = te.loadSBMLModel(sbml_str)
+    except Exception as exc:
+        return EvaluationReport(
+            spec_id=spec.id,
+            spec_name=spec.name,
+            spec_type=spec.type,
+            passed=False,
+            error_message=f"Failed to load SBML model: {exc}",
         )
-    else:
-        dyn_steps, dyn_t, dyn_out, dyn_minmax = [], np.array([]), np.array([]), {}
 
-    # Mere pokritosti
-    tested_inputs = {r.bits for r in static_rows} | {s.bits for s in dyn_steps}
-    input_cov = len(tested_inputs) / 8.0
+    floating = list(r.getFloatingSpeciesIds())
+    internal = [s for s in floating if s not in spec.inputs]
+    col = {sid: i + 1 for i, sid in enumerate(floating)}
+
+    static_rows: list[StaticRowResult] = []
+    species_minmax: dict[str, tuple[float, float]] = {
+        sid: (float("inf"), float("-inf")) for sid in floating
+    }
+
+    try:
+        for bits in inputs:
+            r.resetToOrigin()
+            for name, bit in zip(spec.input_names, bits):
+                r[name] = spec.inputs[name][bit]
+
+            sim = r.simulate(0, spec.t_end, spec.n_points, ["time"] + floating)
+            times = sim[:, 0]
+            out_trace = sim[:, col[spec.output]]
+            if not np.all(np.isfinite(out_trace)):
+                raise RuntimeError("Simulation diverged (NaN/Inf).")
+
+            for sid in floating:
+                vals = sim[:, col[sid]]
+                lo, hi = species_minmax[sid]
+                species_minmax[sid] = (min(lo, float(np.min(vals))), max(hi, float(np.max(vals))))
+
+            out_final = float(out_trace[-1])
+            species_final = {sid: float(sim[-1, col[sid]]) for sid in floating}
+            exp = spec.expected_output(bits)
+            pred = 1 if out_final >= spec.threshold else 0
+            settle = _compute_settling_time(times, out_trace)
+            burden = sum(species_final[sid] for sid in internal)
+
+            static_rows.append(
+                StaticRowResult(
+                    bits=bits,
+                    expected=exp,
+                    out_val=out_final,
+                    predicted=pred,
+                    passed=(pred == exp),
+                    settling_time=settle,
+                    total_burden=burden,
+                    species_final=species_final,
+                )
+            )
+
+        dyn_steps: list[DynamicStepResult] = []
+        all_t: list[np.ndarray] = []
+        all_out: list[np.ndarray] = []
+
+        if run_dynamic:
+            seq = spec.dynamic_sequence or _default_dynamic_sequence(n_in)
+            r.resetToOrigin()
+            t_curr = 0.0
+            prev_bits: tuple[int, ...] | None = None
+            pts = max(80, int(spec.step_hours * 10))
+
+            for idx, bits in enumerate(seq):
+                for name, bit in zip(spec.input_names, bits):
+                    r[name] = spec.inputs[name][bit]
+
+                sim = r.simulate(t_curr, t_curr + spec.step_hours, pts, ["time"] + floating)
+                seg_t = sim[:, 0]
+                seg_out = sim[:, col[spec.output]]
+                if not np.all(np.isfinite(seg_out)):
+                    raise RuntimeError("Dynamic simulation diverged (NaN/Inf).")
+
+                for sid in floating:
+                    vals = sim[:, col[sid]]
+                    lo, hi = species_minmax[sid]
+                    species_minmax[sid] = (min(lo, float(np.min(vals))), max(hi, float(np.max(vals))))
+
+                exp = spec.expected_output(bits)
+                end_out = float(seg_out[-1])
+                pred = 1 if end_out >= spec.threshold else 0
+                settle = _compute_settling_time(seg_t, seg_out)
+
+                had_glitch = False
+                glitch_peak: float | None = None
+                if prev_bits is not None:
+                    prev_exp = spec.expected_output(prev_bits)
+                    if prev_exp == 0 and exp == 0:
+                        peak = float(np.max(seg_out))
+                        if peak >= spec.threshold:
+                            had_glitch = True
+                            glitch_peak = peak
+                    elif prev_exp == 1 and exp == 1:
+                        trough = float(np.min(seg_out))
+                        if trough < spec.threshold:
+                            had_glitch = True
+                            glitch_peak = trough
+
+                dyn_steps.append(
+                    DynamicStepResult(
+                        step_idx=idx,
+                        prev_bits=prev_bits,
+                        bits=bits,
+                        expected=exp,
+                        end_out_val=end_out,
+                        predicted=pred,
+                        passed=(pred == exp),
+                        had_glitch=had_glitch,
+                        glitch_peak=glitch_peak,
+                        settling_time=settle,
+                    )
+                )
+                all_t.append(seg_t[1:] if idx > 0 else seg_t)
+                all_out.append(seg_out[1:] if idx > 0 else seg_out)
+                t_curr += spec.step_hours
+                prev_bits = bits
+
+    except Exception as exc:
+        return EvaluationReport(
+            spec_id=spec.id,
+            spec_name=spec.name,
+            spec_type=spec.type,
+            passed=False,
+            error_message=str(exc),
+        )
+
+    # Coverage metrics
+    tested_inputs = {row.bits for row in static_rows} | {s.bits for s in dyn_steps}
+    input_cov = len(tested_inputs) / len(all_combos)
 
     edge_types: set[tuple[int, int]] = set()
-    unique_trans: set[tuple[tuple[int, int, int], tuple[int, int, int]]] = set()
+    unique_trans: set[tuple[tuple[int, ...], tuple[int, ...]]] = set()
     for s in dyn_steps:
         if s.prev_bits is not None:
             unique_trans.add((s.prev_bits, s.bits))
-            edge_types.add((maj3_expected(*s.prev_bits), s.expected))
-    output_edge_cov = len(edge_types) / 4.0
+            edge_types.add((spec.expected_output(s.prev_bits), s.expected))
+    edge_cov = len(edge_types) / 4.0
 
-    # Pokritost delovnega območja notranjih genov (biološki branch coverage)
+    non_out_internal = [s for s in internal if s != spec.output]
     species_regimes: dict[str, dict[str, float | bool]] = {}
-    covered_genes = 0
-    for sid, k_thr in spec.internal_thresholds.items():
-        vals_static = [r.species_final[sid] for r in static_rows if sid in r.species_final]
-        lo = min(vals_static) if vals_static else float("inf")
-        hi = max(vals_static) if vals_static else float("-inf")
-        if sid in dyn_minmax:
-            lo = min(lo, dyn_minmax[sid][0])
-            hi = max(hi, dyn_minmax[sid][1])
-        saw_low = lo < k_thr
-        saw_high = hi > k_thr
-        both = saw_low and saw_high
+    covered = 0
+    for sid in non_out_internal:
+        lo, hi = species_minmax[sid]
+        k_thr = spec.internal_thresholds.get(sid, 0.5 * (lo + hi) if hi > lo else 0.1)
+        both = (lo < k_thr) and (hi > k_thr) and (hi - lo > 0.05)
         if both:
-            covered_genes += 1
-        species_regimes[sid] = {
-            "min": lo,
-            "max": hi,
-            "K_target": k_thr,
-            "saw_low": saw_low,
-            "saw_high": saw_high,
-            "covered": both,
-        }
-    species_cov = covered_genes / len(spec.internal_thresholds) if spec.internal_thresholds else 1.0
+            covered += 1
+        species_regimes[sid] = {"min": lo, "max": hi, "K_target": k_thr, "covered": both}
+    species_cov = covered / len(non_out_internal) if non_out_internal else 1.0
 
-    coverage = CoverageReport(
+    cov = CoverageReport(
         input_coverage=input_cov,
-        output_edge_coverage=output_edge_cov,
+        output_edge_coverage=edge_cov,
         unique_transitions_tested=len(unique_trans),
         species_regime_coverage=species_cov,
         species_regimes=species_regimes,
     )
 
-    static_pass = sum(r.passed for r in static_rows)
+    static_pass = sum(row.passed for row in static_rows)
     dyn_pass = sum(s.passed for s in dyn_steps)
     glitches = sum(s.had_glitch for s in dyn_steps)
 
-    lows = [r.out_rpu for r in static_rows if r.expected == 0]
-    highs = [r.out_rpu for r in static_rows if r.expected == 1]
+    lows = [row.out_val for row in static_rows if row.expected == 0]
+    highs = [row.out_val for row in static_rows if row.expected == 1]
     low_max = max(lows) if lows else 0.0
     high_min = min(highs) if highs else 0.0
     ratio = high_min / low_max if low_max > 0 else float("inf")
     margin = high_min - low_max
 
-    all_settles = [r.settling_time_h for r in static_rows] + [s.settling_time_h for s in dyn_steps]
-    max_settle = max(all_settles) if all_settles else 0.0
-
-    burdens = [r.total_burden_rpu for r in static_rows]
-    mean_burden = float(np.mean(burdens)) if burdens else 0.0
-    max_burden = max(burdens) if burdens else 0.0
+    settles = [row.settling_time for row in static_rows] + [s.settling_time for s in dyn_steps]
+    burdens = [row.total_burden for row in static_rows]
+    passed = (static_pass == len(static_rows)) and (dyn_pass == len(dyn_steps)) and (glitches == 0)
 
     return EvaluationReport(
-        circuit_id=spec.id,
-        circuit_name=spec.name,
+        spec_id=spec.id,
+        spec_name=spec.name,
+        spec_type=spec.type,
+        passed=passed,
         static_rows=static_rows,
         dynamic_steps=dyn_steps,
-        coverage=coverage,
+        coverage=cov,
         static_pass_count=static_pass,
         static_accuracy=static_pass / len(static_rows) if static_rows else 0.0,
         dynamic_pass_count=dyn_pass,
         dynamic_accuracy=dyn_pass / len(dyn_steps) if dyn_steps else 1.0,
         glitch_count=glitches,
-        low_max_rpu=low_max,
-        high_min_rpu=high_min,
+        low_max=low_max,
+        high_min=high_min,
         on_off_ratio=ratio,
-        noise_margin_rpu=margin,
-        max_settling_time_h=max_settle,
-        mean_burden_rpu=mean_burden,
-        max_burden_rpu=max_burden,
-        dyn_times=dyn_t,
-        dyn_out=dyn_out,
+        noise_margin=margin,
+        max_settling_time=max(settles) if settles else 0.0,
+        mean_burden=float(np.mean(burdens)) if burdens else 0.0,
+        max_burden=max(burdens) if burdens else 0.0,
+        species_max={sid: hi for sid, (_, hi) in species_minmax.items()},
+        trace_times=np.concatenate(all_t) if all_t else np.array([]),
+        trace_out=np.concatenate(all_out) if all_out else np.array([]),
     )
 
 
-def plot_all_variants(reports: list[EvaluationReport], out_path: Path) -> None:
-    """Nariše primerjavo vseh 3 MAJ3 vezij: stacionarni odzivi, dinamični prehodi in obremenitev."""
+def _evaluate_oscillator(
+    spec: ModelSpec,
+    sbml_str: str,
+    baseline_period: float | None = None,
+) -> EvaluationReport:
+    try:
+        r = te.loadSBMLModel(sbml_str)
+        floating = list(r.getFloatingSpeciesIds())
+        col = {sid: i + 1 for i, sid in enumerate(floating)}
+        sim = r.simulate(0, spec.t_end, spec.n_points, ["time"] + floating)
+        times = sim[:, 0]
+        out = sim[:, col[spec.output]]
+        if not np.all(np.isfinite(out)):
+            raise RuntimeError("Oscillator simulation diverged (NaN/Inf).")
+    except Exception as exc:
+        return EvaluationReport(
+            spec_id=spec.id,
+            spec_name=spec.name,
+            spec_type=spec.type,
+            passed=False,
+            error_message=str(exc),
+        )
+
+    mask = times >= spec.burn_in
+    t_post = times[mask]
+    out_post = out[mask]
+
+    amp = float(np.max(out_post) - np.min(out_post))
+    prom = max(spec.min_amplitude * 0.25, 1e-3)
+    peaks, _ = find_peaks(out_post, prominence=prom)
+    n_peaks = int(len(peaks))
+    period: float | None = float(np.mean(np.diff(t_post[peaks]))) if n_peaks >= 2 else None
+
+    period_ok = True
+    if baseline_period is not None and spec.period_tolerance is not None:
+        if period is None:
+            period_ok = False
+        else:
+            period_ok = abs(period - baseline_period) / baseline_period <= spec.period_tolerance
+
+    passed = (n_peaks >= spec.min_peaks) and (amp >= spec.min_amplitude) and period_ok
+
+    total_trace = np.sum(sim[mask, 1:], axis=1)
+    mean_burden = float(np.mean(total_trace))
+    max_burden = float(np.max(total_trace))
+
+    species_regimes: dict[str, dict[str, float | bool]] = {}
+    osc_count = 0
+    species_max: dict[str, float] = {}
+    for sid in floating:
+        vals = sim[mask, col[sid]]
+        lo, hi = float(np.min(vals)), float(np.max(vals))
+        species_max[sid] = hi
+        is_osc = (hi - lo) > max(0.05 * hi, 1e-3)
+        if is_osc:
+            osc_count += 1
+        species_regimes[sid] = {"min": lo, "max": hi, "covered": is_osc}
+
+    cov = CoverageReport(
+        input_coverage=1.0,
+        output_edge_coverage=1.0,
+        unique_transitions_tested=n_peaks,
+        species_regime_coverage=osc_count / len(floating) if floating else 1.0,
+        species_regimes=species_regimes,
+    )
+
+    return EvaluationReport(
+        spec_id=spec.id,
+        spec_name=spec.name,
+        spec_type=spec.type,
+        passed=passed,
+        coverage=cov,
+        peak_count=n_peaks,
+        amplitude=amp,
+        mean_period=period,
+        mean_burden=mean_burden,
+        max_burden=max_burden,
+        species_max=species_max,
+        trace_times=times,
+        trace_out=out,
+    )
+
+
+def evaluate_model(
+    spec: ModelSpec,
+    sbml_str: str | None = None,
+    input_subset: list[tuple[int, ...]] | None = None,
+    run_dynamic: bool = True,
+    baseline_period: float | None = None,
+) -> EvaluationReport:
+    """Evaluate any combinational or oscillator model defined by a ModelSpec."""
+    xml = sbml_str if sbml_str is not None else load_as_sbml(spec.model_path)
+    if spec.type == "combinational":
+        return _evaluate_combinational(spec, xml, input_subset=input_subset, run_dynamic=run_dynamic)
+    if spec.type == "oscillator":
+        return _evaluate_oscillator(spec, xml, baseline_period=baseline_period)
+    raise ValueError(f"Unsupported specification type: {spec.type}")
+
+
+def plot_combinational_comparison(
+    specs: list[ModelSpec], reports: list[EvaluationReport], out_path: Path
+) -> None:
+    """Plot steady-state truth-table bars and dynamic switching traces for combinational models."""
     out_path.parent.mkdir(parents=True, exist_ok=True)
     n = len(reports)
     fig, axes = plt.subplots(n, 2, figsize=(13.5, 3.8 * n))
+    if n == 1:
+        axes = np.array([axes])
 
-    for idx, rep in enumerate(reports):
-        spec = CIRCUITS[rep.circuit_id]
+    for idx, (spec, rep) in enumerate(zip(specs, reports)):
         ax_bar, ax_dyn = axes[idx]
-
-        # Levi graf: stacionarna tabela
         labels = ["".join(map(str, r.bits)) for r in rep.static_rows]
-        vals = [r.out_rpu for r in rep.static_rows]
+        vals = [r.out_val for r in rep.static_rows]
         colors = ["#2a9d8f" if r.expected == 1 else "#457b9d" for r in rep.static_rows]
+
         ax_bar.bar(labels, vals, color=colors, edgecolor="#1d3557", linewidth=0.8)
-        ax_bar.axhline(spec.output_threshold, color="#e63946", linestyle="--", linewidth=1.1)
+        ax_bar.axhline(spec.threshold, color="#e63946", linestyle="--", linewidth=1.1)
         ax_bar.set_title(
-            f"{rep.circuit_name} | ON/OFF={rep.on_off_ratio:.1f}x | Burden={rep.mean_burden_rpu:.2f} RPU"
+            f"{rep.spec_name} | ON/OFF={rep.on_off_ratio:.1f}x | Burden={rep.mean_burden:.2f}"
         )
-        ax_bar.set_ylabel("OUT [RPU]")
-        ax_bar.set_ylim(0, max(vals) * 1.18)
+        ax_bar.set_ylabel(spec.output)
+        ax_bar.set_ylim(0, max(vals) * 1.18 if vals else 1.0)
         ax_bar.grid(axis="y", alpha=0.25)
 
-        # Desni graf: dinamično zaporedje (z oznako morebitnih glitchev)
-        ax_dyn.plot(rep.dyn_times, rep.dyn_out, color="#1d3557", linewidth=1.7)
-        ax_dyn.axhline(spec.output_threshold, color="#e63946", linestyle="--", linewidth=1.1)
-        step_h = 15.0
-        for s in rep.dynamic_steps:
-            t0 = s.step_idx * step_h
-            if s.expected == 1:
-                ax_dyn.axvspan(t0, t0 + step_h, color="#2a9d8f", alpha=0.10)
-            if s.had_glitch:
-                ax_dyn.axvspan(t0, t0 + step_h, color="#e63946", alpha=0.22)
-        ax_dyn.set_title(
-            f"Dinamični prehodi ({rep.dynamic_pass_count}/{len(rep.dynamic_steps)} PASS, "
-            f"glitches={rep.glitch_count}, max t_settle={rep.max_settling_time_h:.1f} h)"
-        )
-        ax_dyn.set_ylabel("OUT [RPU]")
-        ax_dyn.set_ylim(0, max(rep.dyn_out) * 1.15)
+        if len(rep.trace_times) > 0:
+            ax_dyn.plot(rep.trace_times, rep.trace_out, color="#1d3557", linewidth=1.7)
+            ax_dyn.axhline(spec.threshold, color="#e63946", linestyle="--", linewidth=1.1)
+            for s in rep.dynamic_steps:
+                t0 = s.step_idx * spec.step_hours
+                if s.expected == 1:
+                    ax_dyn.axvspan(t0, t0 + spec.step_hours, color="#2a9d8f", alpha=0.10)
+                if s.had_glitch:
+                    ax_dyn.axvspan(t0, t0 + spec.step_hours, color="#e63946", alpha=0.22)
+            ax_dyn.set_title(
+                f"Dynamic transitions ({rep.dynamic_pass_count}/{len(rep.dynamic_steps)} PASS, "
+                f"glitches={rep.glitch_count}, max t_settle={rep.max_settling_time:.1f})"
+            )
+            ax_dyn.set_ylim(0, max(rep.trace_out) * 1.15)
+        else:
+            ax_dyn.text(0.5, 0.5, "Dynamic test skipped", ha="center", va="center")
+            ax_dyn.set_title("Dynamic transitions")
+        ax_dyn.set_ylabel(spec.output)
         ax_dyn.grid(axis="y", alpha=0.25)
         if idx == n - 1:
-            ax_bar.set_xlabel("Vhod (A, B, C)")
-            ax_dyn.set_xlabel("Čas [h]")
+            ax_bar.set_xlabel(f"Inputs ({', '.join(spec.input_names)})")
+            ax_dyn.set_xlabel("Time")
 
     plt.tight_layout()
     plt.savefig(out_path, dpi=160)
     plt.close(fig)
 
 
-def main() -> None:
-    reports: list[EvaluationReport] = []
-    print("=" * 102)
-    print(
-        f"{'Vezje':<30} {'Statični':<10} {'Dinamični':<11} {'Glitch':<8} "
-        f"{'ON/OFF':<9} {'t_settle':<10} {'Burden(avg/max)':<17} {'Pokritost(in/edge/gen)'}"
-    )
-    print("=" * 102)
-
-    for cid, spec in CIRCUITS.items():
-        rep = evaluate_circuit(spec)
-        reports.append(rep)
-        cov = rep.coverage
-        print(
-            f"{rep.circuit_name:<30} "
-            f"{rep.static_pass_count}/8{'':<7} "
-            f"{rep.dynamic_pass_count}/{len(rep.dynamic_steps):<8} "
-            f"{rep.glitch_count:<8} "
-            f"{rep.on_off_ratio:<8.1f}x "
-            f"{rep.max_settling_time_h:<8.2f}h "
-            f"{rep.mean_burden_rpu:.2f} / {rep.max_burden_rpu:.2f} RPU{'':<3} "
-            f"{cov.input_coverage*100:.0f}% / {cov.output_edge_coverage*100:.0f}% / {cov.species_regime_coverage*100:.0f}%"
-        )
-
-    print("=" * 102)
-    for rep in reports:
-        if rep.glitch_count > 0:
-            glitch_steps = [
-                f"{s.prev_bits}->{s.bits} (peak={s.glitch_peak_rpu:.3f})"
-                for s in rep.dynamic_steps
-                if s.had_glitch
-            ]
-            print(f"[OPOZORILO] {rep.circuit_name} ima prehodne sunke (glitches): {', '.join(glitch_steps)}")
-
-    out_fig = RESULTS_DIR / "maj3_all_variants.png"
-    plot_all_variants(reports, out_fig)
-    print(f"Primerjalni graf shranjen v: {out_fig}")
-
-
-if __name__ == "__main__":
-    main()
+def plot_oscillator_trace(spec: ModelSpec, rep: EvaluationReport, out_path: Path) -> None:
+    """Plot baseline output waveform for an oscillator model."""
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    fig, ax = plt.subplots(figsize=(8.0, 4.2))
+    ax.plot(rep.trace_times, rep.trace_out, color="#1d3557", linewidth=1.8)
+    ax.axvline(spec.burn_in, color="#e63946", linestyle="--", linewidth=1.1, label=f"burn-in ({spec.burn_in:.0f})")
+    period_str = f"{rep.mean_period:.1f}" if rep.mean_period is not None else "N/A"
+    ax.set_title(f"{spec.name} | peaks={rep.peak_count}, period={period_str}, amp={rep.amplitude:.1f}")
+    ax.set_xlabel("Time")
+    ax.set_ylabel(spec.output)
+    ax.legend(frameon=False)
+    ax.grid(alpha=0.25)
+    plt.tight_layout()
+    plt.savefig(out_path, dpi=160)
+    plt.close(fig)

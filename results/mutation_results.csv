@@ -1,315 +1,521 @@
-mutant_id,circuit_id,category,target,description,killed,static_pass,dynamic_pass,glitch_count,on_off_ratio,mean_burden_rpu,killed_by_static,killed_by_dynamic_only
-4gate__ko_G1,4gate,promoter_knockout,G1,"Popoln izpad promotorja G1 (ymax=0, ymin=0)",True,7,15,1,1.000083334289833,2.5093438439186135,True,False
-4gate__part_G1_50,4gate,promoter_partial,G1,Delna okvara G1 (ymax * 0.5),False,8,17,0,21.28580432595904,2.673655445202205,False,False
-4gate__part_G1_20,4gate,promoter_partial,G1,Delna okvara G1 (ymax * 0.2),False,8,17,0,21.285771587766437,2.3769835859686976,False,False
-4gate__delwire_A_to_G1,4gate,wire_delete,G1,Izbris povezave A -> G1,True,7,15,2,0.24855420490433572,3.8630803453650904,True,False
-4gate__delwire_B_to_G1,4gate,wire_delete,G1,Izbris povezave B -> G1,True,7,14,2,0.7918982832225613,3.8520691975485004,True,False
-4gate__flip_G1,4gate,regulation_flip,G1,Obrat regulacije na G1 (represija -> aktivacija),True,3,6,4,0.011679753522212484,4.190014215661677,True,False
-4gate__ct_C_to_G1_w25,4gate,crosstalk,G1,Crosstalk C --| G1 (utež 0.25),True,7,15,1,1.0103488923235786,3.013018977627082,True,False
-4gate__ct_C_to_G1_w50,4gate,crosstalk,G1,Crosstalk C --| G1 (utež 0.5),True,7,15,1,1.0008346928899698,3.0152451732340557,True,False
-4gate__ct_G2_to_G1_w25,4gate,crosstalk,G1,Crosstalk G2 --| G1 (utež 0.25),False,8,17,0,21.285858715416417,2.6775696465673366,False,False
-4gate__ct_G2_to_G1_w50,4gate,crosstalk,G1,Crosstalk G2 --| G1 (utež 0.5),False,8,17,0,21.28585854567794,2.675584354291117,False,False
-4gate__K_G1_x0p25,4gate,param_shift,G1,Premik praga K_G1 za 0.25x,False,8,17,0,21.285750780959642,3.1843666301094107,False,False
-4gate__K_G1_x0p5,4gate,param_shift,G1,Premik praga K_G1 za 0.5x,False,8,17,0,21.285757568450563,3.1848707958587723,False,False
-4gate__K_G1_x2p0,4gate,param_shift,G1,Premik praga K_G1 za 2.0x,False,8,17,0,21.28251342132519,3.1848581490126957,False,False
-4gate__K_G1_x4p0,4gate,param_shift,G1,Premik praga K_G1 za 4.0x,False,8,17,0,21.19932236962569,3.1839846472901554,False,False
-4gate__n_G1_soft,4gate,param_shift,G1,Zmehčan preklop n_G1: 3.9 -> 1.0,False,8,17,0,13.099163520553343,2.846789110120202,False,False
-4gate__leak_G1_x5,4gate,param_shift,G1,5x večje puščanje ymin_G1,False,8,17,0,20.401507283379384,2.9895940196709785,False,False
-4gate__slowdeg_G1_x0p3,4gate,param_shift,G1,Počasnejša razgradnja delta_G1 (0.3x),False,8,17,0,21.284115677407993,3.182424935067324,False,False
-4gate__ko_G2,4gate,promoter_knockout,G2,"Popoln izpad promotorja G2 (ymax=0, ymin=0)",True,7,15,1,0.9999297777943906,3.00573136367432,True,False
-4gate__part_G2_50,4gate,promoter_partial,G2,Delna okvara G2 (ymax * 0.5),False,8,17,0,21.284820090248306,2.9281713025550395,False,False
-4gate__part_G2_20,4gate,promoter_partial,G2,Delna okvara G2 (ymax * 0.2),False,8,17,0,6.663079017351808,2.8122130279832813,False,False
-4gate__delwire_B_to_G2,4gate,wire_delete,G2,Izbris povezave B -> G2,True,7,15,1,1.0000073549408195,3.3564509522518162,True,False
-4gate__delwire_C_to_G2,4gate,wire_delete,G2,Izbris povezave C -> G2,True,7,15,2,0.31362559213959285,3.3690745612838437,True,False
-4gate__flip_G2,4gate,regulation_flip,G2,Obrat regulacije na G2 (represija -> aktivacija),True,3,6,4,0.01477516964162672,3.2011031987575564,True,False
-4gate__ct_A_to_G2_w25,4gate,crosstalk,G2,Crosstalk A --| G2 (utež 0.25),True,7,15,1,1.0098576395186698,3.2607915274305315,True,False
-4gate__ct_A_to_G2_w50,4gate,crosstalk,G2,Crosstalk A --| G2 (utež 0.5),True,7,15,1,1.0011757987441405,3.2627314357176758,True,False
-4gate__ct_G1_to_G2_w25,4gate,crosstalk,G2,Crosstalk G1 --| G2 (utež 0.25),False,8,17,0,21.2858519675772,2.9232939302303786,False,False
-4gate__ct_G1_to_G2_w50,4gate,crosstalk,G2,Crosstalk G1 --| G2 (utež 0.5),False,8,17,0,21.285845080413935,2.921486981900233,False,False
-4gate__K_G2_x0p25,4gate,param_shift,G2,Premik praga K_G2 za 0.25x,False,8,17,0,21.2838306788196,3.15320314621022,False,False
-4gate__K_G2_x0p5,4gate,param_shift,G2,Premik praga K_G2 za 0.5x,False,8,17,0,21.284085397466427,3.1807203120008896,False,False
-4gate__K_G2_x2p0,4gate,param_shift,G2,Premik praga K_G2 za 2.0x,False,8,17,0,21.268655916283134,3.185281364043128,False,False
-4gate__K_G2_x4p0,4gate,param_shift,G2,Premik praga K_G2 za 4.0x,False,8,17,0,21.090349840336355,3.182952502762648,False,False
-4gate__n_G2_soft,4gate,param_shift,G2,Zmehčan preklop n_G2: 2.8 -> 1.0,False,8,17,0,19.111750208635627,3.0544513877293227,False,False
-4gate__leak_G2_x5,4gate,param_shift,G2,5x večje puščanje ymin_G2,False,8,17,0,21.628757042661302,3.1474602951350485,False,False
-4gate__slowdeg_G2_x0p3,4gate,param_shift,G2,Počasnejša razgradnja delta_G2 (0.3x),False,8,17,0,21.285236713698012,3.1836348163325177,False,False
-4gate__ko_G3,4gate,promoter_knockout,G3,"Popoln izpad promotorja G3 (ymax=0, ymin=0)",True,7,15,1,0.9998566065146489,3.3199917882504706,True,False
-4gate__part_G3_50,4gate,promoter_partial,G3,Delna okvara G3 (ymax * 0.5),False,8,17,0,6.037816683896243,3.125837173012253,False,False
-4gate__part_G3_20,4gate,promoter_partial,G3,Delna okvara G3 (ymax * 0.2),True,7,15,1,1.716549137958728,3.2095532352604623,True,False
-4gate__delwire_A_to_G3,4gate,wire_delete,G3,Izbris povezave A -> G3,True,7,15,1,1.0000080847781003,3.053066405875136,True,False
-4gate__delwire_C_to_G3,4gate,wire_delete,G3,Izbris povezave C -> G3,True,7,14,2,1.0000800752996768,3.053731187747431,True,False
-4gate__flip_G3,4gate,regulation_flip,G3,Obrat regulacije na G3 (represija -> aktivacija),True,3,6,4,0.04694388929993934,2.5935816897606863,True,False
-4gate__ct_B_to_G3_w25,4gate,crosstalk,G3,Crosstalk B --| G3 (utež 0.25),True,7,15,1,1.0058543484079463,3.4133640783436965,True,False
-4gate__ct_B_to_G3_w50,4gate,crosstalk,G3,Crosstalk B --| G3 (utež 0.5),True,7,15,1,1.0002918779953685,3.414659487738869,True,False
-4gate__ct_G1_to_G3_w25,4gate,crosstalk,G3,Crosstalk G1 --| G3 (utež 0.25),False,8,17,0,21.283704631804063,3.087033119763958,False,False
-4gate__ct_G1_to_G3_w50,4gate,crosstalk,G3,Crosstalk G1 --| G3 (utež 0.5),False,8,17,0,21.279222797508325,3.0862155921196885,False,False
-4gate__K_G3_x0p25,4gate,param_shift,G3,Premik praga K_G3 za 0.25x,False,8,17,0,21.18604411836807,3.184488601194342,False,False
-4gate__K_G3_x0p5,4gate,param_shift,G3,Premik praga K_G3 za 0.5x,False,8,17,0,21.27901670790102,3.1849202319702754,False,False
-4gate__K_G3_x2p0,4gate,param_shift,G3,Premik praga K_G3 za 2.0x,False,8,17,0,21.21046513038968,3.184159839018675,False,False
-4gate__K_G3_x4p0,4gate,param_shift,G3,Premik praga K_G3 za 4.0x,False,8,17,0,19.956452642536373,3.1648092356474224,False,False
-4gate__n_G3_soft,4gate,param_shift,G3,Zmehčan preklop n_G3: 3.4 -> 1.0,False,8,17,0,16.51011548894814,3.0748974783127547,False,False
-4gate__leak_G3_x5,4gate,param_shift,G3,5x večje puščanje ymin_G3,False,8,17,0,19.83606702416861,3.121146786751413,False,False
-4gate__slowdeg_G3_x0p3,4gate,param_shift,G3,Počasnejša razgradnja delta_G3 (0.3x),False,8,17,0,21.156896734386592,3.1845351598942297,False,False
-4gate__ko_OUT,4gate,promoter_knockout,OUT,"Popoln izpad promotorja OUT (ymax=0, ymin=0)",True,4,8,3,inf,1.7772699761989803,True,False
-4gate__part_OUT_50,4gate,promoter_partial,OUT,Delna okvara OUT (ymax * 0.5),False,8,17,0,17.403013096352044,2.4886254523280553,False,False
-4gate__part_OUT_20,4gate,promoter_partial,OUT,Delna okvara OUT (ymax * 0.2),True,4,8,3,11.250411190944162,2.0708611354590243,True,False
-4gate__delwire_G1_to_OUT,4gate,wire_delete,OUT,Izbris povezave G1 -> OUT,True,7,15,1,1.0000833633271762,3.549348871432649,True,False
-4gate__delwire_G2_to_OUT,4gate,wire_delete,OUT,Izbris povezave G2 -> OUT,True,7,15,1,0.9999296938082922,3.535346130174793,True,False
-4gate__delwire_G3_to_OUT,4gate,wire_delete,OUT,Izbris povezave G3 -> OUT,True,7,15,1,0.9998568367407744,3.527643556896292,True,False
-4gate__flip_OUT,4gate,regulation_flip,OUT,Obrat regulacije na OUT (represija -> aktivacija),True,0,0,5,0.025862642479722097,3.1996383344243036,True,False
-4gate__ct_A_to_OUT_w25,4gate,crosstalk,OUT,Crosstalk A --| OUT (utež 0.25),True,5,11,3,1.2346793649824888,2.2098627836766163,True,False
-4gate__ct_A_to_OUT_w50,4gate,crosstalk,OUT,Crosstalk A --| OUT (utež 0.5),True,5,11,3,0.4427247333648442,2.170808419626522,True,False
-4gate__ct_B_to_OUT_w25,4gate,crosstalk,OUT,Crosstalk B --| OUT (utež 0.25),True,5,10,3,1.775762782813741,2.1690998475899104,True,False
-4gate__ct_B_to_OUT_w50,4gate,crosstalk,OUT,Crosstalk B --| OUT (utež 0.5),True,5,10,3,0.9704388688488971,2.15369889860853,True,False
-4gate__K_OUT_x0p25,4gate,param_shift,OUT,Premik praga K_OUT za 0.25x,False,8,17,0,57.87350057605434,2.770255622714175,False,False
-4gate__K_OUT_x0p5,4gate,param_shift,OUT,Premik praga K_OUT za 0.5x,False,8,17,0,52.32340841838314,3.0886594527942064,False,False
-4gate__K_OUT_x2p0,4gate,param_shift,OUT,Premik praga K_OUT za 2.0x,False,8,17,0,5.75315164538087,3.2538094845965286,False,False
-4gate__K_OUT_x4p0,4gate,param_shift,OUT,Premik praga K_OUT za 4.0x,True,7,15,1,1.942208078245753,3.4110429032992284,True,False
-4gate__n_OUT_soft,4gate,param_shift,OUT,Zmehčan preklop n_OUT: 2.4 -> 1.0,False,8,17,0,4.030074889543939,3.111697550575082,False,False
-4gate__leak_OUT_x5,4gate,param_shift,OUT,5x večje puščanje ymin_OUT,False,8,17,0,11.250387939621028,3.2452199573412486,False,False
-4gate__slowdeg_OUT_x0p3,4gate,param_shift,OUT,Počasnejša razgradnja delta_OUT (0.3x),False,8,17,0,21.130733975921295,3.181642010864155,False,False
-cello_6gate__ko_G1,cello_6gate,promoter_knockout,G1,"Popoln izpad promotorja G1 (ymax=0, ymin=0)",True,7,15,1,1.0000001128157647,4.765746104591576,True,False
-cello_6gate__part_G1_50,cello_6gate,promoter_partial,G1,Delna okvara G1 (ymax * 0.5),False,8,17,0,29.42261126999944,5.076647071423072,False,False
-cello_6gate__part_G1_20,cello_6gate,promoter_partial,G1,Delna okvara G1 (ymax * 0.2),False,8,17,0,29.317993283315076,4.7696243637239375,False,False
-cello_6gate__delwire_A_to_G1,cello_6gate,wire_delete,G1,Izbris povezave A -> G1,True,7,15,2,1.0016107895897268,6.389254097931521,True,False
-cello_6gate__delwire_B_to_G1,cello_6gate,wire_delete,G1,Izbris povezave B -> G1,True,7,14,2,0.9992851482611685,6.587601125343657,True,False
-cello_6gate__flip_G1,cello_6gate,regulation_flip,G1,Obrat regulacije na G1 (represija -> aktivacija),True,3,6,4,0.033963268126148756,7.166972184420598,True,False
-cello_6gate__ct_C_to_G1_w25,cello_6gate,crosstalk,G1,Crosstalk C --| G1 (utež 0.25),True,7,15,1,1.0001501529705294,5.296236182645269,True,False
-cello_6gate__ct_C_to_G1_w50,cello_6gate,crosstalk,G1,Crosstalk C --| G1 (utež 0.5),True,7,15,1,1.0000099309633919,5.295333707457356,True,False
-cello_6gate__ct_G2_to_G1_w25,cello_6gate,crosstalk,G1,Crosstalk G2 --| G1 (utež 0.25),False,8,17,0,29.422610519270425,5.081270120875095,False,False
-cello_6gate__ct_G2_to_G1_w50,cello_6gate,crosstalk,G1,Crosstalk G2 --| G1 (utež 0.5),False,8,17,0,29.422610500733384,5.079278038513941,False,False
-cello_6gate__K_G1_x0p25,cello_6gate,param_shift,G1,Premik praga K_G1 za 0.25x,False,8,17,0,29.422611963843345,5.588544758418159,False,False
-cello_6gate__K_G1_x0p5,cello_6gate,param_shift,G1,Premik praga K_G1 za 0.5x,False,8,17,0,29.422611875891672,5.58905000023096,False,False
-cello_6gate__K_G1_x2p0,cello_6gate,param_shift,G1,Premik praga K_G1 za 2.0x,False,8,17,0,29.422572464859392,5.5891954440217,False,False
-cello_6gate__K_G1_x4p0,cello_6gate,param_shift,G1,Premik praga K_G1 za 4.0x,False,8,17,0,29.42226565513053,5.590710402739071,False,False
-cello_6gate__n_G1_soft,cello_6gate,param_shift,G1,Zmehčan preklop n_G1: 3.9 -> 1.0,False,8,17,0,25.293558469481347,5.517890821954883,False,False
-cello_6gate__leak_G1_x5,cello_6gate,param_shift,G1,5x večje puščanje ymin_G1,False,8,17,0,29.118133745140693,5.613216847698986,False,False
-cello_6gate__slowdeg_G1_x0p3,cello_6gate,param_shift,G1,Počasnejša razgradnja delta_G1 (0.3x),False,8,17,0,29.42269499238028,5.586518969441275,False,False
-cello_6gate__ko_G2,cello_6gate,promoter_knockout,G2,"Popoln izpad promotorja G2 (ymax=0, ymin=0)",True,7,15,1,0.9975395916405794,5.276939997063504,True,False
-cello_6gate__part_G2_50,cello_6gate,promoter_partial,G2,Delna okvara G2 (ymax * 0.5),False,8,17,0,29.391641479923532,5.32729907160304,False,False
-cello_6gate__part_G2_20,cello_6gate,promoter_partial,G2,Delna okvara G2 (ymax * 0.2),True,8,17,1,21.744991065238377,5.11424218270337,False,True
-cello_6gate__delwire_B_to_G2,cello_6gate,wire_delete,G2,Izbris povezave B -> G2,True,7,15,1,1.0000000030926992,6.089704233433011,True,False
-cello_6gate__delwire_C_to_G2,cello_6gate,wire_delete,G2,Izbris povezave C -> G2,True,7,15,2,1.0016044817938514,5.893262734367356,True,False
-cello_6gate__flip_G2,cello_6gate,regulation_flip,G2,Obrat regulacije na G2 (represija -> aktivacija),True,3,6,4,0.033883142739946026,6.17597195264864,True,False
-cello_6gate__ct_A_to_G2_w25,cello_6gate,crosstalk,G2,Crosstalk A --| G2 (utež 0.25),True,7,15,1,0.9976810183057746,5.5458610992520025,True,False
-cello_6gate__ct_A_to_G2_w50,cello_6gate,crosstalk,G2,Crosstalk A --| G2 (utež 0.5),True,7,15,1,0.9975541225087319,5.544925905094332,True,False
-cello_6gate__ct_G1_to_G2_w25,cello_6gate,crosstalk,G2,Crosstalk G1 --| G2 (utež 0.25),False,8,17,0,29.42256813976028,5.327374704672096,False,False
-cello_6gate__ct_G1_to_G2_w50,cello_6gate,crosstalk,G2,Crosstalk G1 --| G2 (utež 0.5),False,8,17,0,29.42252287529894,5.32554990057625,False,False
-cello_6gate__K_G2_x0p25,cello_6gate,param_shift,G2,Premik praga K_G2 za 0.25x,False,8,17,0,29.421986096114235,5.557078522725823,False,False
-cello_6gate__K_G2_x0p5,cello_6gate,param_shift,G2,Premik praga K_G2 za 0.5x,False,8,17,0,29.422543948061342,5.584788414633936,False,False
-cello_6gate__K_G2_x2p0,cello_6gate,param_shift,G2,Premik praga K_G2 za 2.0x,False,8,17,0,29.42257074472318,5.590162007740391,False,False
-cello_6gate__K_G2_x4p0,cello_6gate,param_shift,G2,Premik praga K_G2 za 4.0x,False,8,17,0,29.422354535715524,5.593349930772879,False,False
-cello_6gate__n_G2_soft,cello_6gate,param_shift,G2,Zmehčan preklop n_G2: 2.8 -> 1.0,False,8,17,0,29.37121983699976,5.5704822205421864,False,False
-cello_6gate__leak_G2_x5,cello_6gate,param_shift,G2,5x večje puščanje ymin_G2,False,8,17,0,29.394800134573664,5.606631452655801,False,False
-cello_6gate__slowdeg_G2_x0p3,cello_6gate,param_shift,G2,Počasnejša razgradnja delta_G2 (0.3x),False,8,17,0,29.42255912099641,5.587781678456242,False,False
-cello_6gate__ko_G3,cello_6gate,promoter_knockout,G3,"Popoln izpad promotorja G3 (ymax=0, ymin=0)",True,7,15,1,0.9999980812802282,5.377632555547645,True,False
-cello_6gate__part_G3_50,cello_6gate,promoter_partial,G3,Delna okvara G3 (ymax * 0.5),False,8,17,0,15.46658670246308,5.258340942312397,False,False
-cello_6gate__part_G3_20,cello_6gate,promoter_partial,G3,Delna okvara G3 (ymax * 0.2),True,7,15,1,3.7985145804906826,5.137761565536565,True,False
-cello_6gate__delwire_A_to_G3,cello_6gate,wire_delete,G3,Izbris povezave A -> G3,True,7,15,1,0.8852746094422941,5.8529586837475565,True,False
-cello_6gate__delwire_C_to_G3,cello_6gate,wire_delete,G3,Izbris povezave C -> G3,True,7,14,2,0.8844127770928106,5.855753524871352,True,False
-cello_6gate__flip_G3,cello_6gate,regulation_flip,G3,Obrat regulacije na G3 (represija -> aktivacija),True,3,6,4,0.02987452064966435,5.711080593611014,True,False
-cello_6gate__ct_B_to_G3_w25,cello_6gate,crosstalk,G3,Crosstalk B --| G3 (utež 0.25),True,7,15,1,1.0786431971196702,5.639826883394874,True,False
-cello_6gate__ct_B_to_G3_w50,cello_6gate,crosstalk,G3,Crosstalk B --| G3 (utež 0.5),True,7,15,1,1.0115312496486173,5.663443060152289,True,False
-cello_6gate__ct_G1_to_G3_w25,cello_6gate,crosstalk,G3,Crosstalk G1 --| G3 (utež 0.25),False,8,17,0,29.400596127099725,5.254155026751941,False,False
-cello_6gate__ct_G1_to_G3_w50,cello_6gate,crosstalk,G3,Crosstalk G1 --| G3 (utež 0.5),False,8,17,0,29.386105378427185,5.247679361065205,False,False
-cello_6gate__K_G3_x0p25,cello_6gate,param_shift,G3,Premik praga K_G3 za 0.25x,False,8,17,0,29.65047926742294,5.577432824378889,False,False
-cello_6gate__K_G3_x0p5,cello_6gate,param_shift,G3,Premik praga K_G3 za 0.5x,False,8,17,0,29.614976261118443,5.590874794346215,False,False
-cello_6gate__K_G3_x2p0,cello_6gate,param_shift,G3,Premik praga K_G3 za 2.0x,False,8,17,0,28.28273851451102,5.5628258588511885,False,False
-cello_6gate__K_G3_x4p0,cello_6gate,param_shift,G3,Premik praga K_G3 za 4.0x,False,8,17,0,20.900686860798633,5.391134974433546,False,False
-cello_6gate__n_G3_soft,cello_6gate,param_shift,G3,Zmehčan preklop n_G3: 2.4 -> 1.0,False,8,17,0,19.74457466985838,5.222593693200128,False,False
-cello_6gate__leak_G3_x5,cello_6gate,param_shift,G3,5x večje puščanje ymin_G3,False,8,17,0,24.267738030861928,5.321291031079934,False,False
-cello_6gate__slowdeg_G3_x0p3,cello_6gate,param_shift,G3,Počasnejša razgradnja delta_G3 (0.3x),False,8,17,0,29.426805776698572,5.587621957431182,False,False
-cello_6gate__ko_G4,cello_6gate,promoter_knockout,G4,"Popoln izpad promotorja G4 (ymax=0, ymin=0)",True,4,8,3,0.999354019182132,4.901813319193289,True,False
-cello_6gate__part_G4_50,cello_6gate,promoter_partial,G4,Delna okvara G4 (ymax * 0.5),False,8,17,0,16.417325331679343,4.738104691457963,False,False
-cello_6gate__part_G4_20,cello_6gate,promoter_partial,G4,Delna okvara G4 (ymax * 0.2),True,4,8,3,1.7925974428237557,4.460143046197853,True,False
-cello_6gate__delwire_G1_to_G4,cello_6gate,wire_delete,G4,Izbris povezave G1 -> G4,True,7,15,1,0.9999970584125228,5.8057529272828665,True,False
-cello_6gate__delwire_G2_to_G4,cello_6gate,wire_delete,G4,Izbris povezave G2 -> G4,True,7,15,1,0.997536434863389,5.806554584566367,True,False
-cello_6gate__flip_G4,cello_6gate,regulation_flip,G4,Obrat regulacije na G4 (represija -> aktivacija),True,2,4,5,0.03388295191541307,5.149655419693923,True,False
-cello_6gate__ct_A_to_G4_w25,cello_6gate,crosstalk,G4,Crosstalk A --| G4 (utež 0.25),True,5,11,3,1.0093514016447984,4.93208990658177,True,False
-cello_6gate__ct_A_to_G4_w50,cello_6gate,crosstalk,G4,Crosstalk A --| G4 (utež 0.5),True,5,11,3,1.0003100854894458,4.932793467836701,True,False
-cello_6gate__ct_B_to_G4_w25,cello_6gate,crosstalk,G4,Crosstalk B --| G4 (utež 0.25),True,5,10,3,1.0001574390688168,5.132087791249976,True,False
-cello_6gate__ct_B_to_G4_w50,cello_6gate,crosstalk,G4,Crosstalk B --| G4 (utež 0.5),True,5,10,3,0.9993407870564818,5.130729673036726,True,False
-cello_6gate__K_G4_x0p25,cello_6gate,param_shift,G4,Premik praga K_G4 za 0.25x,False,8,17,0,29.108990721830754,5.551694798504,False,False
-cello_6gate__K_G4_x0p5,cello_6gate,param_shift,G4,Premik praga K_G4 za 0.5x,False,8,17,0,29.39864361593533,5.585776726915656,False,False
-cello_6gate__K_G4_x2p0,cello_6gate,param_shift,G4,Premik praga K_G4 za 2.0x,False,8,17,0,29.392552665794074,5.589863819064782,False,False
-cello_6gate__K_G4_x4p0,cello_6gate,param_shift,G4,Premik praga K_G4 za 4.0x,False,8,17,0,27.152663403550097,5.574810554303233,False,False
-cello_6gate__n_G4_soft,cello_6gate,param_shift,G4,Zmehčan preklop n_G4: 3.4 -> 1.0,False,8,17,0,24.542846707682482,5.474022516325382,False,False
-cello_6gate__leak_G4_x5,cello_6gate,param_shift,G4,5x večje puščanje ymin_G4,False,8,17,0,28.590572070474167,5.5776431384449285,False,False
-cello_6gate__slowdeg_G4_x0p3,cello_6gate,param_shift,G4,Počasnejša razgradnja delta_G4 (0.3x),True,8,17,1,29.391067683339354,5.586406207181284,False,True
-cello_6gate__ko_G5,cello_6gate,promoter_knockout,G5,"Popoln izpad promotorja G5 (ymax=0, ymin=0)",True,6,13,2,0.9996656212387293,5.667770159543863,True,False
-cello_6gate__part_G5_50,cello_6gate,promoter_partial,G5,Delna okvara G5 (ymax * 0.5),False,8,17,0,12.02473313093667,5.211704104798794,False,False
-cello_6gate__part_G5_20,cello_6gate,promoter_partial,G5,Delna okvara G5 (ymax * 0.2),True,6,13,2,2.6686039526891103,5.21725986113361,True,False
-cello_6gate__delwire_G4_to_G5,cello_6gate,wire_delete,G5,Izbris povezave G4 -> G5,True,4,8,3,0.9993523228637554,5.405426872193935,True,False
-cello_6gate__flip_G5,cello_6gate,regulation_flip,G5,Obrat regulacije na G5 (represija -> aktivacija),True,2,4,5,0.03251816538630571,5.348645928524311,True,False
-cello_6gate__ct_A_to_G5_w25,cello_6gate,crosstalk,G5,Crosstalk A --| G5 (utež 0.25),True,7,15,1,1.0278395122706412,5.749682644703247,True,False
-cello_6gate__ct_A_to_G5_w50,cello_6gate,crosstalk,G5,Crosstalk A --| G5 (utež 0.5),True,7,15,1,0.9478147143937504,5.782913682129918,True,False
-cello_6gate__ct_B_to_G5_w25,cello_6gate,crosstalk,G5,Crosstalk B --| G5 (utež 0.25),False,8,17,0,29.67244117854813,5.640621064442747,False,False
-cello_6gate__ct_B_to_G5_w50,cello_6gate,crosstalk,G5,Crosstalk B --| G5 (utež 0.5),False,8,17,0,29.673493495269504,5.64348294005973,False,False
-cello_6gate__K_G5_x0p25,cello_6gate,param_shift,G5,Premik praga K_G5 za 0.25x,True,8,17,1,30.77590247788878,5.647751508436272,False,True
-cello_6gate__K_G5_x0p5,cello_6gate,param_shift,G5,Premik praga K_G5 za 0.5x,False,8,17,0,31.033632533882244,5.6534975713785744,False,False
-cello_6gate__K_G5_x2p0,cello_6gate,param_shift,G5,Premik praga K_G5 za 2.0x,False,8,17,0,16.42334372833333,4.988385182497015,False,False
-cello_6gate__K_G5_x4p0,cello_6gate,param_shift,G5,Premik praga K_G5 za 4.0x,True,4,8,3,2.694549838650724,4.69629106522917,True,False
-cello_6gate__n_G5_soft,cello_6gate,param_shift,G5,Zmehčan preklop n_G5: 2.6 -> 1.0,False,8,17,0,9.96286915528679,4.693364278958585,False,False
-cello_6gate__leak_G5_x5,cello_6gate,param_shift,G5,5x večje puščanje ymin_G5,False,8,17,0,15.371643171805635,4.941052610929762,False,False
-cello_6gate__slowdeg_G5_x0p3,cello_6gate,param_shift,G5,Počasnejša razgradnja delta_G5 (0.3x),False,8,17,0,29.294442069848678,5.585590297302188,False,False
-cello_6gate__ko_OUT,cello_6gate,promoter_knockout,OUT,"Popoln izpad promotorja OUT (ymax=0, ymin=0)",True,4,8,3,inf,3.814691082797304,True,False
-cello_6gate__part_OUT_50,cello_6gate,promoter_partial,OUT,Delna okvara OUT (ymax * 0.5),False,8,17,0,18.50517876292128,4.720897962549843,False,False
-cello_6gate__part_OUT_20,cello_6gate,promoter_partial,OUT,Delna okvara OUT (ymax * 0.2),True,4,8,3,8.794395018245364,4.199982004863499,True,False
-cello_6gate__delwire_G5_to_OUT,cello_6gate,wire_delete,OUT,Izbris povezave G5 -> OUT,True,6,13,2,0.9996657307575149,6.683919481680007,True,False
-cello_6gate__delwire_G3_to_OUT,cello_6gate,wire_delete,OUT,Izbris povezave G3 -> OUT,True,7,15,1,1.000000704068509,6.102940838966534,True,False
-cello_6gate__flip_OUT,cello_6gate,regulation_flip,OUT,Obrat regulacije na OUT (represija -> aktivacija),True,0,0,5,0.10874080627504568,5.910287880116826,True,False
-cello_6gate__ct_A_to_OUT_w25,cello_6gate,crosstalk,OUT,Crosstalk A --| OUT (utež 0.25),True,5,11,3,5.210829031423881,4.520805566108828,True,False
-cello_6gate__ct_A_to_OUT_w50,cello_6gate,crosstalk,OUT,Crosstalk A --| OUT (utež 0.5),True,5,11,3,1.8445407894738322,4.3709282416171815,True,False
-cello_6gate__ct_B_to_OUT_w25,cello_6gate,crosstalk,OUT,Crosstalk B --| OUT (utež 0.25),True,5,10,3,2.6134719831433517,4.410859188669702,True,False
-cello_6gate__ct_B_to_OUT_w50,cello_6gate,crosstalk,OUT,Crosstalk B --| OUT (utež 0.5),True,5,10,3,1.0717698086847747,4.342091169192684,True,False
-cello_6gate__K_OUT_x0p25,cello_6gate,param_shift,OUT,Premik praga K_OUT za 0.25x,False,8,17,0,13.728969988093828,4.360492614084878,False,False
-cello_6gate__K_OUT_x0p5,cello_6gate,param_shift,OUT,Premik praga K_OUT za 0.5x,False,8,17,0,30.738997014333904,5.0876640329320235,False,False
-cello_6gate__K_OUT_x2p0,cello_6gate,param_shift,OUT,Premik praga K_OUT za 2.0x,True,8,17,1,12.282532822597878,5.797811000782352,False,True
-cello_6gate__K_OUT_x4p0,cello_6gate,param_shift,OUT,Premik praga K_OUT za 4.0x,True,5,11,2,3.636355343846262,6.1047852093291,True,False
-cello_6gate__n_OUT_soft,cello_6gate,param_shift,OUT,Zmehčan preklop n_OUT: 2.4 -> 1.0,True,8,17,1,4.640463380589226,5.446059826243625,False,True
-cello_6gate__leak_OUT_x5,cello_6gate,param_shift,OUT,5x večje puščanje ymin_OUT,False,8,17,0,8.794395714671333,5.741145147139761,False,False
-cello_6gate__slowdeg_OUT_x0p3,cello_6gate,param_shift,OUT,Počasnejša razgradnja delta_OUT (0.3x),False,8,17,0,29.15944348274501,5.582418170078311,False,False
-redundant__ko_G1a,redundant,promoter_knockout,G1a,"Popoln izpad promotorja G1a (ymax=0, ymin=0)",False,8,17,0,31.935689863397428,4.80160134599648,False,False
-redundant__part_G1a_50,redundant,promoter_partial,G1a,Delna okvara G1a (ymax * 0.5),False,8,17,0,33.88816637764689,5.269381499729388,False,False
-redundant__part_G1a_20,redundant,promoter_partial,G1a,Delna okvara G1a (ymax * 0.2),False,8,17,0,33.888662173789776,4.963011565573778,False,False
-redundant__delwire_A_to_G1a,redundant,wire_delete,G1a,Izbris povezave A -> G1a,True,7,15,2,0.8971626315293213,6.418065811319355,True,False
-redundant__delwire_B_to_G1a,redundant,wire_delete,G1a,Izbris povezave B -> G1a,True,7,14,2,1.0930623775116406,6.408173540156539,True,False
-redundant__flip_G1a,redundant,regulation_flip,G1a,Obrat regulacije na G1a (represija -> aktivacija),True,4,8,3,0.8192086185909013,6.264661106964439,True,False
-redundant__ct_C_to_G1a_w25,redundant,crosstalk,G1a,Crosstalk C --| G1a (utež 0.25),False,8,17,0,31.009841349012458,5.275715283450699,False,False
-redundant__ct_C_to_G1a_w50,redundant,crosstalk,G1a,Crosstalk C --| G1a (utež 0.5),False,8,17,0,30.948427704775956,5.274727326336882,False,False
-redundant__ct_G1b_to_G1a_w25,redundant,crosstalk,G1a,Crosstalk G1b --| G1a (utež 0.25),False,8,17,0,30.985574728418765,4.766109104519501,False,False
-redundant__ct_G1b_to_G1a_w50,redundant,crosstalk,G1a,Crosstalk G1b --| G1a (utež 0.5),False,8,17,0,30.945654824461737,4.764823222633359,False,False
-redundant__K_G1a_x0p25,redundant,param_shift,G1a,Premik praga K_G1a za 0.25x,False,8,17,0,33.88897725794815,5.780683383194246,False,False
-redundant__K_G1a_x0p5,redundant,param_shift,G1a,Premik praga K_G1a za 0.5x,False,8,17,0,33.88887447462453,5.781186395979736,False,False
-redundant__K_G1a_x2p0,redundant,param_shift,G1a,Premik praga K_G1a za 2.0x,False,8,17,0,33.86442345682339,5.780986496339779,False,False
-redundant__K_G1a_x4p0,redundant,param_shift,G1a,Premik praga K_G1a za 4.0x,False,8,17,0,33.52027960852913,5.7776635820603826,False,False
-redundant__n_G1a_soft,redundant,param_shift,G1a,Zmehčan preklop n_G1a: 3.9 -> 1.0,False,8,17,0,22.090777335927093,5.489848225354338,False,False
-redundant__leak_G1a_x5,redundant,param_shift,G1a,5x večje puščanje ymin_G1a,False,8,17,0,28.756798949716618,5.588210261635407,False,False
-redundant__slowdeg_G1a_x0p3,redundant,param_shift,G1a,Počasnejša razgradnja delta_G1a (0.3x),False,8,17,0,33.89154544104158,5.7788379812413835,False,False
-redundant__ko_G1b,redundant,promoter_knockout,G1b,"Popoln izpad promotorja G1b (ymax=0, ymin=0)",False,8,17,0,35.8690128732489,5.147226015664289,False,False
-redundant__part_G1b_50,redundant,promoter_partial,G1b,Delna okvara G1b (ymax * 0.5),False,8,17,0,34.06205925439714,5.433807173735147,False,False
-redundant__part_G1b_20,redundant,promoter_partial,G1b,Delna okvara G1b (ymax * 0.2),False,8,17,0,34.16620708058739,5.2255527874579295,False,False
-redundant__delwire_A_to_G1b,redundant,wire_delete,G1b,Izbris povezave A -> G1b,True,7,15,2,1.0958667077070738,6.09009849794546,True,False
-redundant__delwire_B_to_G1b,redundant,wire_delete,G1b,Izbris povezave B -> G1b,True,7,14,2,1.3362933560406869,6.076817030503194,True,False
-redundant__flip_G1b,redundant,regulation_flip,G1b,Obrat regulacije na G1b (represija -> aktivacija),True,4,8,3,1.2228960902623598,5.613150448082587,True,False
-redundant__ct_C_to_G1b_w25,redundant,crosstalk,G1b,Crosstalk C --| G1b (utež 0.25),False,8,17,0,34.023947625477874,5.460783726633152,False,False
-redundant__ct_C_to_G1b_w50,redundant,crosstalk,G1b,Crosstalk C --| G1b (utež 0.5),False,8,17,0,34.096485642267,5.443297127379868,False,False
-redundant__ct_G1a_to_G1b_w25,redundant,crosstalk,G1b,Crosstalk G1a --| G1b (utež 0.25),False,8,17,0,33.88883788422737,5.10485783482921,False,False
-redundant__ct_G1a_to_G1b_w50,redundant,crosstalk,G1b,Crosstalk G1a --| G1b (utež 0.5),False,8,17,0,33.89032654930785,5.0928895097185585,False,False
-redundant__K_G1b_x0p25,redundant,param_shift,G1b,Premik praga K_G1b za 0.25x,False,8,17,0,34.21935514346842,5.783348959173364,False,False
-redundant__K_G1b_x0p5,redundant,param_shift,G1b,Premik praga K_G1b za 0.5x,False,8,17,0,34.16674108160801,5.784392041268983,False,False
-redundant__K_G1b_x2p0,redundant,param_shift,G1b,Premik praga K_G1b za 2.0x,False,8,17,0,32.37625818004022,5.762206163547015,False,False
-redundant__K_G1b_x4p0,redundant,param_shift,G1b,Premik praga K_G1b za 4.0x,False,8,17,0,24.453273830769522,5.6598487512115145,False,False
-redundant__n_G1b_soft,redundant,param_shift,G1b,Zmehčan preklop n_G1b: 2.4 -> 1.0,False,8,17,0,21.700604778757647,5.495643884740939,False,False
-redundant__leak_G1b_x5,redundant,param_shift,G1b,5x večje puščanje ymin_G1b,False,8,17,0,26.129475226551158,5.488999779495015,False,False
-redundant__slowdeg_G1b_x0p3,redundant,param_shift,G1b,Počasnejša razgradnja delta_G1b (0.3x),False,8,17,0,33.89486903303208,5.779745185822366,False,False
-redundant__ko_G2a,redundant,promoter_knockout,G2a,"Popoln izpad promotorja G2a (ymax=0, ymin=0)",False,8,17,0,34.31223533656464,5.273651128293672,False,False
-redundant__part_G2a_50,redundant,promoter_partial,G2a,Delna okvara G2a (ymax * 0.5),False,8,17,0,33.8954800702732,5.519631448405864,False,False
-redundant__part_G2a_20,redundant,promoter_partial,G2a,Delna okvara G2a (ymax * 0.2),False,8,17,0,33.90036274534689,5.362899468261068,False,False
-redundant__delwire_B_to_G2a,redundant,wire_delete,G2a,Izbris povezave B -> G2a,True,7,15,1,1.666221048983357,5.917360022487305,True,False
-redundant__delwire_C_to_G2a,redundant,wire_delete,G2a,Izbris povezave C -> G2a,True,7,15,2,1.3801561516838425,5.927852397588875,True,False
-redundant__flip_G2a,redundant,regulation_flip,G2a,Obrat regulacije na G2a (represija -> aktivacija),True,4,8,3,1.459692301778521,5.2938303024284075,True,False
-redundant__ct_A_to_G2a_w25,redundant,crosstalk,G2a,Crosstalk A --| G2a (utež 0.25),False,8,17,0,33.89558469842899,5.522444591318215,False,False
-redundant__ct_A_to_G2a_w50,redundant,crosstalk,G2a,Crosstalk A --| G2a (utež 0.5),False,8,17,0,33.899105480211226,5.521462920966557,False,False
-redundant__ct_G1a_to_G2a_w25,redundant,crosstalk,G2a,Crosstalk G1a --| G2a (utež 0.25),False,8,17,0,33.88743135045764,5.51951676226669,False,False
-redundant__ct_G1a_to_G2a_w50,redundant,crosstalk,G2a,Crosstalk G1a --| G2a (utež 0.5),False,8,17,0,33.88752197913261,5.517696305669739,False,False
-redundant__K_G2a_x0p25,redundant,param_shift,G2a,Premik praga K_G2a za 0.25x,False,8,17,0,33.90322865708768,5.749468732292841,False,False
-redundant__K_G2a_x0p5,redundant,param_shift,G2a,Premik praga K_G2a za 0.5x,False,8,17,0,33.90123408014814,5.777118150839588,False,False
-redundant__K_G2a_x2p0,redundant,param_shift,G2a,Premik praga K_G2a za 2.0x,False,8,17,0,33.79043259790038,5.780796647561438,False,False
-redundant__K_G2a_x4p0,redundant,param_shift,G2a,Premik praga K_G2a za 4.0x,False,8,17,0,33.10935088394453,5.773677827480413,False,False
-redundant__n_G2a_soft,redundant,param_shift,G2a,Zmehčan preklop n_G2a: 2.8 -> 1.0,False,8,17,0,28.585468255879654,5.6305608831378695,False,False
-redundant__leak_G2a_x5,redundant,param_shift,G2a,5x večje puščanje ymin_G2a,False,8,17,0,32.16568715874464,5.7169624102968,False,False
-redundant__slowdeg_G2a_x0p3,redundant,param_shift,G2a,Počasnejša razgradnja delta_G2a (0.3x),False,8,17,0,33.88887634314312,5.779968717317261,False,False
-redundant__ko_G2b,redundant,promoter_knockout,G2b,"Popoln izpad promotorja G2b (ymax=0, ymin=0)",False,8,17,0,26.566238773855975,4.993197757303333,False,False
-redundant__part_G2b_50,redundant,promoter_partial,G2b,Delna okvara G2b (ymax * 0.5),False,8,17,0,34.27186087443579,5.331781035290215,False,False
-redundant__part_G2b_20,redundant,promoter_partial,G2b,Delna okvara G2b (ymax * 0.2),False,8,17,0,31.405801637216694,5.063521660703236,False,False
-redundant__delwire_B_to_G2b,redundant,wire_delete,G2b,Izbris povezave B -> G2b,True,7,15,1,1.1489147507598159,6.28901738702109,True,False
-redundant__delwire_C_to_G2b,redundant,wire_delete,G2b,Izbris povezave C -> G2b,True,7,15,2,0.9302048476894776,6.361133242423586,True,False
-redundant__flip_G2b,redundant,regulation_flip,G2b,Obrat regulacije na G2b (represija -> aktivacija),True,4,8,3,0.7142242480100199,6.162351859673665,True,False
-redundant__ct_A_to_G2b_w25,redundant,crosstalk,G2b,Crosstalk A --| G2b (utež 0.25),False,8,17,0,25.60195847079343,5.349979230646778,False,False
-redundant__ct_A_to_G2b_w50,redundant,crosstalk,G2b,Crosstalk A --| G2b (utež 0.5),False,8,17,0,25.041692943200484,5.342270843461202,False,False
-redundant__ct_G1a_to_G2b_w25,redundant,crosstalk,G2b,Crosstalk G1a --| G2b (utež 0.25),False,8,17,0,33.88981109445563,5.3213073733815275,False,False
-redundant__ct_G1a_to_G2b_w50,redundant,crosstalk,G2b,Crosstalk G1a --| G2b (utež 0.5),False,8,17,0,33.8922690376211,5.2982366740526174,False,False
-redundant__K_G2b_x0p25,redundant,param_shift,G2b,Premik praga K_G2b za 0.25x,False,8,17,0,34.55676441147241,5.572756059573683,False,False
-redundant__K_G2b_x0p5,redundant,param_shift,G2b,Premik praga K_G2b za 0.5x,False,8,17,0,34.3924757884046,5.722399534184873,False,False
-redundant__K_G2b_x2p0,redundant,param_shift,G2b,Premik praga K_G2b za 2.0x,False,8,17,0,32.3044869455769,5.781769037348475,False,False
-redundant__K_G2b_x4p0,redundant,param_shift,G2b,Premik praga K_G2b za 4.0x,False,8,17,0,27.370434344660023,5.715144673099821,False,False
-redundant__n_G2b_soft,redundant,param_shift,G2b,Zmehčan preklop n_G2b: 1.6 -> 1.0,False,8,17,0,27.954010726011052,5.584105796050415,False,False
-redundant__leak_G2b_x5,redundant,param_shift,G2b,5x večje puščanje ymin_G2b,False,8,17,0,19.074108367697455,5.237706199897835,False,False
-redundant__slowdeg_G2b_x0p3,redundant,param_shift,G2b,Počasnejša razgradnja delta_G2b (0.3x),False,8,17,0,33.90261870072338,5.779502477880221,False,False
-redundant__ko_G3a,redundant,promoter_knockout,G3a,"Popoln izpad promotorja G3a (ymax=0, ymin=0)",False,8,17,0,28.370759145483053,5.605426986597137,False,False
-redundant__part_G3a_50,redundant,promoter_partial,G3a,Delna okvara G3a (ymax * 0.5),False,8,17,0,31.24437828025609,5.682356779414864,False,False
-redundant__part_G3a_20,redundant,promoter_partial,G3a,Delna okvara G3a (ymax * 0.2),False,8,17,0,29.305289186690636,5.623292296552459,False,False
-redundant__delwire_A_to_G3a,redundant,wire_delete,G3a,Izbris povezave A -> G3a,True,7,15,1,5.03554272847163,5.6357105980741515,True,False
-redundant__delwire_C_to_G3a,redundant,wire_delete,G3a,Izbris povezave C -> G3a,True,7,14,2,5.040115197342535,5.635685491912403,True,False
-redundant__flip_G3a,redundant,regulation_flip,G3a,Obrat regulacije na G3a (represija -> aktivacija),True,4,8,3,4.07195772122871,4.81237681390583,True,False
-redundant__ct_B_to_G3a_w25,redundant,crosstalk,G3a,Crosstalk B --| G3a (utež 0.25),False,8,17,0,27.9918588138546,5.685861743562299,False,False
-redundant__ct_B_to_G3a_w50,redundant,crosstalk,G3a,Crosstalk B --| G3a (utež 0.5),False,8,17,0,27.943743072023924,5.685320226993638,False,False
-redundant__ct_G1a_to_G3a_w25,redundant,crosstalk,G3a,Crosstalk G1a --| G3a (utež 0.25),False,8,17,0,33.88706644679783,5.6833211185005155,False,False
-redundant__ct_G1a_to_G3a_w50,redundant,crosstalk,G3a,Crosstalk G1a --| G3a (utež 0.5),False,8,17,0,33.88649793940679,5.6825017359448005,False,False
-redundant__K_G3a_x0p25,redundant,param_shift,G3a,Premik praga K_G3a za 0.25x,False,8,17,0,33.876204621566714,5.780972899355939,False,False
-redundant__K_G3a_x0p5,redundant,param_shift,G3a,Premik praga K_G3a za 0.5x,False,8,17,0,33.88786121568206,5.78144976124055,False,False
-redundant__K_G3a_x2p0,redundant,param_shift,G3a,Premik praga K_G3a za 2.0x,False,8,17,0,33.87012046311129,5.778121121877806,False,False
-redundant__K_G3a_x4p0,redundant,param_shift,G3a,Premik praga K_G3a za 4.0x,False,8,17,0,32.097896419062465,5.744940562786784,False,False
-redundant__n_G3a_soft,redundant,param_shift,G3a,Zmehčan preklop n_G3a: 3.4 -> 1.0,False,8,17,0,29.390697713441742,5.649924954636225,False,False
-redundant__leak_G3a_x5,redundant,param_shift,G3a,5x večje puščanje ymin_G3a,False,8,17,0,31.18465748100373,5.68803396726619,False,False
-redundant__slowdeg_G3a_x0p3,redundant,param_shift,G3a,Počasnejša razgradnja delta_G3a (0.3x),False,8,17,0,33.87321962186084,5.780802300885484,False,False
-redundant__ko_G3b,redundant,promoter_knockout,G3b,"Popoln izpad promotorja G3b (ymax=0, ymin=0)",False,8,17,0,6.574763907172382,5.338034577965654,False,False
-redundant__part_G3b_50,redundant,promoter_partial,G3b,Delna okvara G3b (ymax * 0.5),False,8,17,0,22.97008249839495,5.4760017627205455,False,False
-redundant__part_G3b_20,redundant,promoter_partial,G3b,Delna okvara G3b (ymax * 0.2),False,8,17,0,12.632423945664756,5.303580433962555,False,False
-redundant__delwire_A_to_G3b,redundant,wire_delete,G3b,Izbris povezave A -> G3b,True,7,15,1,1.2131513166403833,5.997982188412587,True,False
-redundant__delwire_C_to_G3b,redundant,wire_delete,G3b,Izbris povezave C -> G3b,True,7,14,2,1.2135033549726808,5.998937580471363,True,False
-redundant__flip_G3b,redundant,regulation_flip,G3b,Obrat regulacije na G3b (represija -> aktivacija),True,4,8,3,0.24019666694360722,5.497811585700222,True,False
-redundant__ct_B_to_G3b_w25,redundant,crosstalk,G3b,Crosstalk B --| G3b (utež 0.25),False,8,17,0,7.021108577000418,5.52703468732037,False,False
-redundant__ct_B_to_G3b_w50,redundant,crosstalk,G3b,Crosstalk B --| G3b (utež 0.5),False,8,17,0,6.768892354987319,5.527239419297123,False,False
-redundant__ct_G1a_to_G3b_w25,redundant,crosstalk,G3b,Crosstalk G1a --| G3b (utež 0.25),False,8,17,0,33.8723283666266,5.480820711550773,False,False
-redundant__ct_G1a_to_G3b_w50,redundant,crosstalk,G3b,Crosstalk G1a --| G3b (utež 0.5),False,8,17,0,33.84794374274319,5.47721955016655,False,False
-redundant__K_G3b_x0p25,redundant,param_shift,G3b,Premik praga K_G3b za 0.25x,False,8,17,0,33.565491709218534,5.769500026948293,False,False
-redundant__K_G3b_x0p5,redundant,param_shift,G3b,Premik praga K_G3b za 0.5x,False,8,17,0,33.860714921129684,5.7815941635038195,False,False
-redundant__K_G3b_x2p0,redundant,param_shift,G3b,Premik praga K_G3b za 2.0x,False,8,17,0,33.62539887939327,5.766016802638154,False,False
-redundant__K_G3b_x4p0,redundant,param_shift,G3b,Premik praga K_G3b za 4.0x,False,8,17,0,27.614409135942076,5.66619792543244,False,False
-redundant__n_G3b_soft,redundant,param_shift,G3b,Zmehčan preklop n_G3b: 2.6 -> 1.0,False,8,17,0,22.55306302417177,5.462120644631715,False,False
-redundant__leak_G3b_x5,redundant,param_shift,G3b,5x večje puščanje ymin_G3b,False,8,17,0,16.370477862871585,5.171674369732356,False,False
-redundant__slowdeg_G3b_x0p3,redundant,param_shift,G3b,Počasnejša razgradnja delta_G3b (0.3x),False,8,17,0,33.85186077201494,5.780283696658742,False,False
-redundant__ko_OUTa,redundant,promoter_knockout,OUTa,"Popoln izpad promotorja OUTa (ymax=0, ymin=0)",False,8,17,0,33.88734507095439,4.962239238594627,False,False
-redundant__part_OUTa_50,redundant,promoter_partial,OUTa,Delna okvara OUTa (ymax * 0.5),False,8,17,0,27.14581315736224,5.381866374857892,False,False
-redundant__part_OUTa_20,redundant,promoter_partial,OUTa,Delna okvara OUTa (ymax * 0.2),False,8,17,0,22.651331968406446,5.142263264294115,False,False
-redundant__delwire_G1a_to_OUTa,redundant,wire_delete,OUTa,Izbris povezave G1a -> OUTa,False,8,17,0,34.45933465672912,5.811406945968502,False,False
-redundant__delwire_G1b_to_OUTa,redundant,wire_delete,OUTa,Izbris povezave G1b -> OUTa,False,8,17,0,34.88091711558151,5.826421398828348,False,False
-redundant__delwire_G2a_to_OUTa,redundant,wire_delete,OUTa,Izbris povezave G2a -> OUTa,False,8,17,0,34.09991005222802,5.7922355189305055,False,False
-redundant__delwire_G2b_to_OUTa,redundant,wire_delete,OUTa,Izbris povezave G2b -> OUTa,False,8,17,0,31.92420125269189,5.868756942914866,False,False
-redundant__delwire_G3a_to_OUTa,redundant,wire_delete,OUTa,Izbris povezave G3a -> OUTa,False,8,17,0,30.85899842521736,5.797142961009801,False,False
-redundant__delwire_G3b_to_OUTa,redundant,wire_delete,OUTa,Izbris povezave G3b -> OUTa,False,8,17,0,10.612955556641706,5.898859402657598,False,False
-redundant__flip_OUTa,redundant,regulation_flip,OUTa,Obrat regulacije na OUTa (represija -> aktivacija),True,4,9,2,0.9999994461137689,6.078273752535036,True,False
-redundant__ct_A_to_OUTa_w25,redundant,crosstalk,OUTa,Crosstalk A --| OUTa (utež 0.25),False,8,17,0,19.875306928019064,5.285634404876488,False,False
-redundant__ct_A_to_OUTa_w50,redundant,crosstalk,OUTa,Crosstalk A --| OUTa (utež 0.5),False,8,17,0,18.044969048636062,5.220089835949728,False,False
-redundant__ct_B_to_OUTa_w25,redundant,crosstalk,OUTa,Crosstalk B --| OUTa (utež 0.25),False,8,17,0,20.0255462882082,5.231656244188086,False,False
-redundant__ct_B_to_OUTa_w50,redundant,crosstalk,OUTa,Crosstalk B --| OUTa (utež 0.5),False,8,17,0,19.611378350680187,5.200108494406966,False,False
-redundant__K_OUTa_x0p25,redundant,param_shift,OUTa,Premik praga K_OUTa za 0.25x,False,8,17,0,22.927146648162847,5.144116243587737,False,False
-redundant__K_OUTa_x0p5,redundant,param_shift,OUTa,Premik praga K_OUTa za 0.5x,False,8,17,0,29.727276709256543,5.460318554222859,False,False
-redundant__K_OUTa_x2p0,redundant,param_shift,OUTa,Premik praga K_OUTa za 2.0x,False,8,17,0,24.289522403640674,5.907749728509084,False,False
-redundant__K_OUTa_x4p0,redundant,param_shift,OUTa,Premik praga K_OUTa za 4.0x,False,8,17,0,9.770416377077545,5.9755520613744775,False,False
-redundant__n_OUTa_soft,redundant,param_shift,OUTa,Zmehčan preklop n_OUTa: 2.4 -> 1.0,False,8,17,0,10.072089976722513,5.676310334693376,False,False
-redundant__leak_OUTa_x5,redundant,param_shift,OUTa,5x večje puščanje ymin_OUTa,False,8,17,0,13.66193854896054,5.862356430520881,False,False
-redundant__slowdeg_OUTa_x0p3,redundant,param_shift,OUTa,Počasnejša razgradnja delta_OUT (0.3x),False,8,17,0,33.699223457459794,5.777816265450312,False,False
-redundant__ko_OUTb,redundant,promoter_knockout,OUTb,"Popoln izpad promotorja OUTb (ymax=0, ymin=0)",False,8,17,0,33.88734507095439,4.962239238594627,False,False
-redundant__part_OUTb_50,redundant,promoter_partial,OUTb,Delna okvara OUTb (ymax * 0.5),False,8,17,0,27.14581315736224,5.381866374857892,False,False
-redundant__part_OUTb_20,redundant,promoter_partial,OUTb,Delna okvara OUTb (ymax * 0.2),False,8,17,0,22.651331968406446,5.142263264294115,False,False
-redundant__delwire_G1a_to_OUTb,redundant,wire_delete,OUTb,Izbris povezave G1a -> OUTb,False,8,17,0,34.45933465672912,5.811406945968502,False,False
-redundant__delwire_G1b_to_OUTb,redundant,wire_delete,OUTb,Izbris povezave G1b -> OUTb,False,8,17,0,34.88091711558151,5.826421398828348,False,False
-redundant__delwire_G2a_to_OUTb,redundant,wire_delete,OUTb,Izbris povezave G2a -> OUTb,False,8,17,0,34.09991005222802,5.7922355189305055,False,False
-redundant__delwire_G2b_to_OUTb,redundant,wire_delete,OUTb,Izbris povezave G2b -> OUTb,False,8,17,0,31.92420125269189,5.868756942914866,False,False
-redundant__delwire_G3a_to_OUTb,redundant,wire_delete,OUTb,Izbris povezave G3a -> OUTb,False,8,17,0,30.85899842521736,5.797142961009801,False,False
-redundant__delwire_G3b_to_OUTb,redundant,wire_delete,OUTb,Izbris povezave G3b -> OUTb,False,8,17,0,10.612955556641706,5.898859402657598,False,False
-redundant__flip_OUTb,redundant,regulation_flip,OUTb,Obrat regulacije na OUTb (represija -> aktivacija),True,4,9,2,0.9999994461137689,6.078273752535036,True,False
-redundant__ct_A_to_OUTb_w25,redundant,crosstalk,OUTb,Crosstalk A --| OUTb (utež 0.25),False,8,17,0,19.875306928019064,5.285634404876488,False,False
-redundant__ct_A_to_OUTb_w50,redundant,crosstalk,OUTb,Crosstalk A --| OUTb (utež 0.5),False,8,17,0,18.044969048636062,5.220089835949728,False,False
-redundant__ct_B_to_OUTb_w25,redundant,crosstalk,OUTb,Crosstalk B --| OUTb (utež 0.25),False,8,17,0,20.0255462882082,5.231656244188086,False,False
-redundant__ct_B_to_OUTb_w50,redundant,crosstalk,OUTb,Crosstalk B --| OUTb (utež 0.5),False,8,17,0,19.611378350680187,5.200108494406966,False,False
-redundant__K_OUTb_x0p25,redundant,param_shift,OUTb,Premik praga K_OUTb za 0.25x,False,8,17,0,22.927146648162847,5.144116243587737,False,False
-redundant__K_OUTb_x0p5,redundant,param_shift,OUTb,Premik praga K_OUTb za 0.5x,False,8,17,0,29.727276709256543,5.460318554222859,False,False
-redundant__K_OUTb_x2p0,redundant,param_shift,OUTb,Premik praga K_OUTb za 2.0x,False,8,17,0,24.289522403640674,5.907749728509084,False,False
-redundant__K_OUTb_x4p0,redundant,param_shift,OUTb,Premik praga K_OUTb za 4.0x,False,8,17,0,9.770416377077545,5.9755520613744775,False,False
-redundant__n_OUTb_soft,redundant,param_shift,OUTb,Zmehčan preklop n_OUTb: 2.4 -> 1.0,False,8,17,0,10.072089976722513,5.676310334693376,False,False
-redundant__leak_OUTb_x5,redundant,param_shift,OUTb,5x večje puščanje ymin_OUTb,False,8,17,0,13.66193854896054,5.862356430520881,False,False
-redundant__slowdeg_OUTb_x0p3,redundant,param_shift,OUTb,Počasnejša razgradnja delta_OUT (0.3x),False,8,17,0,33.699223457459794,5.777816265450312,False,False
+mutant_id,spec_id,category,target,reaction_id,description,killed,static_pass,dynamic_pass,glitch_count,on_off_ratio,amplitude,mean_period,mean_burden,killed_by_static,killed_by_dynamic_only
+maj3_4gate__ko_prod_G1,maj3_4gate,reaction_knockout,G1,prod_G1,Popoln izpad tvorbe prod_G1 (-> G1),True,7,15,1,1.000083334289833,0.0,,2.5093438439186135,True,False
+maj3_4gate__part_prod_G1_50,maj3_4gate,reaction_partial,G1,prod_G1,Delna okvara prod_G1 (50 % moči),False,8,17,0,21.000102439026506,0.0,,2.6777786554193557,False,False
+maj3_4gate__part_prod_G1_20,maj3_4gate,reaction_partial,G1,prod_G1,Delna okvara prod_G1 (20 % moči),False,8,17,0,20.793536196325462,0.0,,2.3814128405423745,False,False
+maj3_4gate__delwire_A_to_prod_G1,maj3_4gate,wire_delete,G1,prod_G1,Izbris regulacije A -> G1 (prod_G1),True,7,15,2,0.24855420490433572,0.0,,3.8630803453650904,True,False
+maj3_4gate__delwire_B_to_prod_G1,maj3_4gate,wire_delete,G1,prod_G1,Izbris regulacije B -> G1 (prod_G1),True,7,14,2,0.7918982832225613,0.0,,3.8520691975485004,True,False
+maj3_4gate__flip_A_to_prod_G1,maj3_4gate,regulation_flip,G1,prod_G1,Obrat regulacije A -> G1 (prod_G1),True,6,13,3,0.03460959338065407,0.0,,2.4107385131354278,True,False
+maj3_4gate__flip_B_to_prod_G1,maj3_4gate,regulation_flip,G1,prod_G1,Obrat regulacije B -> G1 (prod_G1),True,7,15,1,0.4422221989226847,0.0,,2.358555121111512,True,False
+maj3_4gate__ct_C_to_prod_G1_w25,maj3_4gate,crosstalk,G1,prod_G1,"Crosstalk C --| G1 (prod_G1, w=0.25)",False,8,17,0,21.287586490998603,0.0,,2.9344862916158636,False,False
+maj3_4gate__ct_C_to_prod_G1_w50,maj3_4gate,crosstalk,G1,prod_G1,"Crosstalk C --| G1 (prod_G1, w=0.5)",False,8,17,0,21.28757054362322,0.0,,2.7925549092785014,False,False
+maj3_4gate__ct_G2_to_prod_G1_w25,maj3_4gate,crosstalk,G1,prod_G1,"Crosstalk G2 --| G1 (prod_G1, w=0.25)",False,8,17,0,21.285853264448235,0.0,,2.927509351278287,False,False
+maj3_4gate__ct_G2_to_prod_G1_w50,maj3_4gate,crosstalk,G1,prod_G1,"Crosstalk G2 --| G1 (prod_G1, w=0.5)",False,8,17,0,21.285836401808744,0.0,,2.7731737293364276,False,False
+maj3_4gate__ct_G3_to_prod_G1_w25,maj3_4gate,crosstalk,G1,prod_G1,"Crosstalk G3 --| G1 (prod_G1, w=0.25)",False,8,17,0,20.829197571562784,0.0,,2.927773010634655,False,False
+maj3_4gate__ct_G3_to_prod_G1_w50,maj3_4gate,crosstalk,G1,prod_G1,"Crosstalk G3 --| G1 (prod_G1, w=0.5)",False,8,17,0,20.55629771303691,0.0,,2.773416624580434,False,False
+maj3_4gate__ct_OUT_to_prod_G1_w25,maj3_4gate,crosstalk,G1,prod_G1,"Crosstalk OUT --| G1 (prod_G1, w=0.25)",False,8,17,0,21.459638307411353,0.0,,3.1910514439464164,False,False
+maj3_4gate__ct_OUT_to_prod_G1_w50,maj3_4gate,crosstalk,G1,prod_G1,"Crosstalk OUT --| G1 (prod_G1, w=0.5)",False,8,17,0,21.524424255946943,0.0,,3.192197271891352,False,False
+maj3_4gate__ko_prod_G2,maj3_4gate,reaction_knockout,G2,prod_G2,Popoln izpad tvorbe prod_G2 (-> G2),True,7,15,1,0.9999297777943906,0.0,,3.00573136367432,True,False
+maj3_4gate__part_prod_G2_50,maj3_4gate,reaction_partial,G2,prod_G2,Delna okvara prod_G2 (50 % moči),False,8,17,0,21.193653548845056,0.0,,2.930135951463882,False,False
+maj3_4gate__part_prod_G2_20,maj3_4gate,reaction_partial,G2,prod_G2,Delna okvara prod_G2 (20 % moči),False,8,17,0,6.696256934177955,0.0,,2.8150723485244304,False,False
+maj3_4gate__delwire_B_to_prod_G2,maj3_4gate,wire_delete,G2,prod_G2,Izbris regulacije B -> G2 (prod_G2),True,7,15,1,1.0000073549408195,0.0,,3.3564509522518162,True,False
+maj3_4gate__delwire_C_to_prod_G2,maj3_4gate,wire_delete,G2,prod_G2,Izbris regulacije C -> G2 (prod_G2),True,7,15,2,0.31362559213959285,0.0,,3.3690745612838437,True,False
+maj3_4gate__flip_B_to_prod_G2,maj3_4gate,regulation_flip,G2,prod_G2,Obrat regulacije B -> G2 (prod_G2),True,7,15,1,0.7232639228290054,0.0,,2.9304216093399598,True,False
+maj3_4gate__flip_C_to_prod_G2,maj3_4gate,regulation_flip,G2,prod_G2,Obrat regulacije C -> G2 (prod_G2),True,6,13,3,0.12468405827472603,0.0,,2.8147233513023497,True,False
+maj3_4gate__ct_A_to_prod_G2_w25,maj3_4gate,crosstalk,G2,prod_G2,"Crosstalk A --| G2 (prod_G2, w=0.25)",False,8,17,0,21.28585862817667,0.0,,3.0612516898661575,False,False
+maj3_4gate__ct_A_to_prod_G2_w50,maj3_4gate,crosstalk,G2,prod_G2,"Crosstalk A --| G2 (prod_G2, w=0.5)",False,8,17,0,6.662782244868821,0.0,,3.0249139145910586,False,False
+maj3_4gate__ct_G1_to_prod_G2_w25,maj3_4gate,crosstalk,G2,prod_G2,"Crosstalk G1 --| G2 (prod_G2, w=0.25)",False,8,17,0,21.28585473076297,0.0,,3.053409132278352,False,False
+maj3_4gate__ct_G1_to_prod_G2_w50,maj3_4gate,crosstalk,G2,prod_G2,"Crosstalk G1 --| G2 (prod_G2, w=0.5)",False,8,17,0,21.285842267631242,0.0,,2.9745114200046565,False,False
+maj3_4gate__ct_G3_to_prod_G2_w25,maj3_4gate,crosstalk,G2,prod_G2,"Crosstalk G3 --| G2 (prod_G2, w=0.25)",False,8,17,0,21.124660238232586,0.0,,3.0535089363073364,False,False
+maj3_4gate__ct_G3_to_prod_G2_w50,maj3_4gate,crosstalk,G2,prod_G2,"Crosstalk G3 --| G2 (prod_G2, w=0.5)",False,8,17,0,21.028090259977215,0.0,,2.974586928978677,False,False
+maj3_4gate__ct_OUT_to_prod_G2_w25,maj3_4gate,crosstalk,G2,prod_G2,"Crosstalk OUT --| G2 (prod_G2, w=0.25)",False,8,17,0,21.354923392653795,0.0,,3.187572441242682,False,False
+maj3_4gate__ct_OUT_to_prod_G2_w50,maj3_4gate,crosstalk,G2,prod_G2,"Crosstalk OUT --| G2 (prod_G2, w=0.5)",False,8,17,0,21.390178631762858,0.0,,3.188667249998056,False,False
+maj3_4gate__ko_prod_G3,maj3_4gate,reaction_knockout,G3,prod_G3,Popoln izpad tvorbe prod_G3 (-> G3),True,7,15,1,0.9998566065146489,0.0,,3.3199917882504706,True,False
+maj3_4gate__part_prod_G3_50,maj3_4gate,reaction_partial,G3,prod_G3,Delna okvara prod_G3 (50 % moči),False,8,17,0,6.065068886147983,0.0,,3.1282891014060974,False,False
+maj3_4gate__part_prod_G3_20,maj3_4gate,reaction_partial,G3,prod_G3,Delna okvara prod_G3 (20 % moči),True,7,15,1,1.7282364838868407,0.0,,3.2128926396919226,True,False
+maj3_4gate__delwire_A_to_prod_G3,maj3_4gate,wire_delete,G3,prod_G3,Izbris regulacije A -> G3 (prod_G3),True,7,15,1,1.0000080847781003,0.0,,3.053066405875136,True,False
+maj3_4gate__delwire_C_to_prod_G3,maj3_4gate,wire_delete,G3,prod_G3,Izbris regulacije C -> G3 (prod_G3),True,7,14,2,1.0000800752996768,0.0,,3.053731187747431,True,False
+maj3_4gate__flip_A_to_prod_G3,maj3_4gate,regulation_flip,G3,prod_G3,Obrat regulacije A -> G3 (prod_G3),True,6,13,2,0.07502600153409,0.0,,3.147892463403295,True,False
+maj3_4gate__flip_C_to_prod_G3,maj3_4gate,regulation_flip,G3,prod_G3,Obrat regulacije C -> G3 (prod_G3),True,6,12,3,0.06368324556406524,0.0,,3.158978851781871,True,False
+maj3_4gate__ct_B_to_prod_G3_w25,maj3_4gate,crosstalk,G3,prod_G3,"Crosstalk B --| G3 (prod_G3, w=0.25)",False,8,17,0,6.037728723509818,0.0,,3.178621522105216,False,False
+maj3_4gate__ct_B_to_prod_G3_w50,maj3_4gate,crosstalk,G3,prod_G3,"Crosstalk B --| G3 (prod_G3, w=0.5)",True,7,15,1,1.7165087898829339,0.0,,3.2935650000129977,True,False
+maj3_4gate__ct_G1_to_prod_G3_w25,maj3_4gate,crosstalk,G3,prod_G3,"Crosstalk G1 --| G3 (prod_G3, w=0.25)",False,8,17,0,21.28499272421539,0.0,,3.1342666286453547,False,False
+maj3_4gate__ct_G1_to_prod_G3_w50,maj3_4gate,crosstalk,G3,prod_G3,"Crosstalk G1 --| G3 (prod_G3, w=0.5)",False,8,17,0,21.28239452413032,0.0,,3.1038829822151253,False,False
+maj3_4gate__ct_G2_to_prod_G3_w25,maj3_4gate,crosstalk,G3,prod_G3,"Crosstalk G2 --| G3 (prod_G3, w=0.25)",False,8,17,0,21.28544741941826,0.0,,3.1342814361436275,False,False
+maj3_4gate__ct_G2_to_prod_G3_w50,maj3_4gate,crosstalk,G3,prod_G3,"Crosstalk G2 --| G3 (prod_G3, w=0.5)",False,8,17,0,21.284213085245334,0.0,,3.1039087375952343,False,False
+maj3_4gate__ct_OUT_to_prod_G3_w25,maj3_4gate,crosstalk,G3,prod_G3,"Crosstalk OUT --| G3 (prod_G3, w=0.25)",False,8,17,0,21.302552004197633,0.0,,3.1885077368868555,False,False
+maj3_4gate__ct_OUT_to_prod_G3_w50,maj3_4gate,crosstalk,G3,prod_G3,"Crosstalk OUT --| G3 (prod_G3, w=0.5)",False,8,17,0,21.101068933106305,0.0,,3.1896518693775473,False,False
+maj3_4gate__ko_prod_OUT,maj3_4gate,reaction_knockout,OUT,prod_OUT,Popoln izpad tvorbe prod_OUT (-> OUT),True,4,8,3,inf,0.0,,1.7772699761989803,True,False
+maj3_4gate__part_prod_OUT_50,maj3_4gate,reaction_partial,OUT,prod_OUT,Delna okvara prod_OUT (50 % moči),False,8,17,0,21.28588131197967,0.0,,2.4810858639927638,False,False
+maj3_4gate__part_prod_OUT_20,maj3_4gate,reaction_partial,OUT,prod_OUT,Delna okvara prod_OUT (20 % moči),True,4,8,3,21.285846304074724,0.0,,2.05879613052704,True,False
+maj3_4gate__delwire_G1_to_prod_OUT,maj3_4gate,wire_delete,OUT,prod_OUT,Izbris regulacije G1 -> OUT (prod_OUT),True,7,15,1,1.0000833633271762,0.0,,3.549348871432649,True,False
+maj3_4gate__delwire_G2_to_prod_OUT,maj3_4gate,wire_delete,OUT,prod_OUT,Izbris regulacije G2 -> OUT (prod_OUT),True,7,15,1,0.9999296938082922,0.0,,3.535346130174793,True,False
+maj3_4gate__delwire_G3_to_prod_OUT,maj3_4gate,wire_delete,OUT,prod_OUT,Izbris regulacije G3 -> OUT (prod_OUT),True,7,15,1,0.9998568367407744,0.0,,3.527643556896292,True,False
+maj3_4gate__flip_G1_to_prod_OUT,maj3_4gate,regulation_flip,OUT,prod_OUT,Obrat regulacije G1 -> OUT (prod_OUT),True,3,6,4,0.030366305136216302,0.0,,1.9275550808645372,True,False
+maj3_4gate__flip_G2_to_prod_OUT,maj3_4gate,regulation_flip,OUT,prod_OUT,Obrat regulacije G2 -> OUT (prod_OUT),True,3,6,4,0.016317810876278076,0.0,,2.033584439958037,True,False
+maj3_4gate__flip_G3_to_prod_OUT,maj3_4gate,regulation_flip,OUT,prod_OUT,Obrat regulacije G3 -> OUT (prod_OUT),True,3,6,4,0.012577430227878942,0.0,,2.1263598854739696,True,False
+maj3_4gate__ct_A_to_prod_OUT_w25,maj3_4gate,crosstalk,OUT,prod_OUT,"Crosstalk A --| OUT (prod_OUT, w=0.25)",False,8,17,0,10.64367114718318,0.0,,2.665398042900784,False,False
+maj3_4gate__ct_A_to_prod_OUT_w50,maj3_4gate,crosstalk,OUT,prod_OUT,"Crosstalk A --| OUT (prod_OUT, w=0.5)",True,5,11,3,4.257485661594378,0.0,,2.353694628129967,True,False
+maj3_4gate__ct_B_to_prod_OUT_w25,maj3_4gate,crosstalk,OUT,prod_OUT,"Crosstalk B --| OUT (prod_OUT, w=0.25)",False,8,17,0,21.28588131197967,0.0,,2.659856555153726,False,False
+maj3_4gate__ct_B_to_prod_OUT_w50,maj3_4gate,crosstalk,OUT,prod_OUT,"Crosstalk B --| OUT (prod_OUT, w=0.5)",True,5,10,3,13.563526407924298,0.0,,2.344829520180062,True,False
+maj3_4gate__ct_C_to_prod_OUT_w25,maj3_4gate,crosstalk,OUT,prod_OUT,"Crosstalk C --| OUT (prod_OUT, w=0.25)",False,8,17,0,10.643046191007757,0.0,,2.665937313435606,False,False
+maj3_4gate__ct_C_to_prod_OUT_w50,maj3_4gate,crosstalk,OUT,prod_OUT,"Crosstalk C --| OUT (prod_OUT, w=0.5)",True,5,10,3,4.2573554076112226,0.0,,2.3545490901057584,True,False
+maj3_4gate__param_K_G1_x0p5,maj3_4gate,param_shift,G1,,Parameter K_G1 * 0.5x,False,8,17,0,21.285757568450563,0.0,,3.1848707958587723,False,False
+maj3_4gate__param_K_G1_x2p0,maj3_4gate,param_shift,G1,,Parameter K_G1 * 2.0x,False,8,17,0,21.28251342132519,0.0,,3.1848581490126957,False,False
+maj3_4gate__param_K_G2_x0p5,maj3_4gate,param_shift,G2,,Parameter K_G2 * 0.5x,False,8,17,0,21.284085397466427,0.0,,3.1807203120008896,False,False
+maj3_4gate__param_K_G2_x2p0,maj3_4gate,param_shift,G2,,Parameter K_G2 * 2.0x,False,8,17,0,21.268655916283134,0.0,,3.185281364043128,False,False
+maj3_4gate__param_K_G3_x0p5,maj3_4gate,param_shift,G3,,Parameter K_G3 * 0.5x,False,8,17,0,21.27901670790102,0.0,,3.1849202319702754,False,False
+maj3_4gate__param_K_G3_x2p0,maj3_4gate,param_shift,G3,,Parameter K_G3 * 2.0x,False,8,17,0,21.21046513038968,0.0,,3.184159839018675,False,False
+maj3_4gate__param_K_OUT_x0p5,maj3_4gate,param_shift,OUT,,Parameter K_OUT * 0.5x,False,8,17,0,52.32340841838314,0.0,,3.0886594527942064,False,False
+maj3_4gate__param_K_OUT_x2p0,maj3_4gate,param_shift,OUT,,Parameter K_OUT * 2.0x,False,8,17,0,5.75315164538087,0.0,,3.2538094845965286,False,False
+maj3_4gate__param_delta_G1_x0p5,maj3_4gate,param_shift,G1,,Parameter delta_G1 * 0.5x,False,8,17,0,21.285817432854977,0.0,,3.184856756047956,False,False
+maj3_4gate__param_delta_G1_x2p0,maj3_4gate,param_shift,G1,,Parameter delta_G1 * 2.0x,False,8,17,0,21.285874662431315,0.0,,3.1849015842149715,False,False
+maj3_4gate__param_delta_G2_x0p5,maj3_4gate,param_shift,G2,,Parameter delta_G2 * 0.5x,False,8,17,0,21.285847503506183,0.0,,3.184878432999951,False,False
+maj3_4gate__param_delta_G2_x2p0,maj3_4gate,param_shift,G2,,Parameter delta_G2 * 2.0x,False,8,17,0,21.285873944045573,0.0,,3.18490185948874,False,False
+maj3_4gate__param_delta_G3_x0p5,maj3_4gate,param_shift,G3,,Parameter delta_G3 * 0.5x,False,8,17,0,21.282528385988524,0.0,,3.1848957454851323,False,False
+maj3_4gate__param_delta_G3_x2p0,maj3_4gate,param_shift,G3,,Parameter delta_G3 * 2.0x,False,8,17,0,21.28586842696584,0.0,,3.1849016978294373,False,False
+maj3_4gate__param_delta_OUT_x0p5,maj3_4gate,param_shift,OUT,,Parameter delta_OUT * 0.5x,False,8,17,0,21.280314600958313,0.0,,3.1848450852166432,False,False
+maj3_4gate__param_delta_OUT_x2p0,maj3_4gate,param_shift,OUT,,Parameter delta_OUT * 2.0x,False,8,17,0,21.285874909423395,0.0,,3.1849019387531476,False,False
+maj3_4gate__param_n_G1_x0p5,maj3_4gate,param_shift,G1,,Parameter n_G1 * 0.5x,False,8,17,0,21.22445922302652,0.0,,3.18037417177979,False,False
+maj3_4gate__param_n_G1_x2p0,maj3_4gate,param_shift,G1,,Parameter n_G1 * 2.0x,False,8,17,0,21.28575029378777,0.0,,3.1849072729813663,False,False
+maj3_4gate__param_n_G2_x0p5,maj3_4gate,param_shift,G2,,Parameter n_G2 * 0.5x,False,8,17,0,21.075694116657672,0.0,,3.1571086435356985,False,False
+maj3_4gate__param_n_G2_x2p0,maj3_4gate,param_shift,G2,,Parameter n_G2 * 2.0x,False,8,17,0,21.283788027671516,0.0,,3.18564946087146,False,False
+maj3_4gate__param_n_G3_x0p5,maj3_4gate,param_shift,G3,,Parameter n_G3 * 0.5x,False,8,17,0,20.66949198508006,0.0,,3.1763744092088446,False,False
+maj3_4gate__param_n_G3_x2p0,maj3_4gate,param_shift,G3,,Parameter n_G3 * 2.0x,False,8,17,0,21.28882056493453,0.0,,3.1849723652111956,False,False
+maj3_4gate__param_n_OUT_x0p5,maj3_4gate,param_shift,OUT,,Parameter n_OUT * 0.5x,False,8,17,0,5.207116090109126,0.0,,3.128620734019591,False,False
+maj3_4gate__param_n_OUT_x2p0,maj3_4gate,param_shift,OUT,,Parameter n_OUT * 2.0x,False,8,17,0,82.7199547471814,0.0,,3.1924115893449834,False,False
+maj3_4gate__param_ymax_G1_x0p5,maj3_4gate,param_shift,G1,,Parameter ymax_G1 * 0.5x,False,8,17,0,21.28580432595904,0.0,,2.673655445202205,False,False
+maj3_4gate__param_ymax_G1_x2p0,maj3_4gate,param_shift,G1,,Parameter ymax_G1 * 2.0x,False,8,17,0,21.285967988775433,0.0,,4.209622624569151,False,False
+maj3_4gate__param_ymax_G2_x0p5,maj3_4gate,param_shift,G2,,Parameter ymax_G2 * 0.5x,False,8,17,0,21.284820090248306,0.0,,2.9281713025550395,False,False
+maj3_4gate__param_ymax_G2_x2p0,maj3_4gate,param_shift,G2,,Parameter ymax_G2 * 2.0x,False,8,17,0,21.28428762097051,0.0,,3.708035042636811,False,False
+maj3_4gate__param_ymax_G3_x0p5,maj3_4gate,param_shift,G3,,Parameter ymax_G3 * 0.5x,False,8,17,0,6.037816683896243,0.0,,3.125837173012253,False,False
+maj3_4gate__param_ymax_G3_x2p0,maj3_4gate,param_shift,G3,,Parameter ymax_G3 * 2.0x,False,8,17,0,54.897577981529196,0.0,,3.37489550659317,False,False
+maj3_4gate__param_ymax_OUT_x0p5,maj3_4gate,param_shift,OUT,,Parameter ymax_OUT * 0.5x,False,8,17,0,17.403013096352044,0.0,,2.4886254523280553,False,False
+maj3_4gate__param_ymax_OUT_x2p0,maj3_4gate,param_shift,OUT,,Parameter ymax_OUT * 2.0x,False,8,17,0,23.959441496943995,0.0,,4.57745294474293,False,False
+maj3_4gate__param_ymin_G1_x0p5,maj3_4gate,param_shift,G1,,Parameter ymin_G1 * 0.5x,False,8,17,0,21.000174081332688,0.0,,3.189026684504287,False,False
+maj3_4gate__param_ymin_G1_x2p0,maj3_4gate,param_shift,G1,,Parameter ymin_G1 * 2.0x,False,8,17,0,21.604232102551393,0.0,,3.1620624842776874,False,False
+maj3_4gate__param_ymin_G2_x0p5,maj3_4gate,param_shift,G2,,Parameter ymin_G2 * 0.5x,False,8,17,0,21.194716165955647,0.0,,3.186873133662139,False,False
+maj3_4gate__param_ymin_G2_x2p0,maj3_4gate,param_shift,G2,,Parameter ymin_G2 * 2.0x,False,8,17,0,21.437595012460772,0.0,,3.1791733415918078,False,False
+maj3_4gate__param_ymin_G3_x0p5,maj3_4gate,param_shift,G3,,Parameter ymin_G3 * 0.5x,False,8,17,0,21.382217369209933,0.0,,3.18737335948192,False,False
+maj3_4gate__param_ymin_G3_x2p0,maj3_4gate,param_shift,G3,,Parameter ymin_G3 * 2.0x,False,8,17,0,21.036683981370654,0.0,,3.1763025408530865,False,False
+maj3_4gate__param_ymin_OUT_x0p5,maj3_4gate,param_shift,OUT,,Parameter ymin_OUT * 0.5x,False,8,17,0,23.959439473058755,0.0,,3.1773617003935852,False,False
+maj3_4gate__param_ymin_OUT_x2p0,maj3_4gate,param_shift,OUT,,Parameter ymin_OUT * 2.0x,False,8,17,0,17.40297893641941,0.0,,3.1999816911338144,False,False
+maj3_cello_6gate__ko_prod_G1,maj3_cello_6gate,reaction_knockout,G1,prod_G1,Popoln izpad tvorbe prod_G1 (-> G1),True,7,15,1,1.0000001128157647,0.0,,4.765746104591576,True,False
+maj3_cello_6gate__part_prod_G1_50,maj3_cello_6gate,reaction_partial,G1,prod_G1,Delna okvara prod_G1 (50 % moči),False,8,17,0,29.424751857570794,0.0,,5.069417859274825,False,False
+maj3_cello_6gate__part_prod_G1_20,maj3_cello_6gate,reaction_partial,G1,prod_G1,Delna okvara prod_G1 (20 % moči),False,8,17,0,29.320557585337628,0.0,,4.7579504058205435,False,False
+maj3_cello_6gate__delwire_A_to_prod_G1,maj3_cello_6gate,wire_delete,G1,prod_G1,Izbris regulacije A -> G1 (prod_G1),True,7,15,2,1.0016107895897268,0.0,,6.389254097931521,True,False
+maj3_cello_6gate__delwire_B_to_prod_G1,maj3_cello_6gate,wire_delete,G1,prod_G1,Izbris regulacije B -> G1 (prod_G1),True,7,14,2,0.9992851482611685,0.0,,6.587601125343657,True,False
+maj3_cello_6gate__flip_A_to_prod_G1,maj3_cello_6gate,regulation_flip,G1,prod_G1,Obrat regulacije A -> G1 (prod_G1),True,6,13,3,0.03409830573629523,0.0,,4.80430707293161,True,False
+maj3_cello_6gate__flip_B_to_prod_G1,maj3_cello_6gate,regulation_flip,G1,prod_G1,Obrat regulacije B -> G1 (prod_G1),True,7,15,1,0.775221713536125,0.0,,4.694651439126204,True,False
+maj3_cello_6gate__ct_C_to_prod_G1_w25,maj3_cello_6gate,crosstalk,G1,prod_G1,"Crosstalk C --| G1 (prod_G1, w=0.25)",False,8,17,0,29.4247524393834,0.0,,5.329318928005514,False,False
+maj3_cello_6gate__ct_C_to_prod_G1_w50,maj3_cello_6gate,crosstalk,G1,prod_G1,"Crosstalk C --| G1 (prod_G1, w=0.5)",False,8,17,0,29.320557585337628,0.0,,5.173804002668149,False,False
+maj3_cello_6gate__ct_G2_to_prod_G1_w25,maj3_cello_6gate,crosstalk,G1,prod_G1,"Crosstalk G2 --| G1 (prod_G1, w=0.25)",False,8,17,0,29.422572356038547,0.0,,5.331588640050995,False,False
+maj3_cello_6gate__ct_G2_to_prod_G1_w50,maj3_cello_6gate,crosstalk,G1,prod_G1,"Crosstalk G2 --| G1 (prod_G1, w=0.5)",False,8,17,0,29.422540455770285,0.0,,5.177082486273162,False,False
+maj3_cello_6gate__ct_G3_to_prod_G1_w25,maj3_cello_6gate,crosstalk,G1,prod_G1,"Crosstalk G3 --| G1 (prod_G1, w=0.25)",False,8,17,0,29.42261175663688,0.0,,5.331532054553209,False,False
+maj3_cello_6gate__ct_G3_to_prod_G1_w50,maj3_cello_6gate,crosstalk,G1,prod_G1,"Crosstalk G3 --| G1 (prod_G1, w=0.5)",False,8,17,0,29.42261533336066,0.0,,5.176773889767839,False,False
+maj3_cello_6gate__ct_G4_to_prod_G1_w25,maj3_cello_6gate,crosstalk,G1,prod_G1,"Crosstalk G4 --| G1 (prod_G1, w=0.25)",False,8,17,0,29.42484326648363,0.0,,5.582947195915476,False,False
+maj3_cello_6gate__ct_G4_to_prod_G1_w50,maj3_cello_6gate,crosstalk,G1,prod_G1,"Crosstalk G4 --| G1 (prod_G1, w=0.5)",False,8,17,0,29.42522279841864,0.0,,5.578765096123497,False,False
+maj3_cello_6gate__ct_G5_to_prod_G1_w25,maj3_cello_6gate,crosstalk,G1,prod_G1,"Crosstalk G5 --| G1 (prod_G1, w=0.25)",False,8,17,0,29.42258924445134,0.0,,5.075393703637397,False,False
+maj3_cello_6gate__ct_G5_to_prod_G1_w50,maj3_cello_6gate,crosstalk,G1,prod_G1,"Crosstalk G5 --| G1 (prod_G1, w=0.5)",False,8,17,0,29.323080472012133,0.0,,4.768253492371703,False,False
+maj3_cello_6gate__ct_OUT_to_prod_G1_w25,maj3_cello_6gate,crosstalk,G1,prod_G1,"Crosstalk OUT --| G1 (prod_G1, w=0.25)",False,8,17,0,29.42483413360061,0.0,,5.583503256858039,False,False
+maj3_cello_6gate__ct_OUT_to_prod_G1_w50,maj3_cello_6gate,crosstalk,G1,prod_G1,"Crosstalk OUT --| G1 (prod_G1, w=0.5)",False,8,17,0,29.425212029253192,0.0,,5.578015054662856,False,False
+maj3_cello_6gate__ko_prod_G2,maj3_cello_6gate,reaction_knockout,G2,prod_G2,Popoln izpad tvorbe prod_G2 (-> G2),True,7,15,1,0.9975395916405794,0.0,,5.276939997063504,True,False
+maj3_cello_6gate__part_prod_G2_50,maj3_cello_6gate,reaction_partial,G2,prod_G2,Delna okvara prod_G2 (50 % moči),False,8,17,0,29.392655748281115,0.0,,5.324800526935587,False,False
+maj3_cello_6gate__part_prod_G2_20,maj3_cello_6gate,reaction_partial,G2,prod_G2,Delna okvara prod_G2 (20 % moči),True,8,17,1,21.74527872922537,0.0,,5.110219786481302,False,True
+maj3_cello_6gate__delwire_B_to_prod_G2,maj3_cello_6gate,wire_delete,G2,prod_G2,Izbris regulacije B -> G2 (prod_G2),True,7,15,1,1.0000000030926992,0.0,,6.089704233433011,True,False
+maj3_cello_6gate__delwire_C_to_prod_G2,maj3_cello_6gate,wire_delete,G2,prod_G2,Izbris regulacije C -> G2 (prod_G2),True,7,15,2,1.0016044817938514,0.0,,5.893262734367356,True,False
+maj3_cello_6gate__flip_B_to_prod_G2,maj3_cello_6gate,regulation_flip,G2,prod_G2,Obrat regulacije B -> G2 (prod_G2),True,7,15,1,0.9760668550079272,0.0,,5.285391180725142,True,False
+maj3_cello_6gate__flip_C_to_prod_G2,maj3_cello_6gate,regulation_flip,G2,prod_G2,Obrat regulacije C -> G2 (prod_G2),True,6,13,3,0.03949249214402813,0.0,,5.148780999271542,True,False
+maj3_cello_6gate__ct_A_to_prod_G2_w25,maj3_cello_6gate,crosstalk,G2,prod_G2,"Crosstalk A --| G2 (prod_G2, w=0.25)",False,8,17,0,29.391638245885858,0.0,,5.457159451292398,False,False
+maj3_cello_6gate__ct_A_to_prod_G2_w50,maj3_cello_6gate,crosstalk,G2,prod_G2,"Crosstalk A --| G2 (prod_G2, w=0.5)",True,8,17,1,21.744186197213274,0.0,,5.321998761829179,False,True
+maj3_cello_6gate__ct_G1_to_prod_G2_w25,maj3_cello_6gate,crosstalk,G2,prod_G2,"Crosstalk G1 --| G2 (prod_G2, w=0.25)",False,8,17,0,29.422610435725144,0.0,,5.457561776253752,False,False
+maj3_cello_6gate__ct_G1_to_prod_G2_w50,maj3_cello_6gate,crosstalk,G2,prod_G2,"Crosstalk G1 --| G2 (prod_G2, w=0.5)",False,8,17,0,29.422610054407254,0.0,,5.37862954987793,False,False
+maj3_cello_6gate__ct_G3_to_prod_G2_w25,maj3_cello_6gate,crosstalk,G2,prod_G2,"Crosstalk G3 --| G2 (prod_G2, w=0.25)",False,8,17,0,29.422609745027522,0.0,,5.457551716299719,False,False
+maj3_cello_6gate__ct_G3_to_prod_G2_w50,maj3_cello_6gate,crosstalk,G2,prod_G2,"Crosstalk G3 --| G2 (prod_G2, w=0.5)",False,8,17,0,29.42260728736032,0.0,,5.378524369043282,False,False
+maj3_cello_6gate__ct_G4_to_prod_G2_w25,maj3_cello_6gate,crosstalk,G2,prod_G2,"Crosstalk G4 --| G2 (prod_G2, w=0.25)",False,8,17,0,29.42366103705771,0.0,,5.586923039910211,False,False
+maj3_cello_6gate__ct_G4_to_prod_G2_w50,maj3_cello_6gate,crosstalk,G2,prod_G2,"Crosstalk G4 --| G2 (prod_G2, w=0.5)",False,8,17,0,29.424109175029066,0.0,,5.585391037724192,False,False
+maj3_cello_6gate__ct_G5_to_prod_G2_w25,maj3_cello_6gate,crosstalk,G2,prod_G2,"Crosstalk G5 --| G2 (prod_G2, w=0.25)",False,8,17,0,29.391825215386934,0.0,,5.3270284723040415,False,False
+maj3_cello_6gate__ct_G5_to_prod_G2_w50,maj3_cello_6gate,crosstalk,G2,prod_G2,"Crosstalk G5 --| G2 (prod_G2, w=0.5)",False,8,17,0,26.576574636390337,0.0,,5.158163262913844,False,False
+maj3_cello_6gate__ct_OUT_to_prod_G2_w25,maj3_cello_6gate,crosstalk,G2,prod_G2,"Crosstalk OUT --| G2 (prod_G2, w=0.25)",False,8,17,0,29.423619224762415,0.0,,5.587011508565299,False,False
+maj3_cello_6gate__ct_OUT_to_prod_G2_w50,maj3_cello_6gate,crosstalk,G2,prod_G2,"Crosstalk OUT --| G2 (prod_G2, w=0.5)",False,8,17,0,29.424098864039973,0.0,,5.58470672149169,False,False
+maj3_cello_6gate__ko_prod_G3,maj3_cello_6gate,reaction_knockout,G3,prod_G3,Popoln izpad tvorbe prod_G3 (-> G3),True,7,15,1,0.9999980812802282,0.0,,5.377632555547645,True,False
+maj3_cello_6gate__part_prod_G3_50,maj3_cello_6gate,reaction_partial,G3,prod_G3,Delna okvara prod_G3 (50 % moči),False,8,17,0,15.773780721890247,0.0,,5.281181720779143,False,False
+maj3_cello_6gate__part_prod_G3_20,maj3_cello_6gate,reaction_partial,G3,prod_G3,Delna okvara prod_G3 (20 % moči),True,7,15,1,3.9133544006808036,0.0,,5.172231027979334,True,False
+maj3_cello_6gate__delwire_A_to_prod_G3,maj3_cello_6gate,wire_delete,G3,prod_G3,Izbris regulacije A -> G3 (prod_G3),True,7,15,1,0.8852746094422941,0.0,,5.8529586837475565,True,False
+maj3_cello_6gate__delwire_C_to_prod_G3,maj3_cello_6gate,wire_delete,G3,prod_G3,Izbris regulacije C -> G3 (prod_G3),True,7,14,2,0.8844127770928106,0.0,,5.855753524871352,True,False
+maj3_cello_6gate__flip_A_to_prod_G3,maj3_cello_6gate,regulation_flip,G3,prod_G3,Obrat regulacije A -> G3 (prod_G3),True,6,13,2,0.05161502313648359,0.0,,5.309776327082979,True,False
+maj3_cello_6gate__flip_C_to_prod_G3,maj3_cello_6gate,regulation_flip,G3,prod_G3,Obrat regulacije C -> G3 (prod_G3),True,6,12,3,0.04422021067559009,0.0,,5.3613621695798415,True,False
+maj3_cello_6gate__ct_B_to_prod_G3_w25,maj3_cello_6gate,crosstalk,G3,prod_G3,"Crosstalk B --| G3 (prod_G3, w=0.25)",False,8,17,0,15.517045855276859,0.0,,5.452454466103388,False,False
+maj3_cello_6gate__ct_B_to_prod_G3_w50,maj3_cello_6gate,crosstalk,G3,prod_G3,"Crosstalk B --| G3 (prod_G3, w=0.5)",True,7,15,1,3.7992493362587103,0.0,,5.445735136684448,True,False
+maj3_cello_6gate__ct_G1_to_prod_G3_w25,maj3_cello_6gate,crosstalk,G3,prod_G3,"Crosstalk G1 --| G3 (prod_G3, w=0.25)",False,8,17,0,29.238336103324475,0.0,,5.413111038482301,False,False
+maj3_cello_6gate__ct_G1_to_prod_G3_w50,maj3_cello_6gate,crosstalk,G3,prod_G3,"Crosstalk G1 --| G3 (prod_G3, w=0.5)",False,8,17,0,29.114211417676326,0.0,,5.308491628341256,False,False
+maj3_cello_6gate__ct_G2_to_prod_G3_w25,maj3_cello_6gate,crosstalk,G3,prod_G3,"Crosstalk G2 --| G3 (prod_G3, w=0.25)",False,8,17,0,29.226716039198173,0.0,,5.413218178046444,False,False
+maj3_cello_6gate__ct_G2_to_prod_G3_w50,maj3_cello_6gate,crosstalk,G3,prod_G3,"Crosstalk G2 --| G3 (prod_G3, w=0.5)",False,8,17,0,29.10827549860505,0.0,,5.308671599658509,False,False
+maj3_cello_6gate__ct_G4_to_prod_G3_w25,maj3_cello_6gate,crosstalk,G3,prod_G3,"Crosstalk G4 --| G3 (prod_G3, w=0.25)",False,8,17,0,15.773829693038746,0.0,,5.459222488532139,False,False
+maj3_cello_6gate__ct_G4_to_prod_G3_w50,maj3_cello_6gate,crosstalk,G3,prod_G3,"Crosstalk G4 --| G3 (prod_G3, w=0.5)",True,7,15,1,3.9133639354693193,0.0,,5.455972541622462,True,False
+maj3_cello_6gate__ct_G5_to_prod_G3_w25,maj3_cello_6gate,crosstalk,G3,prod_G3,"Crosstalk G5 --| G3 (prod_G3, w=0.25)",False,8,17,0,29.230687889261926,0.0,,5.410291361984687,False,False
+maj3_cello_6gate__ct_G5_to_prod_G3_w50,maj3_cello_6gate,crosstalk,G3,prod_G3,"Crosstalk G5 --| G3 (prod_G3, w=0.5)",False,8,17,0,29.12400227861936,0.0,,5.30233062447912,False,False
+maj3_cello_6gate__ct_OUT_to_prod_G3_w25,maj3_cello_6gate,crosstalk,G3,prod_G3,"Crosstalk OUT --| G3 (prod_G3, w=0.25)",False,8,17,0,30.173470901020412,0.0,,5.6191819173263475,False,False
+maj3_cello_6gate__ct_OUT_to_prod_G3_w50,maj3_cello_6gate,crosstalk,G3,prod_G3,"Crosstalk OUT --| G3 (prod_G3, w=0.5)",False,8,17,0,30.572603838387934,0.0,,5.633585963711813,False,False
+maj3_cello_6gate__ko_prod_G4,maj3_cello_6gate,reaction_knockout,G4,prod_G4,Popoln izpad tvorbe prod_G4 (-> G4),True,4,8,3,0.9993540191821315,0.0,,4.901813319193289,True,False
+maj3_cello_6gate__part_prod_G4_50,maj3_cello_6gate,reaction_partial,G4,prod_G4,Delna okvara prod_G4 (50 % moči),False,8,17,0,16.423432216439526,0.0,,4.736577794001205,False,False
+maj3_cello_6gate__part_prod_G4_20,maj3_cello_6gate,reaction_partial,G4,prod_G4,Delna okvara prod_G4 (20 % moči),True,4,8,3,1.793315709970184,0.0,,4.457576020438674,True,False
+maj3_cello_6gate__delwire_G1_to_prod_G4,maj3_cello_6gate,wire_delete,G4,prod_G4,Izbris regulacije G1 -> G4 (prod_G4),True,7,15,1,0.9999970584125228,0.0,,5.8057529272828665,True,False
+maj3_cello_6gate__delwire_G2_to_prod_G4,maj3_cello_6gate,wire_delete,G4,prod_G4,Izbris regulacije G2 -> G4 (prod_G4),True,7,15,1,0.997536434863389,0.0,,5.806554584566367,True,False
+maj3_cello_6gate__flip_G1_to_prod_G4,maj3_cello_6gate,regulation_flip,G4,prod_G4,Obrat regulacije G1 -> G4 (prod_G4),True,3,6,4,0.062036201272377356,0.0,,4.914659374536559,True,False
+maj3_cello_6gate__flip_G2_to_prod_G4,maj3_cello_6gate,regulation_flip,G4,prod_G4,Obrat regulacije G2 -> G4 (prod_G4),True,3,6,4,0.035198370665486124,0.0,,5.101537480812479,True,False
+maj3_cello_6gate__ct_A_to_prod_G4_w25,maj3_cello_6gate,crosstalk,G4,prod_G4,"Crosstalk A --| G4 (prod_G4, w=0.25)",False,8,17,0,16.504052447357388,0.0,,4.965175148319911,False,False
+maj3_cello_6gate__ct_A_to_prod_G4_w50,maj3_cello_6gate,crosstalk,G4,prod_G4,"Crosstalk A --| G4 (prod_G4, w=0.5)",True,5,11,3,1.79632413461701,0.0,,4.667713336583994,True,False
+maj3_cello_6gate__ct_B_to_prod_G4_w25,maj3_cello_6gate,crosstalk,G4,prod_G4,"Crosstalk B --| G4 (prod_G4, w=0.25)",False,8,17,0,16.416511778922832,0.0,,4.945804827592724,False,False
+maj3_cello_6gate__ct_B_to_prod_G4_w50,maj3_cello_6gate,crosstalk,G4,prod_G4,"Crosstalk B --| G4 (prod_G4, w=0.5)",True,5,10,3,1.7924305302335832,0.0,,4.767849110470387,True,False
+maj3_cello_6gate__ct_C_to_prod_G4_w25,maj3_cello_6gate,crosstalk,G4,prod_G4,"Crosstalk C --| G4 (prod_G4, w=0.25)",False,8,17,0,16.4165120080047,0.0,,4.965073448225965,False,False
+maj3_cello_6gate__ct_C_to_prod_G4_w50,maj3_cello_6gate,crosstalk,G4,prod_G4,"Crosstalk C --| G4 (prod_G4, w=0.5)",True,5,10,3,1.7924306302764017,0.0,,4.668752569553769,True,False
+maj3_cello_6gate__ct_G3_to_prod_G4_w25,maj3_cello_6gate,crosstalk,G4,prod_G4,"Crosstalk G3 --| G4 (prod_G4, w=0.25)",False,8,17,0,29.42154748824869,0.0,,5.569054618568819,False,False
+maj3_cello_6gate__ct_G3_to_prod_G4_w50,maj3_cello_6gate,crosstalk,G4,prod_G4,"Crosstalk G3 --| G4 (prod_G4, w=0.5)",False,8,17,0,29.41835564333853,0.0,,5.683597430693572,False,False
+maj3_cello_6gate__ct_G5_to_prod_G4_w25,maj3_cello_6gate,crosstalk,G4,prod_G4,"Crosstalk G5 --| G4 (prod_G4, w=0.25)",False,8,17,0,29.419385607252757,0.0,,5.585593276993246,False,False
+maj3_cello_6gate__ct_G5_to_prod_G4_w50,maj3_cello_6gate,crosstalk,G4,prod_G4,"Crosstalk G5 --| G4 (prod_G4, w=0.5)",False,8,17,0,29.372863752368342,0.0,,5.578531572187545,False,False
+maj3_cello_6gate__ct_OUT_to_prod_G4_w25,maj3_cello_6gate,crosstalk,G4,prod_G4,"Crosstalk OUT --| G4 (prod_G4, w=0.25)",False,8,17,0,22.96404775858476,0.0,,5.123259418416495,False,False
+maj3_cello_6gate__ct_OUT_to_prod_G4_w50,maj3_cello_6gate,crosstalk,G4,prod_G4,"Crosstalk OUT --| G4 (prod_G4, w=0.5)",False,8,17,0,15.337193826657678,0.0,,4.693725594487629,False,False
+maj3_cello_6gate__ko_prod_G5,maj3_cello_6gate,reaction_knockout,G5,prod_G5,Popoln izpad tvorbe prod_G5 (-> G5),True,6,13,2,0.9996656212387293,0.0,,5.667770159543863,True,False
+maj3_cello_6gate__part_prod_G5_50,maj3_cello_6gate,reaction_partial,G5,prod_G5,Delna okvara prod_G5 (50 % moči),False,8,17,0,12.422155050160839,0.0,,5.2472867423733955,False,False
+maj3_cello_6gate__part_prod_G5_20,maj3_cello_6gate,reaction_partial,G5,prod_G5,Delna okvara prod_G5 (20 % moči),True,6,13,2,2.7682345500231196,0.0,,5.247841975681943,True,False
+maj3_cello_6gate__delwire_G4_to_prod_G5,maj3_cello_6gate,wire_delete,G5,prod_G5,Izbris regulacije G4 -> G5 (prod_G5),True,4,8,3,0.9993523228637554,0.0,,5.405426872193935,True,False
+maj3_cello_6gate__flip_G4_to_prod_G5,maj3_cello_6gate,regulation_flip,G5,prod_G5,Obrat regulacije G4 -> G5 (prod_G5),True,2,4,5,0.03272425888348336,0.0,,5.3387907898394,True,False
+maj3_cello_6gate__ct_A_to_prod_G5_w25,maj3_cello_6gate,crosstalk,G5,prod_G5,"Crosstalk A --| G5 (prod_G5, w=0.25)",False,8,17,0,11.584717164879686,0.0,,5.521004503409331,False,False
+maj3_cello_6gate__ct_A_to_prod_G5_w50,maj3_cello_6gate,crosstalk,G5,prod_G5,"Crosstalk A --| G5 (prod_G5, w=0.5)",True,7,15,1,2.5245976246754736,0.0,,5.574716570296577,True,False
+maj3_cello_6gate__ct_B_to_prod_G5_w25,maj3_cello_6gate,crosstalk,G5,prod_G5,"Crosstalk B --| G5 (prod_G5, w=0.25)",False,8,17,0,29.671247736023403,0.0,,5.648609282738306,False,False
+maj3_cello_6gate__ct_B_to_prod_G5_w50,maj3_cello_6gate,crosstalk,G5,prod_G5,"Crosstalk B --| G5 (prod_G5, w=0.5)",False,8,17,0,29.671241830127762,0.0,,5.659633753302126,False,False
+maj3_cello_6gate__ct_C_to_prod_G5_w25,maj3_cello_6gate,crosstalk,G5,prod_G5,"Crosstalk C --| G5 (prod_G5, w=0.25)",False,8,17,0,11.641713417166596,0.0,,5.521354392140991,False,False
+maj3_cello_6gate__ct_C_to_prod_G5_w50,maj3_cello_6gate,crosstalk,G5,prod_G5,"Crosstalk C --| G5 (prod_G5, w=0.5)",True,7,15,1,2.5433474510233767,0.0,,5.574584034208669,True,False
+maj3_cello_6gate__ct_G1_to_prod_G5_w25,maj3_cello_6gate,crosstalk,G5,prod_G5,"Crosstalk G1 --| G5 (prod_G5, w=0.25)",False,8,17,0,11.61314524411071,0.0,,5.299989420146332,False,False
+maj3_cello_6gate__ct_G1_to_prod_G5_w50,maj3_cello_6gate,crosstalk,G5,prod_G5,"Crosstalk G1 --| G5 (prod_G5, w=0.5)",True,7,15,1,2.537135808859235,0.0,,5.245796090282589,True,False
+maj3_cello_6gate__ct_G2_to_prod_G5_w25,maj3_cello_6gate,crosstalk,G5,prod_G5,"Crosstalk G2 --| G5 (prod_G5, w=0.25)",False,8,17,0,11.584754998836438,0.0,,5.300080812667825,False,False
+maj3_cello_6gate__ct_G2_to_prod_G5_w50,maj3_cello_6gate,crosstalk,G5,prod_G5,"Crosstalk G2 --| G5 (prod_G5, w=0.5)",True,7,15,1,2.524623238855821,0.0,,5.246641975836903,True,False
+maj3_cello_6gate__ct_G3_to_prod_G5_w25,maj3_cello_6gate,crosstalk,G5,prod_G5,"Crosstalk G3 --| G5 (prod_G5, w=0.25)",False,8,17,0,29.419135783831983,0.0,,5.426063075995186,False,False
+maj3_cello_6gate__ct_G3_to_prod_G5_w50,maj3_cello_6gate,crosstalk,G5,prod_G5,"Crosstalk G3 --| G5 (prod_G5, w=0.5)",False,8,17,0,29.408709486440202,0.0,,5.328757563898147,False,False
+maj3_cello_6gate__ct_OUT_to_prod_G5_w25,maj3_cello_6gate,crosstalk,G5,prod_G5,"Crosstalk OUT --| G5 (prod_G5, w=0.25)",False,8,17,0,31.61308421382089,0.0,,5.68045849288362,False,False
+maj3_cello_6gate__ct_OUT_to_prod_G5_w50,maj3_cello_6gate,crosstalk,G5,prod_G5,"Crosstalk OUT --| G5 (prod_G5, w=0.5)",False,8,17,0,32.16562302191982,0.0,,5.695292095869489,False,False
+maj3_cello_6gate__ko_prod_OUT,maj3_cello_6gate,reaction_knockout,OUT,prod_OUT,Popoln izpad tvorbe prod_OUT (-> OUT),True,4,8,3,inf,0.0,,3.814691082797304,True,False
+maj3_cello_6gate__part_prod_OUT_50,maj3_cello_6gate,reaction_partial,OUT,prod_OUT,Delna okvara prod_OUT (50 % moči),False,8,17,0,29.42257492973503,0.0,,4.701890041191626,False,False
+maj3_cello_6gate__part_prod_OUT_20,maj3_cello_6gate,reaction_partial,OUT,prod_OUT,Delna okvara prod_OUT (20 % moči),True,4,8,3,29.422580194045,0.0,,4.169570105894518,True,False
+maj3_cello_6gate__delwire_G3_to_prod_OUT,maj3_cello_6gate,wire_delete,OUT,prod_OUT,Izbris regulacije G3 -> OUT (prod_OUT),True,7,15,1,1.000000704068509,0.0,,6.102940838966534,True,False
+maj3_cello_6gate__delwire_G5_to_prod_OUT,maj3_cello_6gate,wire_delete,OUT,prod_OUT,Izbris regulacije G5 -> OUT (prod_OUT),True,6,13,2,0.9996657307575149,0.0,,6.683919481680007,True,False
+maj3_cello_6gate__flip_G3_to_prod_OUT,maj3_cello_6gate,regulation_flip,OUT,prod_OUT,Obrat regulacije G3 -> OUT (prod_OUT),True,3,6,4,0.027211413900811277,0.0,,4.205808405808369,True,False
+maj3_cello_6gate__flip_G5_to_prod_OUT,maj3_cello_6gate,regulation_flip,OUT,prod_OUT,Obrat regulacije G5 -> OUT (prod_OUT),True,2,4,5,0.029982768992025174,0.0,,4.705581555775495,True,False
+maj3_cello_6gate__ct_A_to_prod_OUT_w25,maj3_cello_6gate,crosstalk,OUT,prod_OUT,"Crosstalk A --| OUT (prod_OUT, w=0.25)",False,8,17,0,14.758159560366368,0.0,,4.93478064619671,False,False
+maj3_cello_6gate__ct_A_to_prod_OUT_w50,maj3_cello_6gate,crosstalk,OUT,prod_OUT,"Crosstalk A --| OUT (prod_OUT, w=0.5)",True,5,11,3,5.903290801445396,0.0,,4.542193422584034,True,False
+maj3_cello_6gate__ct_B_to_prod_OUT_w25,maj3_cello_6gate,crosstalk,OUT,prod_OUT,"Crosstalk B --| OUT (prod_OUT, w=0.25)",False,8,17,0,14.71129660291831,0.0,,4.937429843099654,False,False
+maj3_cello_6gate__ct_B_to_prod_OUT_w50,maj3_cello_6gate,crosstalk,OUT,prod_OUT,"Crosstalk B --| OUT (prod_OUT, w=0.5)",True,5,10,3,5.884521260028517,0.0,,4.546433770630583,True,False
+maj3_cello_6gate__ct_C_to_prod_OUT_w25,maj3_cello_6gate,crosstalk,OUT,prod_OUT,"Crosstalk C --| OUT (prod_OUT, w=0.25)",False,8,17,0,14.71145358870124,0.0,,4.93531011200098,False,False
+maj3_cello_6gate__ct_C_to_prod_OUT_w50,maj3_cello_6gate,crosstalk,OUT,prod_OUT,"Crosstalk C --| OUT (prod_OUT, w=0.5)",True,5,10,3,5.884772437327829,0.0,,4.543030248794406,True,False
+maj3_cello_6gate__ct_G1_to_prod_OUT_w25,maj3_cello_6gate,crosstalk,OUT,prod_OUT,"Crosstalk G1 --| OUT (prod_OUT, w=0.25)",False,8,17,0,29.422612056979272,0.0,,5.57689490776011,False,False
+maj3_cello_6gate__ct_G1_to_prod_OUT_w50,maj3_cello_6gate,crosstalk,OUT,prod_OUT,"Crosstalk G1 --| OUT (prod_OUT, w=0.5)",False,8,17,0,29.42261653911722,0.0,,5.569477479708443,False,False
+maj3_cello_6gate__ct_G2_to_prod_OUT_w25,maj3_cello_6gate,crosstalk,OUT,prod_OUT,"Crosstalk G2 --| OUT (prod_OUT, w=0.25)",False,8,17,0,29.443680929751665,0.0,,5.576911396795653,False,False
+maj3_cello_6gate__ct_G2_to_prod_OUT_w50,maj3_cello_6gate,crosstalk,OUT,prod_OUT,"Crosstalk G2 --| OUT (prod_OUT, w=0.5)",False,8,17,0,29.443749654872498,0.0,,5.569555972679385,False,False
+maj3_cello_6gate__ct_G4_to_prod_OUT_w25,maj3_cello_6gate,crosstalk,OUT,prod_OUT,"Crosstalk G4 --| OUT (prod_OUT, w=0.25)",False,8,17,0,14.713889911154588,0.0,,4.72132487598105,False,False
+maj3_cello_6gate__ct_G4_to_prod_OUT_w50,maj3_cello_6gate,crosstalk,OUT,prod_OUT,"Crosstalk G4 --| OUT (prod_OUT, w=0.5)",True,4,8,3,5.888671279473808,0.0,,4.200646202455779,True,False
+maj3_cello_6gate__param_K_G1_x0p5,maj3_cello_6gate,param_shift,G1,,Parameter K_G1 * 0.5x,False,8,17,0,29.422611875891672,0.0,,5.58905000023096,False,False
+maj3_cello_6gate__param_K_G1_x2p0,maj3_cello_6gate,param_shift,G1,,Parameter K_G1 * 2.0x,False,8,17,0,29.422572464859392,0.0,,5.5891954440217,False,False
+maj3_cello_6gate__param_K_G2_x0p5,maj3_cello_6gate,param_shift,G2,,Parameter K_G2 * 0.5x,False,8,17,0,29.422543948061342,0.0,,5.584788414633936,False,False
+maj3_cello_6gate__param_K_G2_x2p0,maj3_cello_6gate,param_shift,G2,,Parameter K_G2 * 2.0x,False,8,17,0,29.42257074472318,0.0,,5.590162007740391,False,False
+maj3_cello_6gate__param_K_G3_x0p5,maj3_cello_6gate,param_shift,G3,,Parameter K_G3 * 0.5x,False,8,17,0,29.614976261118443,0.0,,5.590874794346215,False,False
+maj3_cello_6gate__param_K_G3_x2p0,maj3_cello_6gate,param_shift,G3,,Parameter K_G3 * 2.0x,False,8,17,0,28.28273851451102,0.0,,5.5628258588511885,False,False
+maj3_cello_6gate__param_K_G4_x0p5,maj3_cello_6gate,param_shift,G4,,Parameter K_G4 * 0.5x,False,8,17,0,29.39864361593533,0.0,,5.585776726915656,False,False
+maj3_cello_6gate__param_K_G4_x2p0,maj3_cello_6gate,param_shift,G4,,Parameter K_G4 * 2.0x,False,8,17,0,29.392552665794074,0.0,,5.589863819064782,False,False
+maj3_cello_6gate__param_K_G5_x0p5,maj3_cello_6gate,param_shift,G5,,Parameter K_G5 * 0.5x,False,8,17,0,31.033632533882244,0.0,,5.6534975713785744,False,False
+maj3_cello_6gate__param_K_G5_x2p0,maj3_cello_6gate,param_shift,G5,,Parameter K_G5 * 2.0x,False,8,17,0,16.42334372833333,0.0,,4.988385182497015,False,False
+maj3_cello_6gate__param_K_OUT_x0p5,maj3_cello_6gate,param_shift,OUT,,Parameter K_OUT * 0.5x,False,8,17,0,30.738997014333904,0.0,,5.0876640329320235,False,False
+maj3_cello_6gate__param_K_OUT_x2p0,maj3_cello_6gate,param_shift,OUT,,Parameter K_OUT * 2.0x,True,8,17,1,12.282532822597878,0.0,,5.797811000782352,False,True
+maj3_cello_6gate__param_delta_G1_x0p5,maj3_cello_6gate,param_shift,G1,,Parameter delta_G1 * 0.5x,False,8,17,0,29.42263802555135,0.0,,5.589045518107845,False,False
+maj3_cello_6gate__param_delta_G1_x2p0,maj3_cello_6gate,param_shift,G1,,Parameter delta_G1 * 2.0x,False,8,17,0,29.42259744926842,0.0,,5.58909221442298,False,False
+maj3_cello_6gate__param_delta_G2_x0p5,maj3_cello_6gate,param_shift,G2,,Parameter delta_G2 * 0.5x,False,8,17,0,29.422642205019155,0.0,,5.589068865295058,False,False
+maj3_cello_6gate__param_delta_G2_x2p0,maj3_cello_6gate,param_shift,G2,,Parameter delta_G2 * 2.0x,False,8,17,0,29.422606310748716,0.0,,5.5890924168771345,False,False
+maj3_cello_6gate__param_delta_G3_x0p5,maj3_cello_6gate,param_shift,G3,,Parameter delta_G3 * 0.5x,False,8,17,0,29.422751228356766,0.0,,5.589067811925107,False,False
+maj3_cello_6gate__param_delta_G3_x2p0,maj3_cello_6gate,param_shift,G3,,Parameter delta_G3 * 2.0x,True,8,17,1,29.422567857601308,0.0,,5.589089604094449,False,True
+maj3_cello_6gate__param_delta_G4_x0p5,maj3_cello_6gate,param_shift,G4,,Parameter delta_G4 * 0.5x,False,8,17,0,29.421520590138925,0.0,,5.5890149213005,False,False
+maj3_cello_6gate__param_delta_G4_x2p0,maj3_cello_6gate,param_shift,G4,,Parameter delta_G4 * 2.0x,False,8,17,0,29.422706328687468,0.0,,5.589093908501957,False,False
+maj3_cello_6gate__param_delta_G5_x0p5,maj3_cello_6gate,param_shift,G5,,Parameter delta_G5 * 0.5x,False,8,17,0,29.418167159259152,0.0,,5.588966070840769,False,False
+maj3_cello_6gate__param_delta_G5_x2p0,maj3_cello_6gate,param_shift,G5,,Parameter delta_G5 * 2.0x,False,8,17,0,29.422642947308496,0.0,,5.589093115345905,False,False
+maj3_cello_6gate__param_delta_OUT_x0p5,maj3_cello_6gate,param_shift,OUT,,Parameter delta_OUT * 0.5x,False,8,17,0,29.4129489706771,0.0,,5.588897354484003,False,False
+maj3_cello_6gate__param_delta_OUT_x2p0,maj3_cello_6gate,param_shift,OUT,,Parameter delta_OUT * 2.0x,False,8,17,0,29.422673468925503,0.0,,5.589094275979836,False,False
+maj3_cello_6gate__param_n_G1_x0p5,maj3_cello_6gate,param_shift,G1,,Parameter n_G1 * 0.5x,False,8,17,0,29.420897850930487,0.0,,5.5912778526801965,False,False
+maj3_cello_6gate__param_n_G1_x2p0,maj3_cello_6gate,param_shift,G1,,Parameter n_G1 * 2.0x,False,8,17,0,29.422611970147653,0.0,,5.589085661389801,False,False
+maj3_cello_6gate__param_n_G2_x0p5,maj3_cello_6gate,param_shift,G2,,Parameter n_G2 * 0.5x,False,8,17,0,29.41990723465707,0.0,,5.579852553460947,False,False
+maj3_cello_6gate__param_n_G2_x2p0,maj3_cello_6gate,param_shift,G2,,Parameter n_G2 * 2.0x,False,8,17,0,29.422607555347867,0.0,,5.589730106668924,False,False
+maj3_cello_6gate__param_n_G3_x0p5,maj3_cello_6gate,param_shift,G3,,Parameter n_G3 * 0.5x,False,8,17,0,23.75682607970217,0.0,,5.387534055380282,False,False
+maj3_cello_6gate__param_n_G3_x2p0,maj3_cello_6gate,param_shift,G3,,Parameter n_G3 * 2.0x,False,8,17,0,29.658095457875525,0.0,,5.595333388239417,False,False
+maj3_cello_6gate__param_n_G4_x0p5,maj3_cello_6gate,param_shift,G4,,Parameter n_G4 * 0.5x,False,8,17,0,29.057611864147727,0.0,,5.574346181168243,False,False
+maj3_cello_6gate__param_n_G4_x2p0,maj3_cello_6gate,param_shift,G4,,Parameter n_G4 * 2.0x,False,8,17,0,29.427479554304806,0.0,,5.589369059477891,False,False
+maj3_cello_6gate__param_n_G5_x0p5,maj3_cello_6gate,param_shift,G5,,Parameter n_G5 * 0.5x,False,8,17,0,15.270486359554342,0.0,,4.932016348023146,False,False
+maj3_cello_6gate__param_n_G5_x2p0,maj3_cello_6gate,param_shift,G5,,Parameter n_G5 * 2.0x,False,8,17,0,31.357344540695216,0.0,,5.663974945101595,False,False
+maj3_cello_6gate__param_n_OUT_x0p5,maj3_cello_6gate,param_shift,OUT,,Parameter n_OUT * 0.5x,True,8,17,1,6.420692810530654,0.0,,5.448355967370695,False,True
+maj3_cello_6gate__param_n_OUT_x2p0,maj3_cello_6gate,param_shift,OUT,,Parameter n_OUT * 2.0x,False,8,17,0,53.19002141223043,0.0,,5.729466365663463,False,False
+maj3_cello_6gate__param_ymax_G1_x0p5,maj3_cello_6gate,param_shift,G1,,Parameter ymax_G1 * 0.5x,False,8,17,0,29.42261126999944,0.0,,5.076647071423072,False,False
+maj3_cello_6gate__param_ymax_G1_x2p0,maj3_cello_6gate,param_shift,G1,,Parameter ymax_G1 * 2.0x,False,8,17,0,29.422609147923662,0.0,,6.614088853431385,False,False
+maj3_cello_6gate__param_ymax_G2_x0p5,maj3_cello_6gate,param_shift,G2,,Parameter ymax_G2 * 0.5x,False,8,17,0,29.391641479923532,0.0,,5.32729907160304,False,False
+maj3_cello_6gate__param_ymax_G2_x2p0,maj3_cello_6gate,param_shift,G2,,Parameter ymax_G2 * 2.0x,False,8,17,0,29.424549879903854,0.0,,6.113397278333487,False,False
+maj3_cello_6gate__param_ymax_G3_x0p5,maj3_cello_6gate,param_shift,G3,,Parameter ymax_G3 * 0.5x,False,8,17,0,15.46658670246308,0.0,,5.258340942312397,False,False
+maj3_cello_6gate__param_ymax_G3_x2p0,maj3_cello_6gate,param_shift,G3,,Parameter ymax_G3 * 2.0x,False,8,17,0,29.169982201556536,0.0,,6.278513559350774,False,False
+maj3_cello_6gate__param_ymax_G4_x0p5,maj3_cello_6gate,param_shift,G4,,Parameter ymax_G4 * 0.5x,False,8,17,0,16.417325331679343,0.0,,4.738104691457963,False,False
+maj3_cello_6gate__param_ymax_G4_x2p0,maj3_cello_6gate,param_shift,G4,,Parameter ymax_G4 * 2.0x,False,8,17,0,31.110228642711288,0.0,,6.155575456292867,False,False
+maj3_cello_6gate__param_ymax_G5_x0p5,maj3_cello_6gate,param_shift,G5,,Parameter ymax_G5 * 0.5x,False,8,17,0,12.02473313093667,0.0,,5.211704104798794,False,False
+maj3_cello_6gate__param_ymax_G5_x2p0,maj3_cello_6gate,param_shift,G5,,Parameter ymax_G5 * 2.0x,False,8,17,0,30.548978825234645,0.0,,6.392218150327446,False,False
+maj3_cello_6gate__param_ymax_OUT_x0p5,maj3_cello_6gate,param_shift,OUT,,Parameter ymax_OUT * 0.5x,False,8,17,0,18.50517876292128,0.0,,4.720897962549843,False,False
+maj3_cello_6gate__param_ymax_OUT_x2p0,maj3_cello_6gate,param_shift,OUT,,Parameter ymax_OUT * 2.0x,False,8,17,0,41.78676518089017,0.0,,7.325487137174633,False,False
+maj3_cello_6gate__param_ymin_G1_x0p5,maj3_cello_6gate,param_shift,G1,,Parameter ymin_G1 * 0.5x,False,8,17,0,29.424751665745628,0.0,,5.581861499294275,False,False
+maj3_cello_6gate__param_ymin_G1_x2p0,maj3_cello_6gate,param_shift,G1,,Parameter ymin_G1 * 2.0x,False,8,17,0,29.40755584335336,0.0,,5.602194974770192,False,False
+maj3_cello_6gate__param_ymin_G2_x0p5,maj3_cello_6gate,param_shift,G2,,Parameter ymin_G2 * 0.5x,False,8,17,0,29.423627306970815,0.0,,5.586592544568285,False,False
+maj3_cello_6gate__param_ymin_G2_x2p0,maj3_cello_6gate,param_shift,G2,,Parameter ymin_G2 * 2.0x,False,8,17,0,29.419393767337255,0.0,,5.5939384758428625,False,False
+maj3_cello_6gate__param_ymin_G3_x0p5,maj3_cello_6gate,param_shift,G3,,Parameter ymin_G3 * 0.5x,False,8,17,0,29.855603022610513,0.0,,5.612351867209835,False,False
+maj3_cello_6gate__param_ymin_G3_x2p0,maj3_cello_6gate,param_shift,G3,,Parameter ymin_G3 * 2.0x,False,8,17,0,28.37781239360552,0.0,,5.533427277841142,False,False
+maj3_cello_6gate__param_ymin_G4_x0p5,maj3_cello_6gate,param_shift,G4,,Parameter ymin_G4 * 0.5x,False,8,17,0,29.434578314131706,0.0,,5.5875808441638455,False,False
+maj3_cello_6gate__param_ymin_G4_x2p0,maj3_cello_6gate,param_shift,G4,,Parameter ymin_G4 * 2.0x,False,8,17,0,29.354593151850874,0.0,,5.590681699723565,False,False
+maj3_cello_6gate__param_ymin_G5_x0p5,maj3_cello_6gate,param_shift,G5,,Parameter ymin_G5 * 0.5x,False,8,17,0,30.710893977915642,0.0,,5.641084103420164,False,False
+maj3_cello_6gate__param_ymin_G5_x2p0,maj3_cello_6gate,param_shift,G5,,Parameter ymin_G5 * 2.0x,False,8,17,0,26.097963002539622,0.0,,5.440277472254262,False,False
+maj3_cello_6gate__param_ymin_OUT_x0p5,maj3_cello_6gate,param_shift,OUT,,Parameter ymin_OUT * 0.5x,False,8,17,0,41.78676986571661,0.0,,5.570089043593864,False,False
+maj3_cello_6gate__param_ymin_OUT_x2p0,maj3_cello_6gate,param_shift,OUT,,Parameter ymin_OUT * 2.0x,False,8,17,0,18.505084998118395,0.0,,5.6271034646092986,False,False
+maj3_redundant__ko_prod_G1a,maj3_redundant,reaction_knockout,G1a,prod_G1a,Popoln izpad tvorbe prod_G1a (-> G1a),False,8,17,0,31.935689863397428,0.0,,4.80160134599648,False,False
+maj3_redundant__part_prod_G1a_50,maj3_redundant,reaction_partial,G1a,prod_G1a,Delna okvara prod_G1a (50 % moči),False,8,17,0,34.46933002207848,0.0,,5.290783845791914,False,False
+maj3_redundant__part_prod_G1a_20,maj3_redundant,reaction_partial,G1a,prod_G1a,Delna okvara prod_G1a (20 % moči),False,8,17,0,34.80816807211772,0.0,,4.996776733747749,False,False
+maj3_redundant__delwire_A_to_prod_G1a,maj3_redundant,wire_delete,G1a,prod_G1a,Izbris regulacije A -> G1a (prod_G1a),True,7,15,2,0.8971626315293213,0.0,,6.418065811319355,True,False
+maj3_redundant__delwire_B_to_prod_G1a,maj3_redundant,wire_delete,G1a,prod_G1a,Izbris regulacije B -> G1a (prod_G1a),True,7,14,2,1.0930623775116406,0.0,,6.408173540156539,True,False
+maj3_redundant__flip_A_to_prod_G1a,maj3_redundant,regulation_flip,G1a,prod_G1a,Obrat regulacije A -> G1a (prod_G1a),True,7,15,2,3.4389424370213626,0.0,,4.653464198612745,True,False
+maj3_redundant__flip_B_to_prod_G1a,maj3_redundant,regulation_flip,G1a,prod_G1a,Obrat regulacije B -> G1a (prod_G1a),False,8,17,0,19.383007514252544,0.0,,4.659307633464662,False,False
+maj3_redundant__ct_C_to_prod_G1a_w25,maj3_redundant,crosstalk,G1a,prod_G1a,"Crosstalk C --| G1a (prod_G1a, w=0.25)",False,8,17,0,34.52861740364026,0.0,,5.543538031742479,False,False
+maj3_redundant__ct_C_to_prod_G1a_w50,maj3_redundant,crosstalk,G1a,prod_G1a,"Crosstalk C --| G1a (prod_G1a, w=0.5)",False,8,17,0,34.555225375239175,0.0,,5.401280378656147,False,False
+maj3_redundant__ct_G1b_to_prod_G1a_w25,maj3_redundant,crosstalk,G1a,prod_G1a,"Crosstalk G1b --| G1a (prod_G1a, w=0.25)",False,8,17,0,33.887534160206144,0.0,,5.2693810752125305,False,False
+maj3_redundant__ct_G1b_to_prod_G1a_w50,maj3_redundant,crosstalk,G1a,prod_G1a,"Crosstalk G1b --| G1a (prod_G1a, w=0.5)",False,8,17,0,33.88811616528759,0.0,,4.963021935672762,False,False
+maj3_redundant__ct_G2a_to_prod_G1a_w25,maj3_redundant,crosstalk,G1a,prod_G1a,"Crosstalk G2a --| G1a (prod_G1a, w=0.25)",False,8,17,0,33.887354275511775,0.0,,5.523730647792034,False,False
+maj3_redundant__ct_G2a_to_prod_G1a_w50,maj3_redundant,crosstalk,G1a,prod_G1a,"Crosstalk G2a --| G1a (prod_G1a, w=0.5)",False,8,17,0,33.88739701640142,0.0,,5.369239754335853,False,False
+maj3_redundant__ct_G2b_to_prod_G1a_w25,maj3_redundant,crosstalk,G1a,prod_G1a,"Crosstalk G2b --| G1a (prod_G1a, w=0.25)",False,8,17,0,33.88781120257801,0.0,,5.523551064572882,False,False
+maj3_redundant__ct_G2b_to_prod_G1a_w50,maj3_redundant,crosstalk,G1a,prod_G1a,"Crosstalk G2b --| G1a (prod_G1a, w=0.5)",False,8,17,0,33.88922241899498,0.0,,5.368523167970064,False,False
+maj3_redundant__ct_G3a_to_prod_G1a_w25,maj3_redundant,crosstalk,G1a,prod_G1a,"Crosstalk G3a --| G1a (prod_G1a, w=0.25)",False,8,17,0,33.829334497347894,0.0,,5.523675751032739,False,False
+maj3_redundant__ct_G3a_to_prod_G1a_w50,maj3_redundant,crosstalk,G1a,prod_G1a,"Crosstalk G3a --| G1a (prod_G1a, w=0.5)",False,8,17,0,33.79491996666394,0.0,,5.368977751845413,False,False
+maj3_redundant__ct_G3b_to_prod_G1a_w25,maj3_redundant,crosstalk,G1a,prod_G1a,"Crosstalk G3b --| G1a (prod_G1a, w=0.25)",False,8,17,0,33.83016109448055,0.0,,5.5233553756598415,False,False
+maj3_redundant__ct_G3b_to_prod_G1a_w50,maj3_redundant,crosstalk,G1a,prod_G1a,"Crosstalk G3b --| G1a (prod_G1a, w=0.5)",False,8,17,0,33.798213423914255,0.0,,5.367700768771261,False,False
+maj3_redundant__ct_OUT_to_prod_G1a_w25,maj3_redundant,crosstalk,G1a,prod_G1a,"Crosstalk OUT --| G1a (prod_G1a, w=0.25)",False,8,17,0,34.51955355720138,0.0,,5.804624232905145,False,False
+maj3_redundant__ct_OUT_to_prod_G1a_w50,maj3_redundant,crosstalk,G1a,prod_G1a,"Crosstalk OUT --| G1a (prod_G1a, w=0.5)",False,8,17,0,34.90252966931071,0.0,,5.817083965913737,False,False
+maj3_redundant__ko_prod_G1b,maj3_redundant,reaction_knockout,G1b,prod_G1b,Popoln izpad tvorbe prod_G1b (-> G1b),False,8,17,0,35.8690128732489,0.0,,5.147226015664289,False,False
+maj3_redundant__part_prod_G1b_50,maj3_redundant,reaction_partial,G1b,prod_G1b,Delna okvara prod_G1b (50 % moči),False,8,17,0,34.91540082132774,0.0,,5.465366934321942,False,False
+maj3_redundant__part_prod_G1b_20,maj3_redundant,reaction_partial,G1b,prod_G1b,Delna okvara prod_G1b (20 % moči),False,8,17,0,35.497352969444215,0.0,,5.274749678156832,False,False
+maj3_redundant__delwire_A_to_prod_G1b,maj3_redundant,wire_delete,G1b,prod_G1b,Izbris regulacije A -> G1b (prod_G1b),True,7,15,2,1.0958667077070738,0.0,,6.09009849794546,True,False
+maj3_redundant__delwire_B_to_prod_G1b,maj3_redundant,wire_delete,G1b,prod_G1b,Izbris regulacije B -> G1b (prod_G1b),True,7,14,2,1.3362933560406869,0.0,,6.076817030503194,True,False
+maj3_redundant__flip_A_to_prod_G1b,maj3_redundant,regulation_flip,G1b,prod_G1b,Obrat regulacije A -> G1b (prod_G1b),True,7,15,2,1.7657591309737142,0.0,,5.133182395470978,True,False
+maj3_redundant__flip_B_to_prod_G1b,maj3_redundant,regulation_flip,G1b,prod_G1b,Obrat regulacije B -> G1b (prod_G1b),True,7,14,2,4.411472857249821,0.0,,4.964654917097498,True,False
+maj3_redundant__ct_C_to_prod_G1b_w25,maj3_redundant,crosstalk,G1b,prod_G1b,"Crosstalk C --| G1b (prod_G1b, w=0.25)",False,8,17,0,34.55519491798122,0.0,,5.6355191153281545,False,False
+maj3_redundant__ct_C_to_prod_G1b_w50,maj3_redundant,crosstalk,G1b,prod_G1b,"Crosstalk C --| G1b (prod_G1b, w=0.5)",False,8,17,0,34.55525103716735,0.0,,5.547280311916906,False,False
+maj3_redundant__ct_G1a_to_prod_G1b_w25,maj3_redundant,crosstalk,G1b,prod_G1b,"Crosstalk G1a --| G1b (prod_G1b, w=0.25)",False,8,17,0,33.88739063476312,0.0,,5.431614642087181,False,False
+maj3_redundant__ct_G1a_to_prod_G1b_w50,maj3_redundant,crosstalk,G1b,prod_G1b,"Crosstalk G1a --| G1b (prod_G1b, w=0.5)",False,8,17,0,33.88754244019799,0.0,,5.222056065925026,False,False
+maj3_redundant__ct_G2a_to_prod_G1b_w25,maj3_redundant,crosstalk,G1b,prod_G1b,"Crosstalk G2a --| G1b (prod_G1b, w=0.25)",False,8,17,0,33.88736553012487,0.0,,5.604025332183528,False,False
+maj3_redundant__ct_G2a_to_prod_G1b_w50,maj3_redundant,crosstalk,G1b,prod_G1b,"Crosstalk G2a --| G1b (prod_G1b, w=0.5)",False,8,17,0,33.88744203305044,0.0,,5.4977120908990305,False,False
+maj3_redundant__ct_G2b_to_prod_G1b_w25,maj3_redundant,crosstalk,G1b,prod_G1b,"Crosstalk G2b --| G1b (prod_G1b, w=0.25)",False,8,17,0,33.88818217273281,0.0,,5.6039162513405305,False,False
+maj3_redundant__ct_G2b_to_prod_G1b_w50,maj3_redundant,crosstalk,G1b,prod_G1b,"Crosstalk G2b --| G1b (prod_G1b, w=0.5)",False,8,17,0,33.890704398654755,0.0,,5.49727690630542,False,False
+maj3_redundant__ct_G3a_to_prod_G1b_w25,maj3_redundant,crosstalk,G1b,prod_G1b,"Crosstalk G3a --| G1b (prod_G1b, w=0.25)",False,8,17,0,33.794805381478625,0.0,,5.6042359374046455,False,False
+maj3_redundant__ct_G3a_to_prod_G1b_w50,maj3_redundant,crosstalk,G1b,prod_G1b,"Crosstalk G3a --| G1b (prod_G1b, w=0.5)",False,8,17,0,33.73978465324906,0.0,,5.497945604316323,False,False
+maj3_redundant__ct_G3b_to_prod_G1b_w25,maj3_redundant,crosstalk,G1b,prod_G1b,"Crosstalk G3b --| G1b (prod_G1b, w=0.25)",False,8,17,0,33.79626965962689,0.0,,5.60404490545287,False,False
+maj3_redundant__ct_G3b_to_prod_G1b_w50,maj3_redundant,crosstalk,G1b,prod_G1b,"Crosstalk G3b --| G1b (prod_G1b, w=0.5)",False,8,17,0,33.745614854666904,0.0,,5.497184213112187,False,False
+maj3_redundant__ct_OUT_to_prod_G1b_w25,maj3_redundant,crosstalk,G1b,prod_G1b,"Crosstalk OUT --| G1b (prod_G1b, w=0.25)",False,8,17,0,35.01095173473993,0.0,,5.8192233543889635,False,False
+maj3_redundant__ct_OUT_to_prod_G1b_w50,maj3_redundant,crosstalk,G1b,prod_G1b,"Crosstalk OUT --| G1b (prod_G1b, w=0.5)",False,8,17,0,35.66579047637077,0.0,,5.839794172205474,False,False
+maj3_redundant__ko_prod_G2a,maj3_redundant,reaction_knockout,G2a,prod_G2a,Popoln izpad tvorbe prod_G2a (-> G2a),False,8,17,0,34.31223533656464,0.0,,5.273651128293672,False,False
+maj3_redundant__part_prod_G2a_50,maj3_redundant,reaction_partial,G2a,prod_G2a,Delna okvara prod_G2a (50 % moči),False,8,17,0,34.101130109983444,0.0,,5.527225060795872,False,False
+maj3_redundant__part_prod_G2a_20,maj3_redundant,reaction_partial,G2a,prod_G2a,Delna okvara prod_G2a (20 % moči),False,8,17,0,34.22813258888188,0.0,,5.374996022269076,False,False
+maj3_redundant__delwire_B_to_prod_G2a,maj3_redundant,wire_delete,G2a,prod_G2a,Izbris regulacije B -> G2a (prod_G2a),True,7,15,1,1.666221048983357,0.0,,5.917360022487305,True,False
+maj3_redundant__delwire_C_to_prod_G2a,maj3_redundant,wire_delete,G2a,prod_G2a,Izbris regulacije C -> G2a (prod_G2a),True,7,15,2,1.3801561516838425,0.0,,5.927852397588875,True,False
+maj3_redundant__flip_B_to_prod_G2a,maj3_redundant,regulation_flip,G2a,prod_G2a,Obrat regulacije B -> G2a (prod_G2a),False,8,17,0,27.661607438683337,0.0,,5.20120898085808,False,False
+maj3_redundant__flip_C_to_prod_G2a,maj3_redundant,regulation_flip,G2a,prod_G2a,Obrat regulacije C -> G2a (prod_G2a),False,8,17,0,10.133943756706676,0.0,,5.099020712041806,False,False
+maj3_redundant__ct_A_to_prod_G2a_w25,maj3_redundant,crosstalk,G2a,prod_G2a,"Crosstalk A --| G2a (prod_G2a, w=0.25)",False,8,17,0,34.12172793604139,0.0,,5.657060599745732,False,False
+maj3_redundant__ct_A_to_prod_G2a_w50,maj3_redundant,crosstalk,G2a,prod_G2a,"Crosstalk A --| G2a (prod_G2a, w=0.5)",False,8,17,0,34.26125390582603,0.0,,5.582743338947759,False,False
+maj3_redundant__ct_G1a_to_prod_G2a_w25,maj3_redundant,crosstalk,G2a,prod_G2a,"Crosstalk G1a --| G2a (prod_G2a, w=0.25)",False,8,17,0,33.88735029088255,0.0,,5.649689434583207,False,False
+maj3_redundant__ct_G1a_to_prod_G2a_w50,maj3_redundant,crosstalk,G2a,prod_G2a,"Crosstalk G1a --| G2a (prod_G2a, w=0.5)",False,8,17,0,33.88738107701448,0.0,,5.57076708078983,False,False
+maj3_redundant__ct_G1b_to_prod_G2a_w25,maj3_redundant,crosstalk,G2a,prod_G2a,"Crosstalk G1b --| G2a (prod_G2a, w=0.25)",False,8,17,0,33.88741049960058,0.0,,5.64965506290944,False,False
+maj3_redundant__ct_G1b_to_prod_G2a_w50,maj3_redundant,crosstalk,G2a,prod_G2a,"Crosstalk G1b --| G2a (prod_G2a, w=0.5)",False,8,17,0,33.8876217752875,0.0,,5.570630798047047,False,False
+maj3_redundant__ct_G2b_to_prod_G2a_w25,maj3_redundant,crosstalk,G2a,prod_G2a,"Crosstalk G2b --| G2a (prod_G2a, w=0.25)",False,8,17,0,33.88751107095554,0.0,,5.519548122721435,False,False
+maj3_redundant__ct_G2b_to_prod_G2a_w50,maj3_redundant,crosstalk,G2a,prod_G2a,"Crosstalk G2b --| G2a (prod_G2a, w=0.5)",False,8,17,0,33.88802337856987,0.0,,5.36277925501277,False,False
+maj3_redundant__ct_G3a_to_prod_G2a_w25,maj3_redundant,crosstalk,G2a,prod_G2a,"Crosstalk G3a --| G2a (prod_G2a, w=0.25)",False,8,17,0,33.86695501270438,0.0,,5.649673782195364,False,False
+maj3_redundant__ct_G3a_to_prod_G2a_w50,maj3_redundant,crosstalk,G2a,prod_G2a,"Crosstalk G3a --| G2a (prod_G2a, w=0.5)",False,8,17,0,33.85486483811767,0.0,,5.570659884851201,False,False
+maj3_redundant__ct_G3b_to_prod_G2a_w25,maj3_redundant,crosstalk,G2a,prod_G2a,"Crosstalk G3b --| G2a (prod_G2a, w=0.25)",False,8,17,0,33.867254800465396,0.0,,5.649509007945031,False,False
+maj3_redundant__ct_G3b_to_prod_G2a_w50,maj3_redundant,crosstalk,G2a,prod_G2a,"Crosstalk G3b --| G2a (prod_G2a, w=0.5)",False,8,17,0,33.85606015716092,0.0,,5.57000306893736,False,False
+maj3_redundant__ct_OUT_to_prod_G2a_w25,maj3_redundant,crosstalk,G2a,prod_G2a,"Crosstalk OUT --| G2a (prod_G2a, w=0.25)",False,8,17,0,34.11560485969075,0.0,,5.7894236580921525,False,False
+maj3_redundant__ct_OUT_to_prod_G2a_w50,maj3_redundant,crosstalk,G2a,prod_G2a,"Crosstalk OUT --| G2a (prod_G2a, w=0.5)",False,8,17,0,34.257847866197004,0.0,,5.793753336202853,False,False
+maj3_redundant__ko_prod_G2b,maj3_redundant,reaction_knockout,G2b,prod_G2b,Popoln izpad tvorbe prod_G2b (-> G2b),False,8,17,0,26.566238773855975,0.0,,4.993197757303333,False,False
+maj3_redundant__part_prod_G2b_50,maj3_redundant,reaction_partial,G2b,prod_G2b,Delna okvara prod_G2b (50 % moči),False,8,17,0,35.898827929336875,0.0,,5.391585415373122,False,False
+maj3_redundant__part_prod_G2b_20,maj3_redundant,reaction_partial,G2b,prod_G2b,Delna okvara prod_G2b (20 % moči),False,8,17,0,33.8928480971369,0.0,,5.152969982439298,False,False
+maj3_redundant__delwire_B_to_prod_G2b,maj3_redundant,wire_delete,G2b,prod_G2b,Izbris regulacije B -> G2b (prod_G2b),True,7,15,1,1.1489147507598159,0.0,,6.28901738702109,True,False
+maj3_redundant__delwire_C_to_prod_G2b,maj3_redundant,wire_delete,G2b,prod_G2b,Izbris regulacije C -> G2b (prod_G2b),True,7,15,2,0.9302048476894776,0.0,,6.361133242423586,True,False
+maj3_redundant__flip_B_to_prod_G2b,maj3_redundant,regulation_flip,G2b,prod_G2b,Obrat regulacije B -> G2b (prod_G2b),False,8,17,0,9.812243042312417,0.0,,4.731665637076018,False,False
+maj3_redundant__flip_C_to_prod_G2b,maj3_redundant,regulation_flip,G2b,prod_G2b,Obrat regulacije C -> G2b (prod_G2b),True,7,15,2,3.5562421133553452,0.0,,4.7509066625148755,True,False
+maj3_redundant__ct_A_to_prod_G2b_w25,maj3_redundant,crosstalk,G2b,prod_G2b,"Crosstalk A --| G2b (prod_G2b, w=0.25)",False,8,17,0,34.57942883709123,0.0,,5.610742301537299,False,False
+maj3_redundant__ct_A_to_prod_G2b_w50,maj3_redundant,crosstalk,G2b,prod_G2b,"Crosstalk A --| G2b (prod_G2b, w=0.5)",False,8,17,0,31.44236443974638,0.0,,5.5050508217417935,False,False
+maj3_redundant__ct_G1a_to_prod_G2b_w25,maj3_redundant,crosstalk,G2b,prod_G2b,"Crosstalk G1a --| G2b (prod_G2b, w=0.25)",False,8,17,0,33.887442905843365,0.0,,5.548411074440791,False,False
+maj3_redundant__ct_G1a_to_prod_G2b_w50,maj3_redundant,crosstalk,G2b,prod_G2b,"Crosstalk G1a --| G2b (prod_G2b, w=0.5)",False,8,17,0,33.88775150692175,0.0,,5.408722304740013,False,False
+maj3_redundant__ct_G1b_to_prod_G2b_w25,maj3_redundant,crosstalk,G2b,prod_G2b,"Crosstalk G1b --| G2b (prod_G2b, w=0.25)",False,8,17,0,33.88804539384964,0.0,,5.548364742927626,False,False
+maj3_redundant__ct_G1b_to_prod_G2b_w50,maj3_redundant,crosstalk,G2b,prod_G2b,"Crosstalk G1b --| G2b (prod_G2b, w=0.5)",False,8,17,0,33.89015996248672,0.0,,5.408539077921668,False,False
+maj3_redundant__ct_G2a_to_prod_G2b_w25,maj3_redundant,crosstalk,G2b,prod_G2b,"Crosstalk G2a --| G2b (prod_G2b, w=0.25)",False,8,17,0,33.88739187162592,0.0,,5.325734339625002,False,False
+maj3_redundant__ct_G2a_to_prod_G2b_w50,maj3_redundant,crosstalk,G2b,prod_G2b,"Crosstalk G2a --| G2b (prod_G2b, w=0.5)",False,8,17,0,30.813283818443285,0.0,,5.053905578405771,False,False
+maj3_redundant__ct_G3a_to_prod_G2b_w25,maj3_redundant,crosstalk,G2b,prod_G2b,"Crosstalk G3a --| G2b (prod_G2b, w=0.25)",False,8,17,0,33.6977679803805,0.0,,5.548880710423349,False,False
+maj3_redundant__ct_G3a_to_prod_G2b_w50,maj3_redundant,crosstalk,G2b,prod_G2b,"Crosstalk G3a --| G2b (prod_G2b, w=0.5)",False,8,17,0,33.58397879991678,0.0,,5.409371810403549,False,False
+maj3_redundant__ct_G3b_to_prod_G2b_w25,maj3_redundant,crosstalk,G2b,prod_G2b,"Crosstalk G3b --| G2b (prod_G2b, w=0.25)",False,8,17,0,33.70073655265491,0.0,,5.548673655191797,False,False
+maj3_redundant__ct_G3b_to_prod_G2b_w50,maj3_redundant,crosstalk,G2b,prod_G2b,"Crosstalk G3b --| G2b (prod_G2b, w=0.5)",False,8,17,0,33.59577585187178,0.0,,5.408546496279404,False,False
+maj3_redundant__ct_OUT_to_prod_G2b_w25,maj3_redundant,crosstalk,G2b,prod_G2b,"Crosstalk OUT --| G2b (prod_G2b, w=0.25)",False,8,17,0,36.16752646417831,0.0,,5.857849867602605,False,False
+maj3_redundant__ct_OUT_to_prod_G2b_w50,maj3_redundant,crosstalk,G2b,prod_G2b,"Crosstalk OUT --| G2b (prod_G2b, w=0.5)",False,8,17,0,37.34562446884448,0.0,,5.894465287743112,False,False
+maj3_redundant__ko_prod_G3a,maj3_redundant,reaction_knockout,G3a,prod_G3a,Popoln izpad tvorbe prod_G3a (-> G3a),False,8,17,0,28.370759145483053,0.0,,5.605426986597137,False,False
+maj3_redundant__part_prod_G3a_50,maj3_redundant,reaction_partial,G3a,prod_G3a,Delna okvara prod_G3a (50 % moči),False,8,17,0,31.541686009325247,0.0,,5.693161967760576,False,False
+maj3_redundant__part_prod_G3a_20,maj3_redundant,reaction_partial,G3a,prod_G3a,Delna okvara prod_G3a (20 % moči),False,8,17,0,29.749586300226337,0.0,,5.640463228345706,False,False
+maj3_redundant__delwire_A_to_prod_G3a,maj3_redundant,wire_delete,G3a,prod_G3a,Izbris regulacije A -> G3a (prod_G3a),True,7,15,1,5.03554272847163,0.0,,5.6357105980741515,True,False
+maj3_redundant__delwire_C_to_prod_G3a,maj3_redundant,wire_delete,G3a,prod_G3a,Izbris regulacije C -> G3a (prod_G3a),True,7,14,2,5.040115197342535,0.0,,5.635685491912403,True,False
+maj3_redundant__flip_A_to_prod_G3a,maj3_redundant,regulation_flip,G3a,prod_G3a,Obrat regulacije A -> G3a (prod_G3a),True,7,15,1,6.026581460433383,0.0,,5.421315746186321,True,False
+maj3_redundant__flip_C_to_prod_G3a,maj3_redundant,regulation_flip,G3a,prod_G3a,Obrat regulacije C -> G3a (prod_G3a),True,7,14,2,5.325185608305704,0.0,,5.425704916853816,True,False
+maj3_redundant__ct_B_to_prod_G3a_w25,maj3_redundant,crosstalk,G3a,prod_G3a,"Crosstalk B --| G3a (prod_G3a, w=0.25)",False,8,17,0,31.24353098375984,0.0,,5.741317520216521,False,False
+maj3_redundant__ct_B_to_prod_G3a_w50,maj3_redundant,crosstalk,G3a,prod_G3a,"Crosstalk B --| G3a (prod_G3a, w=0.5)",False,8,17,0,29.304017458107797,0.0,,5.717536652435245,False,False
+maj3_redundant__ct_G1a_to_prod_G3a_w25,maj3_redundant,crosstalk,G3a,prod_G3a,"Crosstalk G1a --| G3a (prod_G3a, w=0.25)",False,8,17,0,33.887245145606414,0.0,,5.730563346727603,False,False
+maj3_redundant__ct_G1a_to_prod_G3a_w50,maj3_redundant,crosstalk,G3a,prod_G3a,"Crosstalk G1a --| G3a (prod_G3a, w=0.5)",False,8,17,0,33.88696051725627,0.0,,5.700173768622464,False,False
+maj3_redundant__ct_G1b_to_prod_G3a_w25,maj3_redundant,crosstalk,G3a,prod_G3a,"Crosstalk G1b --| G3a (prod_G3a, w=0.25)",False,8,17,0,33.886844023374586,0.0,,5.730555326997671,False,False
+maj3_redundant__ct_G1b_to_prod_G3a_w50,maj3_redundant,crosstalk,G3a,prod_G3a,"Crosstalk G1b --| G3a (prod_G3a, w=0.5)",False,8,17,0,33.88535647612269,0.0,,5.700142138463217,False,False
+maj3_redundant__ct_G2a_to_prod_G3a_w25,maj3_redundant,crosstalk,G3a,prod_G3a,"Crosstalk G2a --| G3a (prod_G3a, w=0.25)",False,8,17,0,33.88729537078804,0.0,,5.730571999163217,False,False
+maj3_redundant__ct_G2a_to_prod_G3a_w50,maj3_redundant,crosstalk,G3a,prod_G3a,"Crosstalk G2a --| G3a (prod_G3a, w=0.5)",False,8,17,0,33.887161403586916,0.0,,5.700190275766367,False,False
+maj3_redundant__ct_G2b_to_prod_G3a_w25,maj3_redundant,crosstalk,G3a,prod_G3a,"Crosstalk G2b --| G3a (prod_G3a, w=0.25)",False,8,17,0,33.88612880755451,0.0,,5.730549189465055,False,False
+maj3_redundant__ct_G2b_to_prod_G3a_w50,maj3_redundant,crosstalk,G3a,prod_G3a,"Crosstalk G2b --| G3a (prod_G3a, w=0.5)",False,8,17,0,33.88249793264829,0.0,,5.700099296939424,False,False
+maj3_redundant__ct_G3b_to_prod_G3a_w25,maj3_redundant,crosstalk,G3a,prod_G3a,"Crosstalk G3b --| G3a (prod_G3a, w=0.25)",False,8,17,0,31.244047824385138,0.0,,5.682212018965475,False,False
+maj3_redundant__ct_G3b_to_prod_G3a_w50,maj3_redundant,crosstalk,G3a,prod_G3a,"Crosstalk G3b --| G3a (prod_G3a, w=0.5)",False,8,17,0,29.305802184125472,0.0,,5.623103077795172,False,False
+maj3_redundant__ct_OUT_to_prod_G3a_w25,maj3_redundant,crosstalk,G3a,prod_G3a,"Crosstalk OUT --| G3a (prod_G3a, w=0.25)",False,8,17,0,34.19941729146921,0.0,,5.793244835157864,False,False
+maj3_redundant__ct_OUT_to_prod_G3a_w50,maj3_redundant,crosstalk,G3a,prod_G3a,"Crosstalk OUT --| G3a (prod_G3a, w=0.5)",False,8,17,0,34.38361320079208,0.0,,5.800167837573923,False,False
+maj3_redundant__ko_prod_G3b,maj3_redundant,reaction_knockout,G3b,prod_G3b,Popoln izpad tvorbe prod_G3b (-> G3b),False,8,17,0,6.574763907172382,0.0,,5.338034577965654,False,False
+maj3_redundant__part_prod_G3b_50,maj3_redundant,reaction_partial,G3b,prod_G3b,Delna okvara prod_G3b (50 % moči),False,8,17,0,24.425818014632156,0.0,,5.54582088750832,False,False
+maj3_redundant__part_prod_G3b_20,maj3_redundant,reaction_partial,G3b,prod_G3b,Delna okvara prod_G3b (20 % moči),False,8,17,0,13.857981269183153,0.0,,5.407617372999137,False,False
+maj3_redundant__delwire_A_to_prod_G3b,maj3_redundant,wire_delete,G3b,prod_G3b,Izbris regulacije A -> G3b (prod_G3b),True,7,15,1,1.2131513166403833,0.0,,5.997982188412587,True,False
+maj3_redundant__delwire_C_to_prod_G3b,maj3_redundant,wire_delete,G3b,prod_G3b,Izbris regulacije C -> G3b (prod_G3b),True,7,14,2,1.2135033549726808,0.0,,5.998937580471363,True,False
+maj3_redundant__flip_A_to_prod_G3b,maj3_redundant,regulation_flip,G3b,prod_G3b,Obrat regulacije A -> G3b (prod_G3b),True,7,15,1,0.5021049803569634,0.0,,5.1658698674628845,True,False
+maj3_redundant__flip_C_to_prod_G3b,maj3_redundant,regulation_flip,G3b,prod_G3b,Obrat regulacije C -> G3b (prod_G3b),True,7,14,2,0.40828259490744123,0.0,,5.21355186211707,True,False
+maj3_redundant__ct_B_to_prod_G3b_w25,maj3_redundant,crosstalk,G3b,prod_G3b,"Crosstalk B --| G3b (prod_G3b, w=0.25)",False,8,17,0,22.96019807346254,0.0,,5.6903218056365805,False,False
+maj3_redundant__ct_B_to_prod_G3b_w50,maj3_redundant,crosstalk,G3b,prod_G3b,"Crosstalk B --| G3b (prod_G3b, w=0.5)",False,8,17,0,12.623423564912596,0.0,,5.640519904900537,False,False
+maj3_redundant__ct_G1a_to_prod_G3b_w25,maj3_redundant,crosstalk,G3b,prod_G3b,"Crosstalk G1a --| G3b (prod_G3b, w=0.25)",False,8,17,0,33.88710428618735,0.0,,5.620519148554168,False,False
+maj3_redundant__ct_G1a_to_prod_G3b_w50,maj3_redundant,crosstalk,G3b,prod_G3b,"Crosstalk G1a --| G3b (prod_G3b, w=0.5)",False,8,17,0,33.88639703312182,0.0,,5.524101110791015,False,False
+maj3_redundant__ct_G1b_to_prod_G3b_w25,maj3_redundant,crosstalk,G3b,prod_G3b,"Crosstalk G1b --| G3b (prod_G3b, w=0.25)",False,8,17,0,33.88619931516934,0.0,,5.620503921167111,False,False
+maj3_redundant__ct_G1b_to_prod_G3b_w50,maj3_redundant,crosstalk,G3b,prod_G3b,"Crosstalk G1b --| G3b (prod_G3b, w=0.5)",False,8,17,0,33.882775713939076,0.0,,5.524041602486424,False,False
+maj3_redundant__ct_G2a_to_prod_G3b_w25,maj3_redundant,crosstalk,G3b,prod_G3b,"Crosstalk G2a --| G3b (prod_G3b, w=0.25)",False,8,17,0,33.88723095081977,0.0,,5.620573975447064,False,False
+maj3_redundant__ct_G2a_to_prod_G3b_w50,maj3_redundant,crosstalk,G3b,prod_G3b,"Crosstalk G2a --| G3b (prod_G3b, w=0.5)",False,8,17,0,33.886903712438155,0.0,,5.524193431793946,False,False
+maj3_redundant__ct_G2b_to_prod_G3b_w25,maj3_redundant,crosstalk,G3b,prod_G3b,"Crosstalk G2b --| G3b (prod_G3b, w=0.25)",False,8,17,0,33.884548129772234,0.0,,5.620530974793787,False,False
+maj3_redundant__ct_G2b_to_prod_G3b_w50,maj3_redundant,crosstalk,G3b,prod_G3b,"Crosstalk G2b --| G3b (prod_G3b, w=0.5)",False,8,17,0,33.87616384188997,0.0,,5.524022115676988,False,False
+maj3_redundant__ct_G3a_to_prod_G3b_w25,maj3_redundant,crosstalk,G3b,prod_G3b,"Crosstalk G3a --| G3b (prod_G3b, w=0.25)",False,8,17,0,22.960719795700335,0.0,,5.474476870600839,False,False
+maj3_redundant__ct_G3a_to_prod_G3b_w50,maj3_redundant,crosstalk,G3b,prod_G3b,"Crosstalk G3a --| G3b (prod_G3b, w=0.5)",False,8,17,0,12.62448854650973,0.0,,5.301205679433695,False,False
+maj3_redundant__ct_OUT_to_prod_G3b_w25,maj3_redundant,crosstalk,G3b,prod_G3b,"Crosstalk OUT --| G3b (prod_G3b, w=0.25)",False,8,17,0,36.09979158090759,0.0,,5.864545562623183,False,False
+maj3_redundant__ct_OUT_to_prod_G3b_w50,maj3_redundant,crosstalk,G3b,prod_G3b,"Crosstalk OUT --| G3b (prod_G3b, w=0.5)",False,8,17,0,37.21864243586648,0.0,,5.903411048953593,False,False
+maj3_redundant__ko_prod_OUTa,maj3_redundant,reaction_knockout,OUT,prod_OUTa,Popoln izpad tvorbe prod_OUTa (-> OUT),False,8,17,0,33.88734507095439,0.0,,4.962239238594627,False,False
+maj3_redundant__part_prod_OUTa_50,maj3_redundant,reaction_partial,OUT,prod_OUTa,Delna okvara prod_OUTa (50 % moči),False,8,17,0,33.88735634016881,0.0,,5.371722560463679,False,False
+maj3_redundant__part_prod_OUTa_20,maj3_redundant,reaction_partial,OUT,prod_OUTa,Delna okvara prod_OUTa (20 % moči),False,8,17,0,33.88733709423418,0.0,,5.126032828902659,False,False
+maj3_redundant__delwire_G1a_to_prod_OUTa,maj3_redundant,wire_delete,OUT,prod_OUTa,Izbris regulacije G1a -> OUT (prod_OUTa),False,8,17,0,34.45933465672912,0.0,,5.811406945968502,False,False
+maj3_redundant__delwire_G1b_to_prod_OUTa,maj3_redundant,wire_delete,OUT,prod_OUTa,Izbris regulacije G1b -> OUT (prod_OUTa),False,8,17,0,34.88091711558151,0.0,,5.826421398828348,False,False
+maj3_redundant__delwire_G2a_to_prod_OUTa,maj3_redundant,wire_delete,OUT,prod_OUTa,Izbris regulacije G2a -> OUT (prod_OUTa),False,8,17,0,34.09991005222802,0.0,,5.7922355189305055,False,False
+maj3_redundant__delwire_G2b_to_prod_OUTa,maj3_redundant,wire_delete,OUT,prod_OUTa,Izbris regulacije G2b -> OUT (prod_OUTa),False,8,17,0,31.92420125269189,0.0,,5.868756942914866,False,False
+maj3_redundant__delwire_G3a_to_prod_OUTa,maj3_redundant,wire_delete,OUT,prod_OUTa,Izbris regulacije G3a -> OUT (prod_OUTa),False,8,17,0,30.85899842521736,0.0,,5.797142961009801,False,False
+maj3_redundant__delwire_G3b_to_prod_OUTa,maj3_redundant,wire_delete,OUT,prod_OUTa,Izbris regulacije G3b -> OUT (prod_OUTa),False,8,17,0,10.612955556641706,0.0,,5.898859402657598,False,False
+maj3_redundant__flip_G1a_to_prod_OUTa,maj3_redundant,regulation_flip,OUT,prod_OUTa,Obrat regulacije G1a -> OUT (prod_OUTa),False,8,17,0,18.863169472219578,0.0,,4.998967298450865,False,False
+maj3_redundant__flip_G1b_to_prod_OUTa,maj3_redundant,regulation_flip,OUT,prod_OUTa,Obrat regulacije G1b -> OUT (prod_OUTa),False,8,17,0,19.70218241684769,0.0,,4.998260963054359,False,False
+maj3_redundant__flip_G2a_to_prod_OUTa,maj3_redundant,regulation_flip,OUT,prod_OUTa,Obrat regulacije G2a -> OUT (prod_OUTa),False,8,17,0,19.737962683877836,0.0,,4.998340166665001,False,False
+maj3_redundant__flip_G2b_to_prod_OUTa,maj3_redundant,regulation_flip,OUT,prod_OUTa,Obrat regulacije G2b -> OUT (prod_OUTa),False,8,17,0,16.40505417652237,0.0,,5.000712556658491,False,False
+maj3_redundant__flip_G3a_to_prod_OUTa,maj3_redundant,regulation_flip,OUT,prod_OUTa,Obrat regulacije G3a -> OUT (prod_OUTa),False,8,17,0,15.838242537349291,0.0,,5.00369547780795,False,False
+maj3_redundant__flip_G3b_to_prod_OUTa,maj3_redundant,regulation_flip,OUT,prod_OUTa,Obrat regulacije G3b -> OUT (prod_OUTa),False,8,17,0,6.504039700737397,0.0,,5.019979001818095,False,False
+maj3_redundant__ct_A_to_prod_OUTa_w25,maj3_redundant,crosstalk,OUT,prod_OUTa,"Crosstalk A --| OUT (prod_OUTa, w=0.25)",False,8,17,0,25.415523712574306,0.0,,5.479389814501921,False,False
+maj3_redundant__ct_A_to_prod_OUTa_w50,maj3_redundant,crosstalk,OUT,prod_OUTa,"Crosstalk A --| OUT (prod_OUTa, w=0.5)",False,8,17,0,20.332463959070026,0.0,,5.298299845186676,False,False
+maj3_redundant__ct_B_to_prod_OUTa_w25,maj3_redundant,crosstalk,OUT,prod_OUTa,"Crosstalk B --| OUT (prod_OUTa, w=0.25)",False,8,17,0,31.544919207423575,0.0,,5.4768663072229185,False,False
+maj3_redundant__ct_B_to_prod_OUTa_w50,maj3_redundant,crosstalk,OUT,prod_OUTa,"Crosstalk B --| OUT (prod_OUTa, w=0.5)",False,8,17,0,25.235938654449523,0.0,,5.294263027893832,False,False
+maj3_redundant__ct_C_to_prod_OUTa_w25,maj3_redundant,crosstalk,OUT,prod_OUTa,"Crosstalk C --| OUT (prod_OUTa, w=0.25)",False,8,17,0,25.41564169102101,0.0,,5.479386053335711,False,False
+maj3_redundant__ct_C_to_prod_OUTa_w50,maj3_redundant,crosstalk,OUT,prod_OUTa,"Crosstalk C --| OUT (prod_OUTa, w=0.5)",False,8,17,0,20.332841483196354,0.0,,5.298289587153541,False,False
+maj3_redundant__ko_prod_OUTb,maj3_redundant,reaction_knockout,OUT,prod_OUTb,Popoln izpad tvorbe prod_OUTb (-> OUT),False,8,17,0,33.88734507095439,0.0,,4.962239238594627,False,False
+maj3_redundant__part_prod_OUTb_50,maj3_redundant,reaction_partial,OUT,prod_OUTb,Delna okvara prod_OUTb (50 % moči),False,8,17,0,33.88735634016881,0.0,,5.371722560463679,False,False
+maj3_redundant__part_prod_OUTb_20,maj3_redundant,reaction_partial,OUT,prod_OUTb,Delna okvara prod_OUTb (20 % moči),False,8,17,0,33.88733709423418,0.0,,5.126032828902659,False,False
+maj3_redundant__delwire_G1a_to_prod_OUTb,maj3_redundant,wire_delete,OUT,prod_OUTb,Izbris regulacije G1a -> OUT (prod_OUTb),False,8,17,0,34.45933465672912,0.0,,5.811406945968502,False,False
+maj3_redundant__delwire_G1b_to_prod_OUTb,maj3_redundant,wire_delete,OUT,prod_OUTb,Izbris regulacije G1b -> OUT (prod_OUTb),False,8,17,0,34.88091711558151,0.0,,5.826421398828348,False,False
+maj3_redundant__delwire_G2a_to_prod_OUTb,maj3_redundant,wire_delete,OUT,prod_OUTb,Izbris regulacije G2a -> OUT (prod_OUTb),False,8,17,0,34.09991005222802,0.0,,5.7922355189305055,False,False
+maj3_redundant__delwire_G2b_to_prod_OUTb,maj3_redundant,wire_delete,OUT,prod_OUTb,Izbris regulacije G2b -> OUT (prod_OUTb),False,8,17,0,31.92420125269189,0.0,,5.868756942914866,False,False
+maj3_redundant__delwire_G3a_to_prod_OUTb,maj3_redundant,wire_delete,OUT,prod_OUTb,Izbris regulacije G3a -> OUT (prod_OUTb),False,8,17,0,30.85899842521736,0.0,,5.797142961009801,False,False
+maj3_redundant__delwire_G3b_to_prod_OUTb,maj3_redundant,wire_delete,OUT,prod_OUTb,Izbris regulacije G3b -> OUT (prod_OUTb),False,8,17,0,10.612955556641706,0.0,,5.898859402657598,False,False
+maj3_redundant__flip_G1a_to_prod_OUTb,maj3_redundant,regulation_flip,OUT,prod_OUTb,Obrat regulacije G1a -> OUT (prod_OUTb),False,8,17,0,18.863169472219578,0.0,,4.998967298450865,False,False
+maj3_redundant__flip_G1b_to_prod_OUTb,maj3_redundant,regulation_flip,OUT,prod_OUTb,Obrat regulacije G1b -> OUT (prod_OUTb),False,8,17,0,19.70218241684769,0.0,,4.998260963054359,False,False
+maj3_redundant__flip_G2a_to_prod_OUTb,maj3_redundant,regulation_flip,OUT,prod_OUTb,Obrat regulacije G2a -> OUT (prod_OUTb),False,8,17,0,19.737962683877836,0.0,,4.998340166665001,False,False
+maj3_redundant__flip_G2b_to_prod_OUTb,maj3_redundant,regulation_flip,OUT,prod_OUTb,Obrat regulacije G2b -> OUT (prod_OUTb),False,8,17,0,16.40505417652237,0.0,,5.000712556658491,False,False
+maj3_redundant__flip_G3a_to_prod_OUTb,maj3_redundant,regulation_flip,OUT,prod_OUTb,Obrat regulacije G3a -> OUT (prod_OUTb),False,8,17,0,15.838242537349291,0.0,,5.00369547780795,False,False
+maj3_redundant__flip_G3b_to_prod_OUTb,maj3_redundant,regulation_flip,OUT,prod_OUTb,Obrat regulacije G3b -> OUT (prod_OUTb),False,8,17,0,6.504039700737397,0.0,,5.019979001818095,False,False
+maj3_redundant__ct_A_to_prod_OUTb_w25,maj3_redundant,crosstalk,OUT,prod_OUTb,"Crosstalk A --| OUT (prod_OUTb, w=0.25)",False,8,17,0,25.415523712574306,0.0,,5.479389814501921,False,False
+maj3_redundant__ct_A_to_prod_OUTb_w50,maj3_redundant,crosstalk,OUT,prod_OUTb,"Crosstalk A --| OUT (prod_OUTb, w=0.5)",False,8,17,0,20.332463959070026,0.0,,5.298299845186676,False,False
+maj3_redundant__ct_B_to_prod_OUTb_w25,maj3_redundant,crosstalk,OUT,prod_OUTb,"Crosstalk B --| OUT (prod_OUTb, w=0.25)",False,8,17,0,31.544919207423575,0.0,,5.4768663072229185,False,False
+maj3_redundant__ct_B_to_prod_OUTb_w50,maj3_redundant,crosstalk,OUT,prod_OUTb,"Crosstalk B --| OUT (prod_OUTb, w=0.5)",False,8,17,0,25.235938654449523,0.0,,5.294263027893832,False,False
+maj3_redundant__ct_C_to_prod_OUTb_w25,maj3_redundant,crosstalk,OUT,prod_OUTb,"Crosstalk C --| OUT (prod_OUTb, w=0.25)",False,8,17,0,25.41564169102101,0.0,,5.479386053335711,False,False
+maj3_redundant__ct_C_to_prod_OUTb_w50,maj3_redundant,crosstalk,OUT,prod_OUTb,"Crosstalk C --| OUT (prod_OUTb, w=0.5)",False,8,17,0,20.332841483196354,0.0,,5.298289587153541,False,False
+maj3_redundant__param_K_G1a_x0p5,maj3_redundant,param_shift,G1a,,Parameter K_G1a * 0.5x,False,8,17,0,33.88887447462453,0.0,,5.781186395979736,False,False
+maj3_redundant__param_K_G1a_x2p0,maj3_redundant,param_shift,G1a,,Parameter K_G1a * 2.0x,False,8,17,0,33.86442345682339,0.0,,5.780986496339779,False,False
+maj3_redundant__param_K_G1b_x0p5,maj3_redundant,param_shift,G1b,,Parameter K_G1b * 0.5x,False,8,17,0,34.16674108160801,0.0,,5.784392041268983,False,False
+maj3_redundant__param_K_G1b_x2p0,maj3_redundant,param_shift,G1b,,Parameter K_G1b * 2.0x,False,8,17,0,32.37625818004022,0.0,,5.762206163547015,False,False
+maj3_redundant__param_K_G2a_x0p5,maj3_redundant,param_shift,G2a,,Parameter K_G2a * 0.5x,False,8,17,0,33.90123408014814,0.0,,5.777118150839588,False,False
+maj3_redundant__param_K_G2a_x2p0,maj3_redundant,param_shift,G2a,,Parameter K_G2a * 2.0x,False,8,17,0,33.79043259790038,0.0,,5.780796647561438,False,False
+maj3_redundant__param_K_G2b_x0p5,maj3_redundant,param_shift,G2b,,Parameter K_G2b * 0.5x,False,8,17,0,34.3924757884046,0.0,,5.722399534184873,False,False
+maj3_redundant__param_K_G2b_x2p0,maj3_redundant,param_shift,G2b,,Parameter K_G2b * 2.0x,False,8,17,0,32.3044869455769,0.0,,5.781769037348475,False,False
+maj3_redundant__param_K_G3a_x0p5,maj3_redundant,param_shift,G3a,,Parameter K_G3a * 0.5x,False,8,17,0,33.88786121568206,0.0,,5.78144976124055,False,False
+maj3_redundant__param_K_G3a_x2p0,maj3_redundant,param_shift,G3a,,Parameter K_G3a * 2.0x,False,8,17,0,33.87012046311129,0.0,,5.778121121877806,False,False
+maj3_redundant__param_K_G3b_x0p5,maj3_redundant,param_shift,G3b,,Parameter K_G3b * 0.5x,False,8,17,0,33.860714921129684,0.0,,5.7815941635038195,False,False
+maj3_redundant__param_K_G3b_x2p0,maj3_redundant,param_shift,G3b,,Parameter K_G3b * 2.0x,False,8,17,0,33.62539887939327,0.0,,5.766016802638154,False,False
+maj3_redundant__param_K_OUTa_x0p5,maj3_redundant,param_shift,GLOBAL,,Parameter K_OUTa * 0.5x,False,8,17,0,29.727276709256543,0.0,,5.460318554222859,False,False
+maj3_redundant__param_K_OUTa_x2p0,maj3_redundant,param_shift,GLOBAL,,Parameter K_OUTa * 2.0x,False,8,17,0,24.289522403640674,0.0,,5.907749728509084,False,False
+maj3_redundant__param_K_OUTb_x0p5,maj3_redundant,param_shift,GLOBAL,,Parameter K_OUTb * 0.5x,False,8,17,0,29.727276709256543,0.0,,5.460318554222859,False,False
+maj3_redundant__param_K_OUTb_x2p0,maj3_redundant,param_shift,GLOBAL,,Parameter K_OUTb * 2.0x,False,8,17,0,24.289522403640674,0.0,,5.907749728509084,False,False
+maj3_redundant__param_delta_G1a_x0p5,maj3_redundant,param_shift,G1a,,Parameter delta_G1a * 0.5x,False,8,17,0,33.887467016340096,0.0,,5.781163532839313,False,False
+maj3_redundant__param_delta_G1a_x2p0,maj3_redundant,param_shift,G1a,,Parameter delta_G1a * 2.0x,False,8,17,0,33.88740937003887,0.0,,5.781204762150054,False,False
+maj3_redundant__param_delta_G1b_x0p5,maj3_redundant,param_shift,G1b,,Parameter delta_G1b * 0.5x,False,8,17,0,33.88755446086075,0.0,,5.781180643143205,False,False
+maj3_redundant__param_delta_G1b_x2p0,maj3_redundant,param_shift,G1b,,Parameter delta_G1b * 2.0x,False,8,17,0,33.88741146844398,0.0,,5.7812067352739955,False,False
+maj3_redundant__param_delta_G2a_x0p5,maj3_redundant,param_shift,G2a,,Parameter delta_G2a * 0.5x,False,8,17,0,33.88739657375587,0.0,,5.781183316145165,False,False
+maj3_redundant__param_delta_G2a_x2p0,maj3_redundant,param_shift,G2a,,Parameter delta_G2a * 2.0x,False,8,17,0,33.88732124948646,0.0,,5.781206178587258,False,False
+maj3_redundant__param_delta_G2b_x0p5,maj3_redundant,param_shift,G2b,,Parameter delta_G2b * 0.5x,False,8,17,0,33.88775326952832,0.0,,5.781179417316997,False,False
+maj3_redundant__param_delta_G2b_x2p0,maj3_redundant,param_shift,G2b,,Parameter delta_G2b * 2.0x,False,8,17,0,33.88738177924512,0.0,,5.78120561330857,False,False
+maj3_redundant__param_delta_G3a_x0p5,maj3_redundant,param_shift,G3a,,Parameter delta_G3a * 0.5x,False,8,17,0,33.88699288052376,0.0,,5.7811989295985295,False,False
+maj3_redundant__param_delta_G3a_x2p0,maj3_redundant,param_shift,G3a,,Parameter delta_G3a * 2.0x,False,8,17,0,33.88735539524564,0.0,,5.781206579393784,False,False
+maj3_redundant__param_delta_G3b_x0p5,maj3_redundant,param_shift,G3b,,Parameter delta_G3b * 0.5x,False,8,17,0,33.88642547071873,0.0,,5.781193960079969,False,False
+maj3_redundant__param_delta_G3b_x2p0,maj3_redundant,param_shift,G3b,,Parameter delta_G3b * 2.0x,False,8,17,0,33.88738981318216,0.0,,5.7812066858029505,False,False
+maj3_redundant__param_delta_OUT_x0p5,maj3_redundant,param_shift,OUT,,Parameter delta_OUT * 0.5x,False,8,17,0,33.8811893416781,0.0,,5.78115747855816,False,False
+maj3_redundant__param_delta_OUT_x2p0,maj3_redundant,param_shift,OUT,,Parameter delta_OUT * 2.0x,False,8,17,0,33.88736082417508,0.0,,5.781205027326947,False,False
+maj3_redundant__param_n_G1a_x0p5,maj3_redundant,param_shift,G1a,,Parameter n_G1a * 0.5x,False,8,17,0,33.24130431588707,0.0,,5.770394454020011,False,False
+maj3_redundant__param_n_G1a_x2p0,maj3_redundant,param_shift,G1a,,Parameter n_G1a * 2.0x,False,8,17,0,33.88898462680134,0.0,,5.781223270752706,False,False
+maj3_redundant__param_n_G1b_x0p5,maj3_redundant,param_shift,G1b,,Parameter n_G1b * 0.5x,False,8,17,0,26.390325248235023,0.0,,5.625962599244309,False,False
+maj3_redundant__param_n_G1b_x2p0,maj3_redundant,param_shift,G1b,,Parameter n_G1b * 2.0x,False,8,17,0,34.2309453691736,0.0,,5.785600918351983,False,False
+maj3_redundant__param_n_G2a_x0p5,maj3_redundant,param_shift,G2a,,Parameter n_G2a * 0.5x,False,8,17,0,32.44077101412984,0.0,,5.739619455939673,False,False
+maj3_redundant__param_n_G2a_x2p0,maj3_redundant,param_shift,G2a,,Parameter n_G2a * 2.0x,False,8,17,0,33.90356105739085,0.0,,5.7820919589373005,False,False
+maj3_redundant__param_n_G2b_x0p5,maj3_redundant,param_shift,G2b,,Parameter n_G2b * 0.5x,False,8,17,0,21.55221177608265,0.0,,5.3710641693707135,False,False
+maj3_redundant__param_n_G2b_x2p0,maj3_redundant,param_shift,G2b,,Parameter n_G2b * 2.0x,False,8,17,0,34.634705149230534,0.0,,5.82757759740788,False,False
+maj3_redundant__param_n_G3a_x0p5,maj3_redundant,param_shift,G3a,,Parameter n_G3a * 0.5x,False,8,17,0,33.51924083548384,0.0,,5.759878722827156,False,False
+maj3_redundant__param_n_G3a_x2p0,maj3_redundant,param_shift,G3a,,Parameter n_G3a * 2.0x,False,8,17,0,33.88927023852096,0.0,,5.781531555233307,False,False
+maj3_redundant__param_n_G3b_x0p5,maj3_redundant,param_shift,G3b,,Parameter n_G3b * 0.5x,False,8,17,0,28.882924384589614,0.0,,5.646533525422578,False,False
+maj3_redundant__param_n_G3b_x2p0,maj3_redundant,param_shift,G3b,,Parameter n_G3b * 2.0x,False,8,17,0,33.92464980408524,0.0,,5.784617251973533,False,False
+maj3_redundant__param_n_OUTa_x0p5,maj3_redundant,param_shift,GLOBAL,,Parameter n_OUTa * 0.5x,False,8,17,0,13.2876395111582,0.0,,5.681747034882072,False,False
+maj3_redundant__param_n_OUTa_x2p0,maj3_redundant,param_shift,GLOBAL,,Parameter n_OUTa * 2.0x,False,8,17,0,41.62490917279193,0.0,,5.8962148998590305,False,False
+maj3_redundant__param_n_OUTb_x0p5,maj3_redundant,param_shift,GLOBAL,,Parameter n_OUTb * 0.5x,False,8,17,0,13.2876395111582,0.0,,5.681747034882072,False,False
+maj3_redundant__param_n_OUTb_x2p0,maj3_redundant,param_shift,GLOBAL,,Parameter n_OUTb * 2.0x,False,8,17,0,41.62490917279193,0.0,,5.8962148998590305,False,False
+maj3_redundant__param_ymax_G1a_x0p5,maj3_redundant,param_shift,G1a,,Parameter ymax_G1a * 0.5x,False,8,17,0,33.88816637764689,0.0,,5.269381499729388,False,False
+maj3_redundant__param_ymax_G1a_x2p0,maj3_redundant,param_shift,G1a,,Parameter ymax_G1a * 2.0x,False,8,17,0,33.88568724238898,0.0,,6.805823083010285,False,False
+maj3_redundant__param_ymax_G1b_x0p5,maj3_redundant,param_shift,G1b,,Parameter ymax_G1b * 0.5x,False,8,17,0,34.06205925439714,0.0,,5.433807173735147,False,False
+maj3_redundant__param_ymax_G1b_x2p0,maj3_redundant,param_shift,G1b,,Parameter ymax_G1b * 2.0x,False,8,17,0,33.53388625899624,0.0,,6.4763881360858635,False,False
+maj3_redundant__param_ymax_G2a_x0p5,maj3_redundant,param_shift,G2a,,Parameter ymax_G2a * 0.5x,False,8,17,0,33.8954800702732,0.0,,5.519631448405864,False,False
+maj3_redundant__param_ymax_G2a_x2p0,maj3_redundant,param_shift,G2a,,Parameter ymax_G2a * 2.0x,False,8,17,0,33.87105152327337,0.0,,6.304892746414292,False,False
+maj3_redundant__param_ymax_G2b_x0p5,maj3_redundant,param_shift,G2b,,Parameter ymax_G2b * 0.5x,False,8,17,0,34.27186087443579,0.0,,5.331781035290215,False,False
+maj3_redundant__param_ymax_G2b_x2p0,maj3_redundant,param_shift,G2b,,Parameter ymax_G2b * 2.0x,False,8,17,0,33.09849185791824,0.0,,6.681489904250274,False,False
+maj3_redundant__param_ymax_G3a_x0p5,maj3_redundant,param_shift,G3a,,Parameter ymax_G3a * 0.5x,False,8,17,0,31.24437828025609,0.0,,5.682356779414864,False,False
+maj3_redundant__param_ymax_G3a_x2p0,maj3_redundant,param_shift,G3a,,Parameter ymax_G3a * 2.0x,False,8,17,0,37.51905418694797,0.0,,5.9797435097100475,False,False
+maj3_redundant__param_ymax_G3b_x0p5,maj3_redundant,param_shift,G3b,,Parameter ymax_G3b * 0.5x,False,8,17,0,22.97008249839495,0.0,,5.4760017627205455,False,False
+maj3_redundant__param_ymax_G3b_x2p0,maj3_redundant,param_shift,G3b,,Parameter ymax_G3b * 2.0x,False,8,17,0,41.215660363276434,0.0,,6.400554926780231,False,False
+maj3_redundant__param_ymax_OUTa_x0p5,maj3_redundant,param_shift,GLOBAL,,Parameter ymax_OUTa * 0.5x,False,8,17,0,27.14581315736224,0.0,,5.381866374857892,False,False
+maj3_redundant__param_ymax_OUTa_x2p0,maj3_redundant,param_shift,GLOBAL,,Parameter ymax_OUTa * 2.0x,False,8,17,0,45.122514024020234,0.0,,6.5798840633363564,False,False
+maj3_redundant__param_ymax_OUTb_x0p5,maj3_redundant,param_shift,GLOBAL,,Parameter ymax_OUTb * 0.5x,False,8,17,0,27.14581315736224,0.0,,5.381866374857892,False,False
+maj3_redundant__param_ymax_OUTb_x2p0,maj3_redundant,param_shift,GLOBAL,,Parameter ymax_OUTb * 2.0x,False,8,17,0,45.122514024020234,0.0,,6.5798840633363564,False,False
+maj3_redundant__param_ymin_G1a_x0p5,maj3_redundant,param_shift,G1a,,Parameter ymin_G1a * 0.5x,False,8,17,0,34.468528776154145,0.0,,5.802607744188321,False,False
+maj3_redundant__param_ymin_G1a_x2p0,maj3_redundant,param_shift,G1a,,Parameter ymin_G1a * 2.0x,False,8,17,0,32.66945584514011,0.0,,5.735857938156856,False,False
+maj3_redundant__param_ymin_G1b_x0p5,maj3_redundant,param_shift,G1b,,Parameter ymin_G1b * 0.5x,False,8,17,0,34.74930478843959,0.0,,5.812914907398616,False,False
+maj3_redundant__param_ymin_G1b_x2p0,maj3_redundant,param_shift,G1b,,Parameter ymin_G1b * 2.0x,False,8,17,0,32.04221165691176,0.0,,5.712213034633141,False,False
+maj3_redundant__param_ymin_G2a_x0p5,maj3_redundant,param_shift,G2a,,Parameter ymin_G2a * 0.5x,False,8,17,0,34.0930733443036,0.0,,5.788801492233394,False,False
+maj3_redundant__param_ymin_G2a_x2p0,maj3_redundant,param_shift,G2a,,Parameter ymin_G2a * 2.0x,False,8,17,0,33.468890859571566,0.0,,5.765691021450205,False,False
+maj3_redundant__param_ymin_G2b_x0p5,maj3_redundant,param_shift,G2b,,Parameter ymin_G2b * 0.5x,False,8,17,0,35.55698249272918,0.0,,5.841885482781764,False,False
+maj3_redundant__param_ymin_G2b_x2p0,maj3_redundant,param_shift,G2b,,Parameter ymin_G2b * 2.0x,False,8,17,0,30.098381307058396,0.0,,5.63923416859353,False,False
+maj3_redundant__param_ymin_G3a_x0p5,maj3_redundant,param_shift,G3a,,Parameter ymin_G3a * 0.5x,False,8,17,0,34.20981836355268,0.0,,5.792014213366167,False,False
+maj3_redundant__param_ymin_G3a_x2p0,maj3_redundant,param_shift,G3a,,Parameter ymin_G3a * 2.0x,False,8,17,0,33.23014928460159,0.0,,5.758936501326464,False,False
+maj3_redundant__param_ymin_G3b_x0p5,maj3_redundant,param_shift,G3b,,Parameter ymin_G3b * 0.5x,False,8,17,0,36.03780450294887,0.0,,5.851327730743688,False,False
+maj3_redundant__param_ymin_G3b_x2p0,maj3_redundant,param_shift,G3b,,Parameter ymin_G3b * 2.0x,False,8,17,0,29.08233772451758,0.0,,5.613590510097909,False,False
+maj3_redundant__param_ymin_OUTa_x0p5,maj3_redundant,param_shift,GLOBAL,,Parameter ymin_OUTa * 0.5x,False,8,17,0,41.66575510296955,0.0,,5.771062666913423,False,False
+maj3_redundant__param_ymin_OUTa_x2p0,maj3_redundant,param_shift,GLOBAL,,Parameter ymin_OUTa * 2.0x,False,8,17,0,24.69428990077668,0.0,,5.801495512707516,False,False
+maj3_redundant__param_ymin_OUTb_x0p5,maj3_redundant,param_shift,GLOBAL,,Parameter ymin_OUTb * 0.5x,False,8,17,0,41.66575510296955,0.0,,5.771062666913423,False,False
+maj3_redundant__param_ymin_OUTb_x2p0,maj3_redundant,param_shift,GLOBAL,,Parameter ymin_OUTb * 2.0x,False,8,17,0,24.69428990077668,0.0,,5.801495512707516,False,False

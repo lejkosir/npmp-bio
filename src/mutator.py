@@ -1,8 +1,8 @@
-"""Mutacijsko testiranje, primerjava šibkih/močnih testov in grafi odpornosti za MAJ3 (Tema 2.7)."""
+"""Model-agnostic mutation testing engine and automatic regulatory graph visualizer."""
 
 from __future__ import annotations
 
-import re
+import itertools
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Literal
@@ -12,319 +12,301 @@ import networkx as nx
 import numpy as np
 import pandas as pd
 
-from src.circuits import CIRCUITS, CircuitSpec
-from src.tester import evaluate_circuit
-
-ROOT_DIR = Path(__file__).resolve().parent.parent
-RESULTS_DIR = ROOT_DIR / "results"
+from src.sbml_model import (
+    SBMLAnalysis,
+    inspect_sbml,
+    load_as_sbml,
+    mutate_add_crosstalk,
+    mutate_delete_regulator,
+    mutate_flip_regulator,
+    mutate_reaction_knockout,
+    mutate_reaction_scale,
+    mutate_scale_parameter,
+)
+from src.spec import ModelSpec
+from src.tester import EvaluationReport, evaluate_model
 
 MutationCategory = Literal[
-    "promoter_knockout",
-    "promoter_partial",
+    "reaction_knockout",
+    "reaction_partial",
     "wire_delete",
     "regulation_flip",
     "crosstalk",
     "param_shift",
 ]
 
+CATEGORY_LABELS: list[tuple[MutationCategory, str]] = [
+    ("reaction_knockout", "Reaction\nknockout"),
+    ("reaction_partial", "Partial\nreduction"),
+    ("wire_delete", "Wire\ndeletion"),
+    ("regulation_flip", "Regulation\nflip"),
+    ("crosstalk", "Crosstalk"),
+    ("param_shift", "Parameter\nshift"),
+]
+
 
 @dataclass
 class Mutant:
     mutant_id: str
-    circuit_id: str
+    spec_id: str
     category: MutationCategory
-    target: str              # ciljni gen / promotor (npr. G1, OUT, OUTa)
+    target: str
+    reaction_id: str | None
     description: str
-    source: str
-    severity: float = 1.0    # 1.0 = popolna okvara, 0.5 = srednja, 0.25 = blažja
+    sbml_str: str
+    severity: float = 1.0
 
 
 @dataclass
 class MutantEval:
     mutant_id: str
-    circuit_id: str
+    spec_id: str
     category: str
     target: str
+    reaction_id: str | None
     description: str
     killed: bool
     static_pass: int
     dynamic_pass: int
     glitch_count: int
     on_off_ratio: float
-    mean_burden_rpu: float
+    amplitude: float
+    mean_period: float | None
+    mean_burden: float
     killed_by_static: bool
     killed_by_dynamic_only: bool
 
 
-# --- Pomožne funkcije za parsanje in mutiranje Antimony zapisov ---
+def generate_mutants(
+    spec: ModelSpec,
+    analysis: SBMLAnalysis | None = None,
+    baseline_report: EvaluationReport | None = None,
+    max_crosstalk_per_rxn: int | None = None,
+) -> tuple[list[Mutant], SBMLAnalysis, EvaluationReport]:
+    """Generate structural, crosstalk, and parametric mutants from any SBML/Antimony model."""
+    sbml_str = load_as_sbml(spec.model_path)
+    ana = analysis if analysis is not None else inspect_sbml(sbml_str, input_ranges=spec.inputs)
+    base = baseline_report if baseline_report is not None else evaluate_model(spec, sbml_str=sbml_str)
 
-PROD_RE = re.compile(
-    r"^(\s*prod_([A-Za-z0-9_]+)\s*:\s*->\s*([A-Za-z0-9_]+)\s*;\s*)(.+?)(;\s*)$",
-    re.MULTILINE,
-)
+    # Infer characteristic concentration scale per species from baseline simulation
+    species_scale: dict[str, float] = {}
+    for inp, (_, hi) in spec.inputs.items():
+        species_scale[inp] = max(0.25 * hi, 0.1)
+    for sid in ana.floating_species:
+        hi = base.species_max.get(sid, 1.0)
+        species_scale[sid] = max(0.25 * hi, 0.1)
 
-
-def parse_promoters(source: str) -> list[dict[str, str]]:
-    """Iz Antimony modela izlušči vse tvorbene reakcije (promotorje) in njihove vhode."""
-    promoters: list[dict[str, str]] = []
-    for m in PROD_RE.finditer(source):
-        prom_id = m.group(2)
-        species = m.group(3)
-        rate_expr = m.group(4)
-        # Izlušči izraz znotraj ((...) / K_...) ali (X / K_...)
-        in_match = re.search(r"\(\s*\(?([A-Za-z0-9_\s\+]+?)\)?\s*/\s*K_" + re.escape(prom_id), rate_expr)
-        inputs: list[str] = []
-        if in_match:
-            inputs = [tok.strip() for tok in in_match.group(1).split("+") if tok.strip()]
-        promoters.append(
-            {
-                "prom_id": prom_id,
-                "species": species,
-                "rate_expr": rate_expr,
-                "inputs": inputs,
-                "full_match": m.group(0),
-            }
-        )
-    return promoters
-
-
-def _replace_param(source: str, param_name: str, new_value: float) -> str:
-    pattern = re.compile(rf"(\b{re.escape(param_name)}\s*=\s*)([0-9eE\.\-\+]+)")
-    new_src, count = pattern.subn(rf"\g<1>{new_value:.6g}", source, count=1)
-    if count != 1:
-        raise ValueError(f"Parameter '{param_name}' ni bil najden natanko enkrat.")
-    return new_src
-
-
-def _get_param(source: str, param_name: str) -> float:
-    m = re.search(rf"\b{re.escape(param_name)}\s*=\s*([0-9eE\.\-\+]+)", source)
-    if not m:
-        raise ValueError(f"Parameter '{param_name}' ne obstaja v modelu.")
-    return float(m.group(1))
-
-
-def generate_mutants(spec: CircuitSpec) -> list[Mutant]:
-    """Generira celoten nabor strukturnih, crosstalk in parametričnih mutantov za izbrano vezje."""
-    src = spec.load_source()
-    promoters = parse_promoters(src)
+    all_candidate_regulators = sorted(set(ana.floating_species) | set(spec.input_names))
     mutants: list[Mutant] = []
 
-    all_species = sorted({p["species"] for p in promoters} | {"A", "B", "C"})
+    for rxn in ana.production_reactions:
+        rid = rxn.id
+        target_sp = rxn.net_produced[0]
+        reg_ids = [e.source for e in rxn.regulators]
 
-    for p in promoters:
-        pid = p["prom_id"]
-        sp = p["species"]
-        inputs = p["inputs"]
-
-        ymax = _get_param(src, f"ymax_{pid}")
-        ymin = _get_param(src, f"ymin_{pid}")
-        k_val = _get_param(src, f"K_{pid}")
-        n_val = _get_param(src, f"n_{pid}")
-        delta_name = f"delta_{pid}" if re.search(rf"\bdelta_{re.escape(pid)}\s*=", src) else f"delta_{sp}"
-        delta_val = _get_param(src, delta_name)
-
-        # 1. Popolna okvara promotorja (knockout: ymax=0, ymin=0) — Sleight 2010 / Ingram M-state
-        ko_src = _replace_param(_replace_param(src, f"ymax_{pid}", 0.0), f"ymin_{pid}", 0.0)
+        # 1. Production reaction knockout
         mutants.append(
             Mutant(
-                mutant_id=f"{spec.id}__ko_{pid}",
-                circuit_id=spec.id,
-                category="promoter_knockout",
-                target=pid,
-                description=f"Popoln izpad promotorja {pid} (ymax=0, ymin=0)",
-                source=ko_src,
+                mutant_id=f"{spec.id}__ko_{rid}",
+                spec_id=spec.id,
+                category="reaction_knockout",
+                target=target_sp,
+                reaction_id=rid,
+                description=f"Knockout production reaction {rid} (-> {target_sp})",
+                sbml_str=mutate_reaction_knockout(sbml_str, rid),
                 severity=1.0,
             )
         )
 
-        # 2. Delna okvara promotorja (slabljenje na 50 % in 20 %) — Ingram I-state
+        # 2. Partial production reduction (50% and 20%)
         for frac in (0.5, 0.2):
-            part_src = _replace_param(src, f"ymax_{pid}", max(ymin + 1e-4, ymax * frac))
             mutants.append(
                 Mutant(
-                    mutant_id=f"{spec.id}__part_{pid}_{int(frac*100)}",
-                    circuit_id=spec.id,
-                    category="promoter_partial",
-                    target=pid,
-                    description=f"Delna okvara {pid} (ymax * {frac})",
-                    source=part_src,
+                    mutant_id=f"{spec.id}__part_{rid}_{int(frac * 100)}",
+                    spec_id=spec.id,
+                    category="reaction_partial",
+                    target=target_sp,
+                    reaction_id=rid,
+                    description=f"Scale {rid} rate to {int(frac * 100)}%",
+                    sbml_str=mutate_reaction_scale(sbml_str, rid, frac),
                     severity=1.0 - frac,
                 )
             )
 
-        # 3. Izbris posamezne vhodne povezave (izguba vezavnega mesta)
-        for inp in inputs:
-            remaining = [x for x in inputs if x != inp]
-            new_in_expr = " + ".join(remaining) if remaining else "0.0"
-            old_in_expr = " + ".join(inputs)
-            mut_rate = p["rate_expr"].replace(f"({old_in_expr})", f"({new_in_expr})", 1)
-            if mut_rate == p["rate_expr"]:
-                mut_rate = p["rate_expr"].replace(f"({inp} / K_{pid})", f"(0.0 / K_{pid})", 1)
-            mut_src = src.replace(p["rate_expr"], mut_rate, 1)
+        # 3. Single regulatory wire deletion
+        for edge in rxn.regulators:
             mutants.append(
                 Mutant(
-                    mutant_id=f"{spec.id}__delwire_{inp}_to_{pid}",
-                    circuit_id=spec.id,
+                    mutant_id=f"{spec.id}__delwire_{edge.source}_to_{rid}",
+                    spec_id=spec.id,
                     category="wire_delete",
-                    target=pid,
-                    description=f"Izbris povezave {inp} -> {pid}",
-                    source=mut_src,
+                    target=target_sp,
+                    reaction_id=rid,
+                    description=f"Delete regulatory edge {edge.source} -> {target_sp} ({rid})",
+                    sbml_str=mutate_delete_regulator(sbml_str, rid, edge.source),
                     severity=1.0,
                 )
             )
 
-        # 4. Obrat predznaka regulacije (represija -> aktivacija)
-        # 1 / (1 + x^n)  --->  x^n / (1 + x^n)
-        flip_pattern = re.compile(
-            rf"\(ymax_{re.escape(pid)}\s*-\s*ymin_{re.escape(pid)}\)\s*/\s*\(1\s*\+\s*(\(.+?\)\^n_{re.escape(pid)})\)"
-        )
-        flip_rate, n_sub = flip_pattern.subn(
-            rf"(ymax_{pid} - ymin_{pid}) * (\1 / (1 + \1))", p["rate_expr"], count=1
-        )
-        if n_sub == 1:
+        # 4. Monotonic regulation inversion
+        for edge in rxn.regulators:
+            ref_val = species_scale.get(edge.source, 0.5)
             mutants.append(
                 Mutant(
-                    mutant_id=f"{spec.id}__flip_{pid}",
-                    circuit_id=spec.id,
+                    mutant_id=f"{spec.id}__flip_{edge.source}_to_{rid}",
+                    spec_id=spec.id,
                     category="regulation_flip",
-                    target=pid,
-                    description=f"Obrat regulacije na {pid} (represija -> aktivacija)",
-                    source=src.replace(p["rate_expr"], flip_rate, 1),
+                    target=target_sp,
+                    reaction_id=rid,
+                    description=f"Flip regulation {edge.source} -> {target_sp} ({rid})",
+                    sbml_str=mutate_flip_regulator(sbml_str, rid, edge.source, ref_val),
                     severity=1.0,
                 )
             )
 
-        # 5. Biološki crosstalk (dodajanje šibke nespecifične represije iz nepovezanega signala)
-        # Vzame do 2 nepovezana proteina/vhoda (ni lastna zvrst in ni med obstoječimi vhodi)
-        candidates = [s for s in all_species if s != sp and s != "OUT" and s not in inputs]
-        for foreign in candidates[:2]:
+        # 5. Nonspecific crosstalk (all non-connected pairs by default)
+        foreign_candidates = [
+            s for s in all_candidate_regulators if s != target_sp and s not in reg_ids
+        ]
+        selected_foreign = (
+            foreign_candidates
+            if max_crosstalk_per_rxn is None
+            else foreign_candidates[:max_crosstalk_per_rxn]
+        )
+        for foreign in selected_foreign:
+            k_ref = species_scale.get(foreign, 0.5)
             for weight in (0.25, 0.5):
-                old_in_expr = " + ".join(inputs)
-                new_in_expr = f"{old_in_expr} + {weight}*{foreign}"
-                if f"({old_in_expr})" in p["rate_expr"]:
-                    ct_rate = p["rate_expr"].replace(f"({old_in_expr})", f"({new_in_expr})", 1)
-                else:
-                    ct_rate = p["rate_expr"].replace(
-                        f"({old_in_expr} / K_{pid})", f"(({new_in_expr}) / K_{pid})", 1
-                    )
                 mutants.append(
                     Mutant(
-                        mutant_id=f"{spec.id}__ct_{foreign}_to_{pid}_w{int(weight*100)}",
-                        circuit_id=spec.id,
+                        mutant_id=f"{spec.id}__ct_{foreign}_to_{rid}_w{int(weight * 100)}",
+                        spec_id=spec.id,
                         category="crosstalk",
-                        target=pid,
-                        description=f"Crosstalk {foreign} --| {pid} (utež {weight})",
-                        source=src.replace(p["rate_expr"], ct_rate, 1),
+                        target=target_sp,
+                        reaction_id=rid,
+                        description=f"Crosstalk {foreign} --| {target_sp} ({rid}, w={weight})",
+                        sbml_str=mutate_add_crosstalk(sbml_str, rid, foreign, weight, k_ref),
                         severity=weight,
                     )
                 )
 
-        # 6. Parametrične mutacije: prag K (0.25x, 0.5x, 2x, 4x), strmina n -> 1.0, puščanje ymin * 5, delta * 0.3
-        for factor in (0.25, 0.5, 2.0, 4.0):
+    # 6. Global constant parameter perturbations (0.5x and 2.0x)
+    for param_id in sorted(ana.tunable_parameters.keys()):
+        matched_sp = "GLOBAL"
+        for sp in sorted(ana.internal_species, key=len, reverse=True):
+            if param_id.endswith(f"_{sp}") or param_id == sp:
+                matched_sp = sp
+                break
+        for factor in (0.5, 2.0):
             mutants.append(
                 Mutant(
-                    mutant_id=f"{spec.id}__K_{pid}_x{str(factor).replace('.', 'p')}",
-                    circuit_id=spec.id,
+                    mutant_id=f"{spec.id}__param_{param_id}_x{str(factor).replace('.', 'p')}",
+                    spec_id=spec.id,
                     category="param_shift",
-                    target=pid,
-                    description=f"Premik praga K_{pid} za {factor}x",
-                    source=_replace_param(src, f"K_{pid}", k_val * factor),
-                    severity=abs(np.log2(factor)) / 2.0,
+                    target=matched_sp,
+                    reaction_id=None,
+                    description=f"Scale parameter {param_id} by {factor}x",
+                    sbml_str=mutate_scale_parameter(sbml_str, param_id, factor),
+                    severity=0.5,
                 )
             )
-        mutants.append(
-            Mutant(
-                mutant_id=f"{spec.id}__n_{pid}_soft",
-                circuit_id=spec.id,
-                category="param_shift",
-                target=pid,
-                description=f"Zmehčan preklop n_{pid}: {n_val} -> 1.0",
-                source=_replace_param(src, f"n_{pid}", 1.0),
-                severity=0.7,
-            )
-        )
-        mutants.append(
-            Mutant(
-                mutant_id=f"{spec.id}__leak_{pid}_x5",
-                circuit_id=spec.id,
-                category="param_shift",
-                target=pid,
-                description=f"5x večje puščanje ymin_{pid}",
-                source=_replace_param(src, f"ymin_{pid}", min(ymax * 0.8, ymin * 5.0)),
-                severity=0.6,
-            )
-        )
-        mutants.append(
-            Mutant(
-                mutant_id=f"{spec.id}__slowdeg_{pid}_x0p3",
-                circuit_id=spec.id,
-                category="param_shift",
-                target=pid,
-                description=f"Počasnejša razgradnja {delta_name} (0.3x)",
-                source=_replace_param(src, delta_name, delta_val * 0.3),
-                severity=0.5,
-            )
-        )
 
-    return mutants
+    return mutants, ana, base
 
 
 def run_mutation_testing(
-    spec: CircuitSpec,
+    spec: ModelSpec,
     mutants: list[Mutant] | None = None,
-    input_subset: list[tuple[int, int, int]] | None = None,
+    baseline_report: EvaluationReport | None = None,
+    input_subset: list[tuple[int, ...]] | None = None,
     run_dynamic: bool = True,
-) -> list[MutantEval]:
-    """Oceni seznam mutantov na izbranem testnem naboru."""
-    mut_list = mutants if mutants is not None else generate_mutants(spec)
-    evals: list[MutantEval] = []
+    max_crosstalk_per_rxn: int | None = None,
+) -> tuple[list[MutantEval], SBMLAnalysis, EvaluationReport]:
+    """Evaluate all generated mutants for any combinational or oscillator ModelSpec."""
+    if mutants is None or baseline_report is None:
+        mut_list, ana, base = generate_mutants(spec, max_crosstalk_per_rxn=max_crosstalk_per_rxn)
+    else:
+        mut_list = mutants
+        base = baseline_report
+        ana = inspect_sbml(load_as_sbml(spec.model_path), input_ranges=spec.inputs)
 
+    evals: list[MutantEval] = []
     for m in mut_list:
-        rep = evaluate_circuit(
+        rep = evaluate_model(
             spec,
-            model_source=m.source,
+            sbml_str=m.sbml_str,
             input_subset=input_subset,
             run_dynamic=run_dynamic,
+            baseline_period=base.mean_period,
         )
-        static_ok = rep.static_pass_count == len(rep.static_rows)
-        dyn_ok = (rep.dynamic_pass_count == len(rep.dynamic_steps)) and (rep.glitch_count == 0)
-        killed = not (static_ok and dyn_ok)
+        if spec.type == "combinational":
+            static_ok = (rep.error_message is None) and (rep.static_pass_count == len(rep.static_rows))
+            dyn_ok = (
+                (rep.error_message is None)
+                and (rep.dynamic_pass_count == len(rep.dynamic_steps))
+                and (rep.glitch_count == 0)
+            )
+            killed = not (static_ok and dyn_ok)
+            killed_static = not static_ok
+            killed_dyn_only = static_ok and (not dyn_ok)
+        else:
+            killed = not rep.passed
+            killed_static = killed
+            killed_dyn_only = False
+
         evals.append(
             MutantEval(
                 mutant_id=m.mutant_id,
-                circuit_id=m.circuit_id,
+                spec_id=m.spec_id,
                 category=m.category,
                 target=m.target,
+                reaction_id=m.reaction_id,
                 description=m.description,
                 killed=killed,
                 static_pass=rep.static_pass_count,
                 dynamic_pass=rep.dynamic_pass_count,
                 glitch_count=rep.glitch_count,
                 on_off_ratio=rep.on_off_ratio,
-                mean_burden_rpu=rep.mean_burden_rpu,
-                killed_by_static=not static_ok,
-                killed_by_dynamic_only=static_ok and (not dyn_ok),
+                amplitude=rep.amplitude,
+                mean_period=rep.mean_period,
+                mean_burden=rep.mean_burden,
+                killed_by_static=killed_static,
+                killed_by_dynamic_only=killed_dyn_only,
             )
         )
-    return evals
+    return evals, ana, base
 
 
-def run_weak_vs_strong_comparison(spec: CircuitSpec) -> pd.DataFrame:
-    """Primerja zaznavo mutacij pri šibkih (25 %), srednjih (50 %) in močnih (100 % + dinamika) testih."""
-    mutants = generate_mutants(spec)
-    suites: list[tuple[str, list[tuple[int, int, int]] | None, bool]] = [
-        ("Šibki (25 % vhodov: 000, 111)", [(0, 0, 0), (1, 1, 1)], False),
-        ("Srednji (50 % vhodov)", [(0, 0, 0), (0, 0, 1), (0, 1, 1), (1, 1, 1)], False),
-        ("Polni statični (100 % vhodov)", None, False),
-        ("Močni (100 % + dinamika + glitch)", None, True),
+def run_coverage_comparison(
+    spec: ModelSpec, max_crosstalk_per_rxn: int | None = None
+) -> pd.DataFrame:
+    """Compare mutation detection across weak (25%), medium (50%), full static, and dynamic suites."""
+    if spec.type != "combinational":
+        raise ValueError("Test suite coverage comparison applies only to combinational models.")
+
+    all_combos = list(itertools.product((0, 1), repeat=len(spec.input_names)))
+    n_tot = len(all_combos)
+    weak_n = max(2, n_tot // 4)
+    med_n = max(weak_n + 1, n_tot // 2)
+
+    weak_subset = [all_combos[0], all_combos[-1]] if weak_n == 2 else all_combos[:weak_n]
+    med_subset = all_combos[:med_n]
+
+    mutants, _, base = generate_mutants(spec, max_crosstalk_per_rxn=max_crosstalk_per_rxn)
+    suites: list[tuple[str, list[tuple[int, ...]] | None, bool]] = [
+        (f"Weak ({int(len(weak_subset) / n_tot * 100)}%)", weak_subset, False),
+        (f"Medium ({int(len(med_subset) / n_tot * 100)}%)", med_subset, False),
+        ("Full static (100%)", None, False),
+        ("Full + dynamic", None, True),
     ]
 
     rows = []
     for suite_name, subset, use_dyn in suites:
-        evals = run_mutation_testing(spec, mutants=mutants, input_subset=subset, run_dynamic=use_dyn)
+        evals, _, _ = run_mutation_testing(
+            spec, mutants=mutants, baseline_report=base, input_subset=subset, run_dynamic=use_dyn
+        )
         df = pd.DataFrame([e.__dict__ for e in evals])
-        structural = df[df["category"].isin(["promoter_knockout", "wire_delete", "regulation_flip"])]
-        parametric = df[df["category"].isin(["promoter_partial", "param_shift", "crosstalk"])]
+        structural = df[df["category"].isin(["reaction_knockout", "wire_delete", "regulation_flip"])]
+        parametric = df[df["category"].isin(["reaction_partial", "param_shift", "crosstalk"])]
         rows.append(
             {
                 "suite": suite_name,
@@ -337,211 +319,238 @@ def run_weak_vs_strong_comparison(spec: CircuitSpec) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def plot_mutation_summary(df_all: pd.DataFrame, df_suites: pd.DataFrame, out_path: Path) -> None:
-    """Nariše 2-panelni graf: (levo) odpornost 3 vezij po razredih mutacij, (desno) šibki vs. močni testi."""
+def _auto_layout(G: nx.DiGraph, input_ids: list[str]) -> dict[str, tuple[float, float]]:
+    """Compute layered layout for DAGs and cycle-ordered circular layout for cyclic graphs."""
+    if nx.is_directed_acyclic_graph(G):
+        layers: dict[str, int] = {}
+        for node in nx.topological_sort(G):
+            preds = list(G.predecessors(node))
+            layers[node] = 0 if (not preds or node in input_ids) else max(layers[p] for p in preds) + 1
+
+        by_layer: dict[int, list[str]] = {}
+        for node, lyr in layers.items():
+            by_layer.setdefault(lyr, []).append(node)
+
+        pos: dict[str, tuple[float, float]] = {}
+        for lyr, nodes in sorted(by_layer.items()):
+            nodes_sorted = sorted(nodes, reverse=True)
+            k = len(nodes_sorted)
+            for idx, node in enumerate(nodes_sorted):
+                pos[node] = (lyr * 1.6, (idx - (k - 1) / 2.0) * 1.15)
+        return pos
+
+    try:
+        cycles = list(nx.simple_cycles(G))
+        if cycles:
+            main_cycle = max(cycles, key=len)
+            order = list(main_cycle) + [n for n in G.nodes() if n not in main_cycle]
+            angles = np.linspace(0, 2 * np.pi, len(order), endpoint=False)
+            return {n: (float(np.cos(a)), float(np.sin(a))) for n, a in zip(order, angles)}
+    except Exception:
+        pass
+    return nx.circular_layout(G)
+
+
+def draw_robustness_graph_on_ax(
+    ax: plt.Axes,
+    spec: ModelSpec,
+    analysis: SBMLAnalysis,
+    df_model: pd.DataFrame,
+    cmap=plt.cm.RdYlGn,
+) -> None:
+    """Draw regulatory graph colored by per-species mutation survival and edge sign."""
+    G = nx.DiGraph()
+    for inp in analysis.input_ids:
+        G.add_node(inp)
+    for sp in analysis.internal_species:
+        G.add_node(sp)
+    for edge in analysis.edges:
+        G.add_edge(edge.source, edge.target_species, sign=edge.sign)
+
+    pos = _auto_layout(G, analysis.input_ids)
+    node_colors = []
+    node_labels = {}
+    for node in G.nodes():
+        if node in analysis.input_ids:
+            node_colors.append("#d9e6f2")
+            node_labels[node] = node
+        else:
+            nsub = df_model[df_model["target"] == node]
+            surv = (1.0 - nsub["killed"].mean()) if len(nsub) else 0.5
+            node_colors.append(cmap(surv))
+            node_labels[node] = f"{node}\n{surv * 100:.0f}%"
+
+    act_edges = [(u, v) for u, v, d in G.edges(data=True) if d.get("sign") == "activation"]
+    rep_edges = [(u, v) for u, v, d in G.edges(data=True) if d.get("sign") == "repression"]
+    unk_edges = [(u, v) for u, v, d in G.edges(data=True) if d.get("sign") not in ("activation", "repression")]
+
+    conn = "arc3,rad=0.12" if not nx.is_directed_acyclic_graph(G) else "arc3,rad=0.0"
+    if rep_edges:
+        nx.draw_networkx_edges(
+            G, pos, edgelist=rep_edges, ax=ax, edge_color="#b5172c",
+            arrows=True, arrowsize=14, node_size=1450, width=1.6, connectionstyle=conn,
+        )
+    if act_edges:
+        nx.draw_networkx_edges(
+            G, pos, edgelist=act_edges, ax=ax, edge_color="#2a9d8f",
+            arrows=True, arrowsize=14, node_size=1450, width=1.8, style="dashed", connectionstyle=conn,
+        )
+    if unk_edges:
+        nx.draw_networkx_edges(
+            G, pos, edgelist=unk_edges, ax=ax, edge_color="#666666",
+            arrows=True, arrowsize=12, node_size=1450, width=1.2, connectionstyle=conn,
+        )
+
+    nx.draw_networkx_nodes(
+        G, pos, ax=ax, node_color=node_colors, node_size=1450, edgecolors="#1d3557", linewidths=1.4
+    )
+    nx.draw_networkx_labels(G, pos, labels=node_labels, ax=ax, font_size=8.5, font_weight="bold")
+    ax.set_title(f"{spec.name}\n(red = repression, green dashed = activation)", fontsize=9.5)
+    ax.axis("off")
+
+
+def plot_mutation_comparison(
+    specs: list[ModelSpec],
+    df_all: pd.DataFrame,
+    out_path: Path,
+    df_suites: pd.DataFrame | None = None,
+    suite_spec_name: str = "",
+) -> None:
+    """Plot mutation survival across models and optional test-suite strength comparison."""
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    fig, axes = plt.subplots(1, 2, figsize=(14.5, 5.2))
+    ncols = 2 if df_suites is not None else 1
+    fig, axes = plt.subplots(1, ncols, figsize=(7.5 * ncols, 5.2))
+    ax0 = axes[0] if ncols == 2 else axes
 
-    # Levi graf: Odstotek PREŽIVELIH mutantov (= odpornost vezja) po kategorijah
-    cats = [
-        ("promoter_knockout", "Izpad\npromotorja"),
-        ("promoter_partial", "Delna\nokvara"),
-        ("wire_delete", "Izbris\npovezave"),
-        ("regulation_flip", "Obrat\nregulacije"),
-        ("crosstalk", "Crosstalk\n(mešanje)"),
-        ("param_shift", "Nihanje\nparametrov"),
-    ]
-    circuit_order = ["4gate", "cello_6gate", "redundant"]
-    circuit_labels = {
-        "4gate": "Kompaktna (4 vrata)",
-        "cello_6gate": "Cello NOR2/NOT (6 vrat)",
-        "redundant": "Redundantna (8 prom.)",
-    }
-    colors = {"4gate": "#457b9d", "cello_6gate": "#e9c46a", "redundant": "#2a9d8f"}
+    palette = ["#457b9d", "#e9c46a", "#2a9d8f", "#e76f51", "#6d597a", "#264653"]
+    x = np.arange(len(CATEGORY_LABELS))
+    width = 0.78 / max(len(specs), 1)
 
-    x = np.arange(len(cats))
-    width = 0.26
-    for i, cid in enumerate(circuit_order):
-        sub = df_all[df_all["circuit_id"] == cid]
-        surv_rates = []
-        for cat_key, _ in cats:
-            csub = sub[sub["category"] == cat_key]
-            surv_rates.append((1.0 - csub["killed"].mean()) * 100.0 if len(csub) else 0.0)
-        axes[0].bar(
-            x + (i - 1) * width,
-            surv_rates,
+    for i, spec in enumerate(specs):
+        sub = df_all[df_all["spec_id"] == spec.id]
+        surv = [
+            (1.0 - sub[sub["category"] == ck]["killed"].mean()) * 100.0 if len(sub[sub["category"] == ck]) else 0.0
+            for ck, _ in CATEGORY_LABELS
+        ]
+        offset = (i - (len(specs) - 1) / 2.0) * width
+        ax0.bar(
+            x + offset,
+            surv,
             width=width,
-            label=circuit_labels[cid],
-            color=colors[cid],
+            label=spec.name,
+            color=palette[i % len(palette)],
             edgecolor="#1d3557",
             linewidth=0.7,
         )
 
-    axes[0].set_xticks(x)
-    axes[0].set_xticklabels([lbl for _, lbl in cats], fontsize=9)
-    axes[0].set_ylabel("Preživetje mutantov / odpornost [%]")
-    axes[0].set_ylim(0, 128)
-    axes[0].set_title("Odpornost 3 izvedb MAJ3 na različne razrede mutacij")
-    axes[0].legend(frameon=False, loc="upper center", ncol=3, fontsize=8.5)
-    axes[0].grid(axis="y", alpha=0.25)
+    ax0.set_xticks(x)
+    ax0.set_xticklabels([lbl for _, lbl in CATEGORY_LABELS], fontsize=9)
+    ax0.set_ylabel("Mutant survival rate [%]")
+    ax0.set_ylim(0, 128)
+    ax0.set_title("Mutation survival across model architectures")
+    ax0.legend(frameon=False, loc="upper center", ncol=min(len(specs), 2), fontsize=8.5)
+    ax0.grid(axis="y", alpha=0.25)
 
-    # Desni graf: Šibki vs. močni testi (Mutation Score na MAJ3 4-gate)
-    sx = np.arange(len(df_suites))
-    w2 = 0.34
-    axes[1].bar(
-        sx - w2 / 2,
-        df_suites["structural_killed_pct"],
-        width=w2,
-        label="Strukturne mutacije (izpad, povezava, obrat)",
-        color="#e63946",
-        edgecolor="#1d3557",
-        linewidth=0.7,
-    )
-    axes[1].bar(
-        sx + w2 / 2,
-        df_suites["parametric_killed_pct"],
-        width=w2,
-        label="Parametrične + crosstalk mutacije",
-        color="#264653",
-        edgecolor="#1d3557",
-        linewidth=0.7,
-    )
-    axes[1].set_xticks(sx)
-    axes[1].set_xticklabels(
-        ["Šibki\n(25 %)", "Srednji\n(50 %)", "Polni statični\n(100 %)", "Močni\n(100 % + din.)"],
-        fontsize=9,
-    )
-    axes[1].set_ylabel("Zaznane mutacije (Mutation Score) [%]")
-    axes[1].set_ylim(0, 125)
-    axes[1].set_title("Kakovost testov vs. robustnost (MAJ3 Kompaktna)")
-    axes[1].legend(frameon=False, loc="upper left", fontsize=8.5)
-    axes[1].grid(axis="y", alpha=0.25)
+    if df_suites is not None:
+        ax1 = axes[1]
+        sx = np.arange(len(df_suites))
+        w2 = 0.34
+        ax1.bar(
+            sx - w2 / 2,
+            df_suites["structural_killed_pct"],
+            width=w2,
+            label="Structural mutations (KO, wire, flip)",
+            color="#e63946",
+            edgecolor="#1d3557",
+            linewidth=0.7,
+        )
+        ax1.bar(
+            sx + w2 / 2,
+            df_suites["parametric_killed_pct"],
+            width=w2,
+            label="Parametric + crosstalk mutations",
+            color="#264653",
+            edgecolor="#1d3557",
+            linewidth=0.7,
+        )
+        ax1.set_xticks(sx)
+        ax1.set_xticklabels(df_suites["suite"], fontsize=8.5)
+        ax1.set_ylabel("Detected mutations (Mutation Score) [%]")
+        ax1.set_ylim(0, 128)
+        ax1.set_title(f"Test suite strength vs. robustness ({suite_spec_name})")
+        ax1.legend(frameon=False, loc="upper left", fontsize=8.5)
+        ax1.grid(axis="y", alpha=0.25)
 
     plt.tight_layout()
     plt.savefig(out_path, dpi=160)
     plt.close(fig)
 
 
-def plot_robustness_graphs(df_all: pd.DataFrame, out_path: Path) -> None:
-    """Izriše regulacijske grafe vseh 3 MAJ3 vezij, pobarvane glede na odpornost posameznega gena."""
+def plot_robustness_graphs(
+    specs: list[ModelSpec],
+    analyses: dict[str, SBMLAnalysis],
+    df_all: pd.DataFrame,
+    out_path: Path,
+) -> None:
+    """Plot side-by-side regulatory robustness graphs for any list of specs."""
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    fig, axes = plt.subplots(1, 3, figsize=(16.5, 5.2))
-    cmap = plt.cm.RdYlGn  # rdeča = krhko (0 % preživetja), zelena = odporno (100 % preživetja)
+    n = len(specs)
+    fig, axes = plt.subplots(1, n, figsize=(5.6 * n, 5.4))
+    axes_list = [axes] if n == 1 else list(axes)
+    cmap = plt.cm.RdYlGn
 
-    layouts = {
-        "4gate": {
-            "A": (0, 2), "B": (0, 1), "C": (0, 0),
-            "G1": (1.5, 2), "G2": (1.5, 1), "G3": (1.5, 0),
-            "OUT": (3.0, 1),
-        },
-        "cello_6gate": {
-            "A": (0, 2), "B": (0, 1), "C": (0, 0),
-            "G1": (1.2, 2), "G2": (1.2, 1), "G3": (1.2, 0),
-            "G4": (2.4, 1.5), "G5": (3.5, 1.5),
-            "OUT": (4.6, 0.75),
-        },
-        "redundant": {
-            "A": (0, 2.5), "B": (0, 1.5), "C": (0, 0.5),
-            "G1a": (1.5, 3.0), "G1b": (1.5, 2.4),
-            "G2a": (1.5, 1.8), "G2b": (1.5, 1.2),
-            "G3a": (1.5, 0.6), "G3b": (1.5, 0.0),
-            "OUT": (3.2, 1.5),
-        },
-    }
-
-    for ax, cid in zip(axes, ["4gate", "cello_6gate", "redundant"]):
-        spec = CIRCUITS[cid]
-        promoters = parse_promoters(spec.load_source())
-        sub = df_all[df_all["circuit_id"] == cid]
-
-        G = nx.DiGraph()
-        for inp in ("A", "B", "C"):
-            G.add_node(inp)
-        for p in promoters:
-            sp = p["species"]
-            G.add_node(sp)
-            for src_node in p["inputs"]:
-                G.add_edge(src_node, sp)
-
-        # Izračunaj stopnjo preživetja (odpornost) na gen/zvrst
-        node_colors = []
-        node_labels = {}
-        for node in G.nodes():
-            if node in ("A", "B", "C"):
-                node_colors.append("#d9e6f2")
-                node_labels[node] = node
-            else:
-                # Združi promotorje iste zvrsti (npr. OUTa + OUTb -> OUT)
-                nsub = sub[sub["target"].str.startswith(node)]
-                surv = (1.0 - nsub["killed"].mean()) if len(nsub) else 0.5
-                node_colors.append(cmap(surv))
-                node_labels[node] = f"{node}\n{surv*100:.0f}%"
-
-        pos = layouts[cid]
-        nx.draw_networkx_edges(
-            G, pos, ax=ax, edge_color="#555555", arrows=True, arrowsize=14, node_size=1450, width=1.4
-        )
-        nx.draw_networkx_nodes(
-            G, pos, ax=ax, node_color=node_colors, node_size=1450, edgecolors="#1d3557", linewidths=1.4
-        )
-        nx.draw_networkx_labels(G, pos, labels=node_labels, ax=ax, font_size=8.5, font_weight="bold")
-        ax.set_title(f"{spec.name}\n(delež preživelih mutacij po genu)", fontsize=10.5)
-        ax.axis("off")
+    for ax, spec in zip(axes_list, specs):
+        draw_robustness_graph_on_ax(ax, spec, analyses[spec.id], df_all[df_all["spec_id"] == spec.id], cmap)
 
     sm = plt.cm.ScalarMappable(cmap=cmap, norm=plt.Normalize(vmin=0, vmax=100))
     sm.set_array([])
-    cbar = fig.colorbar(sm, ax=axes, fraction=0.02, pad=0.02)
-    cbar.set_label("Odpornost gena (% preživelih mutacij)")
-
+    cbar = fig.colorbar(sm, ax=axes_list, fraction=0.025, pad=0.02)
+    cbar.set_label("Species robustness (% surviving mutations)")
     plt.savefig(out_path, dpi=160, bbox_inches="tight")
     plt.close(fig)
 
 
-def main() -> None:
-    all_evals: list[MutantEval] = []
-    print("=" * 98)
-    print(
-        f"{'Vezje':<28} {'Mutanti':<9} {'Ubiti (MS)':<13} {'Preživeli':<11} "
-        f"{'KO preživ.':<12} {'Crosstalk prež.':<16} {'Samo din. ubiti'}"
-    )
-    print("=" * 98)
+def plot_single_model_report(
+    spec: ModelSpec,
+    analysis: SBMLAnalysis,
+    base_rep: EvaluationReport,
+    df_model: pd.DataFrame,
+    out_path: Path,
+) -> None:
+    """Create a 3-panel summary report (baseline trace, regulatory graph, mutation breakdown)."""
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    fig, axes = plt.subplots(1, 3, figsize=(16.5, 4.9))
 
-    for cid, spec in CIRCUITS.items():
-        evals = run_mutation_testing(spec, run_dynamic=True)
-        all_evals.extend(evals)
-        df = pd.DataFrame([e.__dict__ for e in evals])
-        n_tot = len(df)
-        n_kill = int(df["killed"].sum())
-        n_surv = n_tot - n_kill
-        ko_df = df[df["category"] == "promoter_knockout"]
-        ko_surv = int((~ko_df["killed"]).sum())
-        ct_df = df[df["category"] == "crosstalk"]
-        ct_surv_pct = (1.0 - ct_df["killed"].mean()) * 100.0 if len(ct_df) else 0.0
-        dyn_only = int(df["killed_by_dynamic_only"].sum())
+    if spec.type == "oscillator":
+        axes[0].plot(base_rep.trace_times, base_rep.trace_out, color="#1d3557", linewidth=1.8)
+        axes[0].axvline(spec.burn_in, color="#e63946", linestyle="--", linewidth=1.1, label=f"burn-in ({spec.burn_in:.0f})")
+        p_str = f"{base_rep.mean_period:.1f}" if base_rep.mean_period is not None else "N/A"
+        axes[0].set_title(f"Baseline: {spec.output}\n(peaks={base_rep.peak_count}, T={p_str}, amp={base_rep.amplitude:.0f})")
+        axes[0].set_xlabel("Time")
+        axes[0].legend(frameon=False)
+    else:
+        labels = ["".join(map(str, r.bits)) for r in base_rep.static_rows]
+        vals = [r.out_val for r in base_rep.static_rows]
+        colors = ["#2a9d8f" if r.expected == 1 else "#457b9d" for r in base_rep.static_rows]
+        axes[0].bar(labels, vals, color=colors, edgecolor="#1d3557", linewidth=0.8)
+        axes[0].axhline(spec.threshold, color="#e63946", linestyle="--", linewidth=1.1)
+        axes[0].set_title(f"Baseline steady-state: {spec.output}\n(ON/OFF={base_rep.on_off_ratio:.1f}x)")
+        axes[0].set_xlabel(f"Inputs ({', '.join(spec.input_names)})")
+    axes[0].set_ylabel(spec.output)
+    axes[0].grid(alpha=0.25)
 
-        print(
-            f"{spec.name:<28} {n_tot:<9} {n_kill} ({n_kill/n_tot*100:4.1f}%)   "
-            f"{n_surv} ({n_surv/n_tot*100:4.1f}%)  "
-            f"{ko_surv}/{len(ko_df):<9} "
-            f"{ct_surv_pct:5.1f}%{'':<10} "
-            f"{dyn_only}"
-        )
+    draw_robustness_graph_on_ax(axes[1], spec, analysis, df_model)
 
-    df_all = pd.DataFrame([e.__dict__ for e in all_evals])
-    RESULTS_DIR.mkdir(parents=True, exist_ok=True)
-    csv_path = RESULTS_DIR / "mutation_results.csv"
-    df_all.to_csv(csv_path, index=False)
+    surv = [
+        (1.0 - df_model[df_model["category"] == ck]["killed"].mean()) * 100.0 if len(df_model[df_model["category"] == ck]) else 0.0
+        for ck, _ in CATEGORY_LABELS
+    ]
+    axes[2].bar([lbl for _, lbl in CATEGORY_LABELS], surv, color="#2a9d8f", edgecolor="#1d3557", linewidth=0.8)
+    axes[2].set_ylim(0, 115)
+    axes[2].set_ylabel("Mutant survival [%]")
+    axes[2].set_title(f"Mutation summary ({len(df_model)} mutants)\nOverall survival: {(1 - df_model['killed'].mean()) * 100:.1f}%")
+    axes[2].grid(axis="y", alpha=0.25)
 
-    print("\n--- Primerjava kakovosti testnih zbirk (MAJ3 Kompaktna) ---")
-    df_suites = run_weak_vs_strong_comparison(CIRCUITS["4gate"])
-    print(df_suites.to_string(index=False))
-
-    fig1 = RESULTS_DIR / "mutation_comparison.png"
-    fig2 = RESULTS_DIR / "robustness_graphs.png"
-    plot_mutation_summary(df_all, df_suites, fig1)
-    plot_robustness_graphs(df_all, fig2)
-    print(f"\nShranjeno:\n - {csv_path}\n - {fig1}\n - {fig2}")
-
-
-if __name__ == "__main__":
-    main()
+    plt.tight_layout()
+    plt.savefig(out_path, dpi=160)
+    plt.close(fig)
